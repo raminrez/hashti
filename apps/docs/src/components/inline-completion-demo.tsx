@@ -109,7 +109,7 @@ export function CompletionDemo({
 
 export function InlineCompletionDemo() {
   return (
-    <div>
+    <div style={{ display: "grid", gap: 16 }}>
       <CompletionDemo />
       <CompletionDemo multiline />
     </div>
