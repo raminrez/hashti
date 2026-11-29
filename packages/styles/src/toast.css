@@ -248,7 +248,8 @@
   }
 }
 
-.hashti-toast-action:focus-visible {
+.hashti-toast-action:focus-visible,
+.hashti-toast-action[data-focus-visible] {
   outline: 2px solid var(--hashti-focus);
   outline-offset: 2px;
 }
@@ -282,7 +283,8 @@
   }
 }
 
-.hashti-toast-close:focus-visible {
+.hashti-toast-close:focus-visible,
+.hashti-toast-close[data-focus-visible] {
   outline: 2px solid var(--hashti-focus);
   outline-offset: -2px;
 }

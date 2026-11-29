@@ -19,7 +19,8 @@
   }
 }
 
-.hashti-popover-trigger:focus-visible {
+.hashti-popover-trigger:focus-visible,
+.hashti-popover-trigger[data-focus-visible] {
   outline: 2px solid var(--hashti-focus);
   outline-offset: 3px;
 }
@@ -104,7 +105,8 @@
   }
 }
 
-.hashti-popover-close:focus-visible {
+.hashti-popover-close:focus-visible,
+.hashti-popover-close[data-focus-visible] {
   outline: 2px solid var(--hashti-focus);
   outline-offset: -2px;
 }

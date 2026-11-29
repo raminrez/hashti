@@ -18,7 +18,8 @@
 }
 
 /* The ring is the open affordance: the border does not change with data-open. */
-.hashti-autocomplete-input:focus-visible {
+.hashti-autocomplete-input:focus-visible,
+.hashti-autocomplete-input[data-focus-visible] {
   outline: 2px solid var(--hashti-focus);
   outline-offset: 2px;
 }

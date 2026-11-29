@@ -32,7 +32,8 @@
   color: var(--hashti-text-secondary);
 }
 
-.hashti-date-picker-input:focus-visible {
+.hashti-date-picker-input:focus-visible,
+.hashti-date-picker-input[data-focus-visible] {
   outline: 2px solid var(--hashti-focus);
   outline-offset: 2px;
 }
@@ -73,7 +74,8 @@
   }
 }
 
-.hashti-date-picker-trigger:focus-visible {
+.hashti-date-picker-trigger:focus-visible,
+.hashti-date-picker-trigger[data-focus-visible] {
   outline: 2px solid var(--hashti-focus);
   outline-offset: 3px;
 }

@@ -30,7 +30,8 @@
   }
 }
 
-.hashti-toolbar-button:focus-visible {
+.hashti-toolbar-button:focus-visible,
+.hashti-toolbar-button[data-focus-visible] {
   outline: 2px solid var(--hashti-focus);
   outline-offset: -2px;
 }
@@ -73,7 +74,8 @@
   }
 }
 
-.hashti-toolbar-link:focus-visible {
+.hashti-toolbar-link:focus-visible,
+.hashti-toolbar-link[data-focus-visible] {
   outline: 2px solid var(--hashti-focus);
   outline-offset: -2px;
 }
@@ -126,7 +128,8 @@
   opacity: 1;
 }
 
-.hashti-toolbar-input:focus-visible {
+.hashti-toolbar-input:focus-visible,
+.hashti-toolbar-input[data-focus-visible] {
   outline: 2px solid var(--hashti-focus);
   outline-offset: -2px;
 }

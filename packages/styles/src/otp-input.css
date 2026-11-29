@@ -8,7 +8,8 @@
   gap: 0.5rem;
 }
 
-.hashti-otp-input:has(:focus-visible) {
+.hashti-otp-input:has(:focus-visible),
+.hashti-otp-input:has([data-focus-visible]) {
   outline: 2px solid var(--hashti-focus);
   outline-offset: 2px;
 }

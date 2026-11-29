@@ -18,7 +18,8 @@
 }
 
 /* The ring is the open affordance: the border does not change with data-open. */
-.hashti-combobox-input:focus-visible {
+.hashti-combobox-input:focus-visible,
+.hashti-combobox-input[data-focus-visible] {
   outline: 2px solid var(--hashti-focus);
   outline-offset: 2px;
 }
@@ -138,7 +139,8 @@
     var(--hashti-ease-entrance);
 }
 
-.hashti-combobox-chips:has(:focus-visible) {
+.hashti-combobox-chips:has(:focus-visible),
+.hashti-combobox-chips:has([data-focus-visible]) {
   outline: 2px solid var(--hashti-focus);
   outline-offset: 2px;
 }
@@ -200,7 +202,8 @@
   }
 }
 
-.hashti-combobox-chip-remove:focus-visible {
+.hashti-combobox-chip-remove:focus-visible,
+.hashti-combobox-chip-remove[data-focus-visible] {
   outline: 2px solid var(--hashti-focus);
   outline-offset: 2px;
 }

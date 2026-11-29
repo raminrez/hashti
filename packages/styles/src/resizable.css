@@ -50,7 +50,8 @@
   background: var(--hashti-border-disabled);
 }
 
-.hashti-resizable-handle:focus-visible {
+.hashti-resizable-handle:focus-visible,
+.hashti-resizable-handle[data-focus-visible] {
   outline: var(--hashti-focus-width) solid var(--hashti-focus);
   outline-offset: var(--hashti-focus-offset);
 }

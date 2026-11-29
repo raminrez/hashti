@@ -92,7 +92,8 @@
   color: var(--hashti-text-disabled);
 }
 
-.hashti-segmented-control-item:focus-visible {
+.hashti-segmented-control-item:focus-visible,
+.hashti-segmented-control-item[data-focus-visible] {
   outline: 2px solid var(--hashti-focus);
   outline-offset: -2px;
 }

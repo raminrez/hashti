@@ -31,7 +31,8 @@
   outline: 1px solid var(--hashti-support-error);
 }
 
-.hashti-switch:focus-visible {
+.hashti-switch:focus-visible,
+.hashti-switch[data-focus-visible] {
   outline: 2px solid var(--hashti-focus);
   outline-offset: 2px;
 }

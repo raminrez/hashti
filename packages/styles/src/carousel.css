@@ -71,7 +71,8 @@
 }
 
 .hashti-carousel-arrow:focus-visible,
-.hashti-carousel-indicator:focus-visible {
+.hashti-carousel-indicator:focus-visible,
+.hashti-carousel-indicator[data-focus-visible] {
   outline: var(--hashti-focus-width) solid var(--hashti-focus);
   outline-offset: var(--hashti-focus-offset);
 }

@@ -37,7 +37,8 @@
   cursor: not-allowed;
 }
 
-.hashti-image-cropper-selection:focus-visible {
+.hashti-image-cropper-selection:focus-visible,
+.hashti-image-cropper-selection[data-focus-visible] {
   outline: 2px solid var(--hashti-focus);
   outline-offset: -2px;
 }
@@ -97,7 +98,8 @@
   cursor: not-allowed;
 }
 
-.hashti-image-cropper-handle:focus-visible {
+.hashti-image-cropper-handle:focus-visible,
+.hashti-image-cropper-handle[data-focus-visible] {
   outline: 2px solid var(--hashti-focus);
   outline-offset: 2px;
 }
@@ -178,7 +180,8 @@
 }
 
 .hashti-image-cropper-rotate:focus-visible,
-.hashti-image-cropper-flip:focus-visible {
+.hashti-image-cropper-flip:focus-visible,
+.hashti-image-cropper-flip[data-focus-visible] {
   outline: 2px solid var(--hashti-focus);
   outline-offset: 2px;
 }

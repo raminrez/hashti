@@ -19,7 +19,8 @@
   opacity: 1;
 }
 
-.hashti-textarea:focus-visible {
+.hashti-textarea:focus-visible,
+.hashti-textarea[data-focus-visible] {
   outline: 2px solid var(--hashti-focus);
   outline-offset: 2px;
 }

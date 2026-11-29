@@ -23,7 +23,8 @@
   }
 }
 
-.hashti-tooltip-trigger:focus-visible {
+.hashti-tooltip-trigger:focus-visible,
+.hashti-tooltip-trigger[data-focus-visible] {
   outline: 2px solid var(--hashti-focus);
   outline-offset: 3px;
 }

@@ -58,7 +58,8 @@
 }
 
 .hashti-calendar__previous:focus-visible,
-.hashti-calendar__next:focus-visible {
+.hashti-calendar__next:focus-visible,
+.hashti-calendar__next[data-focus-visible] {
   outline: 2px solid var(--hashti-focus);
   outline-offset: 2px;
 }
@@ -97,7 +98,8 @@
   }
 }
 
-.hashti-calendar__day:focus-visible {
+.hashti-calendar__day:focus-visible,
+.hashti-calendar__day[data-focus-visible] {
   outline: 2px solid var(--hashti-focus);
   outline-offset: -2px;
 }
@@ -172,7 +174,8 @@
 }
 
 .hashti-calendar__month-select:focus-visible,
-.hashti-calendar__year-select:focus-visible {
+.hashti-calendar__year-select:focus-visible,
+.hashti-calendar__year-select[data-focus-visible] {
   outline: 2px solid var(--hashti-focus);
   outline-offset: 2px;
 }

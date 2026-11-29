@@ -15,7 +15,8 @@
   cursor: pointer;
 }
 
-.hashti-toggle:focus-visible {
+.hashti-toggle:focus-visible,
+.hashti-toggle[data-focus-visible] {
   outline: 2px solid var(--hashti-focus);
   outline-offset: 2px;
 }

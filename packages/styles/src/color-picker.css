@@ -32,7 +32,8 @@
 }
 
 .hashti-color-picker-area-thumb:focus-visible,
-.hashti-color-picker-slider-thumb:focus-visible {
+.hashti-color-picker-slider-thumb:focus-visible,
+.hashti-color-picker-slider-thumb[data-focus-visible] {
   outline: 2px solid var(--hashti-focus);
   outline-offset: 2px;
 }
@@ -94,7 +95,8 @@
 }
 
 .hashti-color-picker-input:focus-visible,
-.hashti-color-picker-channel-input:focus-visible {
+.hashti-color-picker-channel-input:focus-visible,
+.hashti-color-picker-channel-input[data-focus-visible] {
   outline: 2px solid var(--hashti-focus);
   outline-offset: 2px;
 }
@@ -120,7 +122,8 @@
   }
 }
 
-.hashti-color-picker-eye-dropper:focus-visible {
+.hashti-color-picker-eye-dropper:focus-visible,
+.hashti-color-picker-eye-dropper[data-focus-visible] {
   outline: 2px solid var(--hashti-focus);
   outline-offset: 2px;
 }
