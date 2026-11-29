@@ -16,7 +16,8 @@
   cursor: pointer;
 }
 
-.hashti-select-trigger:focus-visible {
+.hashti-select-trigger:focus-visible,
+.hashti-select-trigger[data-focus-visible] {
   outline: 2px solid var(--hashti-focus);
   outline-offset: 2px;
 }
@@ -26,6 +27,10 @@
   background: var(--hashti-button-disabled);
   color: var(--hashti-text-disabled);
   cursor: not-allowed;
+}
+
+.hashti-select-trigger[data-invalid] {
+  border-color: var(--hashti-support-error);
 }
 
 .hashti-select-trigger[data-placeholder] .hashti-select__value {
