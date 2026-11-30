@@ -5,10 +5,12 @@
   inline-size: 16rem;
 }
 
-/* The area paints itself from --color-area-background. */
+/* The area paints itself from --color-area-background; the hairline keeps
+   its edges from melting into the page (light corner, dark bottom). */
 .hashti-color-picker-area {
   position: relative;
   block-size: 10rem;
+  border: 1px solid var(--hashti-border-subtle-00);
   border-radius: var(--hashti-border-radius-08);
   overflow: hidden;
   background: var(--color-area-background);
@@ -32,6 +34,7 @@
 }
 
 .hashti-color-picker-area-thumb:focus-visible,
+.hashti-color-picker-area-thumb[data-focus-visible],
 .hashti-color-picker-slider-thumb:focus-visible,
 .hashti-color-picker-slider-thumb[data-focus-visible] {
   outline: 2px solid var(--hashti-focus);
@@ -65,6 +68,12 @@
     0 0 0 3px var(--hashti-focus);
 }
 
+.hashti-color-picker-swatch-item:focus-visible,
+.hashti-color-picker-swatch-item[data-focus-visible] {
+  outline: 2px solid var(--hashti-focus);
+  outline-offset: 2px;
+}
+
 .hashti-color-picker-swatches {
   display: flex;
   flex-wrap: wrap;
@@ -94,7 +103,17 @@
   text-align: center;
 }
 
+/* Read-only keeps the value legible; the field recipe's dashed cue. */
+:is(
+  .hashti-color-picker-input,
+  .hashti-color-picker-channel-input
+)[data-readonly] {
+  border-style: dashed;
+  background: var(--hashti-layer-accent-01);
+}
+
 .hashti-color-picker-input:focus-visible,
+.hashti-color-picker-input[data-focus-visible],
 .hashti-color-picker-channel-input:focus-visible,
 .hashti-color-picker-channel-input[data-focus-visible] {
   outline: 2px solid var(--hashti-focus);
@@ -133,8 +152,23 @@
   display: none;
 }
 
-.hashti-color-picker[data-disabled] .hashti-color-picker-area-thumb,
-.hashti-color-picker[data-disabled] .hashti-color-picker-slider-thumb,
-.hashti-color-picker[data-disabled] .hashti-color-picker-swatch-item {
+/* Disabled keeps the picked color legible but drops the interactive chrome. */
+.hashti-color-picker-area-thumb[data-disabled],
+.hashti-color-picker-slider-thumb[data-disabled],
+.hashti-color-picker-swatch-item[data-disabled] {
+  border-color: var(--hashti-border-disabled);
+  cursor: not-allowed;
+}
+
+.hashti-color-picker-swatch-item[data-disabled] {
+  background: var(--hashti-button-disabled);
+}
+
+.hashti-color-picker-input[data-disabled],
+.hashti-color-picker-channel-input[data-disabled],
+.hashti-color-picker-eye-dropper[data-disabled] {
+  border-color: var(--hashti-border-disabled);
+  background: var(--hashti-button-disabled);
+  color: var(--hashti-text-disabled);
   cursor: not-allowed;
 }
