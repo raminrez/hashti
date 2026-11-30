@@ -10,7 +10,7 @@ import {
 
 export function AccordionDemo() {
   return (
-    <Accordion collapsible>
+    <Accordion collapsible defaultValue={["shipping"]}>
       <AccordionItem value="shipping">
         <AccordionHeader>
           <AccordionTrigger>Shipping</AccordionTrigger>
@@ -30,6 +30,14 @@ export function AccordionDemo() {
           <AccordionTrigger>Warranty</AccordionTrigger>
         </AccordionHeader>
         <AccordionPanel>Two years, covering parts and labor.</AccordionPanel>
+      </AccordionItem>
+      <AccordionItem value="contact" disabled>
+        <AccordionHeader>
+          <AccordionTrigger>Contact</AccordionTrigger>
+        </AccordionHeader>
+        <AccordionPanel>
+          This section is unavailable until support hours resume.
+        </AccordionPanel>
       </AccordionItem>
     </Accordion>
   );

@@ -9,6 +9,17 @@ import { AccordionDemo } from "../../src/components/accordion-demo";
 
 <AccordionDemo client:load />
 
+## Props
+
+| Prop                     | Type       | Description                                                   |
+| ------------------------ | ---------- | ------------------------------------------------------------- |
+| `value` / `defaultValue` | `string[]` | The open item values, controlled or initially open.           |
+| `multiple`               | `boolean`  | Allows several open items. Default `false`.                   |
+| `collapsible`            | `boolean`  | Allows the open item to close in single mode. Default `true`. |
+| `disabled`               | `boolean`  | On `Accordion`, `AccordionItem`, or `AccordionTrigger`.       |
+
+Keyboard: Tab moves between triggers, including disabled ones; Enter or Space toggles the focused panel. Arrow keys, Home, and End do not move focus.
+
 ## Parts
 
 | Part               | Purpose                                   |
