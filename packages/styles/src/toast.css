@@ -5,6 +5,20 @@
   inline-size: 22rem;
 }
 
+/* Placement follows ui-sdk's data-side / data-align; the card design is the same on every edge. */
+.hashti-toast-region[data-side="top"] {
+  inset-block: 1rem auto;
+}
+
+.hashti-toast-region[data-align="start"] {
+  inset-inline: 1rem auto;
+}
+
+.hashti-toast-region[data-align="center"] {
+  inset-inline: 0;
+  margin-inline: auto;
+}
+
 .hashti-toast-region ol {
   display: grid;
   gap: 0.5rem;
