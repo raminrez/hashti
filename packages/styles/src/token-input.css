@@ -37,6 +37,11 @@
   cursor: not-allowed;
 }
 
+.hashti-token-input-editor[data-readonly] {
+  border-style: dashed;
+  background: var(--hashti-layer-accent-01);
+}
+
 .hashti-token-input-token {
   display: inline-flex;
   align-items: center;
@@ -89,5 +94,9 @@
 
 .hashti-token-input-token-remove[data-disabled] {
   color: var(--hashti-text-disabled);
+  cursor: not-allowed;
+}
+
+.hashti-token-input-token-remove[data-readonly] {
   cursor: not-allowed;
 }

@@ -9,6 +9,17 @@ import { TokenInputDemo } from "../../src/components/token-input-demo";
 
 <TokenInputDemo client:load />
 
+## Parts
+
+| Part                    | Purpose                                          |
+| ----------------------- | ------------------------------------------------ |
+| `TokenInput`            | The value owner; renders no element of its own.  |
+| `TokenInputEditor`      | The field; type, paste and edit tokens in place. |
+| `TokenInputToken`       | One chip; `data-token-type` follows the trigger. |
+| `TokenInputTokenRemove` | The chip's remove button.                        |
+
+Keyboard: Backspace or Delete removes the token next to the caret; on an empty editor it removes the whole last token. Enter submits when the input has an `onSubmit`, otherwise it starts a new line.
+
 ## Notes
 
 Compose with TriggerMenu as a sibling of the editor: type `@` to open the suggest popup, pick, and the value becomes a token. `renderToken` builds each token's markup with `TokenInputToken` and `TokenInputTokenRemove`.
