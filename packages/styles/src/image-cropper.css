@@ -151,6 +151,12 @@
   background: var(--hashti-layer-01);
 }
 
+.hashti-image-cropper-zoom:focus-visible,
+.hashti-image-cropper-zoom[data-focus-visible] {
+  outline: 2px solid var(--hashti-focus);
+  outline-offset: 2px;
+}
+
 .hashti-image-cropper-zoom[data-disabled] {
   cursor: not-allowed;
 }
@@ -180,6 +186,7 @@
 }
 
 .hashti-image-cropper-rotate:focus-visible,
+.hashti-image-cropper-rotate[data-focus-visible],
 .hashti-image-cropper-flip:focus-visible,
 .hashti-image-cropper-flip[data-focus-visible] {
   outline: 2px solid var(--hashti-focus);

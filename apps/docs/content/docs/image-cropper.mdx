@@ -3,11 +3,20 @@ title: ImageCropper
 description: Chooses the part of an image to keep, with a draggable crop box.
 ---
 
-import { ImageCropperDemo } from "../../src/components/image-cropper-demo";
+import {
+  ImageCropperDemo,
+  ImageCropperDisabledDemo,
+} from "../../src/components/image-cropper-demo";
 
 ## Usage
 
 <ImageCropperDemo client:load />
+
+## Disabled
+
+`disabled` stops every change: the selection can't be focused, and the controls render with `data-disabled`.
+
+<ImageCropperDisabledDemo client:load />
 
 ## Parts
 
