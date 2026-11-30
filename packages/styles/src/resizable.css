@@ -34,12 +34,27 @@
   background: var(--hashti-text-secondary);
 }
 
+@media (hover: hover) {
+  .hashti-resizable-handle:hover:not([data-disabled])::after {
+    background: var(--hashti-text-secondary);
+  }
+}
+
 .hashti-resizable-handle[data-dragging] {
   cursor: col-resize;
 }
 
 .hashti-resizable-handle[data-dragging]::after {
   background: var(--hashti-focus);
+}
+
+.hashti-resizable-handle[data-orientation="vertical"] {
+  cursor: row-resize;
+}
+
+.hashti-resizable-handle[data-orientation="vertical"]::after {
+  inline-size: 2rem;
+  block-size: 0.25rem;
 }
 
 .hashti-resizable-handle[data-disabled] {

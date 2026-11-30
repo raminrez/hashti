@@ -17,4 +17,9 @@ import { ResizableDemo } from "../../src/components/resizable-demo";
 | `ResizablePanel`  | One share of the space.       |
 | `ResizableHandle` | The drag grip between panels. |
 
-Styling lives in `@hashti/styles` under `.hashti-resizable*` — a subtle grip that darkens on hover and turns focus-blue while dragging.
+Handles are separators: arrow keys resize, Shift with an arrow takes a large
+step, Home/End snap to the bounds, and Enter or double-click toggles a
+collapsible panel. The grip is a subtle bar that darkens on hover and turns
+focus-blue while dragging.
+
+Styling lives in `@hashti/styles` under `.hashti-resizable*`.
