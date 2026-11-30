@@ -19,4 +19,8 @@ import { ScrollAreaDemo } from "../../src/components/scroll-area-demo";
 | `ScrollAreaScrollbar` | One per axis; shows under `data-visible`. |
 | `ScrollAreaThumb`     | Sizes and moves itself.                   |
 
+The viewport is the platform's own scroller: wheel, trackpad and touch behave
+natively, and arrow keys, Page Up/Down and Home/End scroll it once it or
+something inside it holds keyboard focus.
+
 Styling lives in `@hashti/styles` under `.hashti-scroll-area*` — a slim floating rail with a strong-border thumb.
