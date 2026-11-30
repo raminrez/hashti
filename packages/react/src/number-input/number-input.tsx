@@ -10,11 +10,23 @@ import {
   NumberInputIncrement as UiNumberInputIncrement,
 } from "@ui-sdk/react/number-input";
 
-function NumberInput(props: ComponentProps<typeof UiNumberInput>) {
+function NumberInput({
+  className,
+  "aria-invalid": ariaInvalid,
+  ...props
+}: ComponentProps<typeof UiNumberInput>) {
+  // Standalone (field-less) controls only get aria-invalid from the app; the
+  // styles key on data-invalid, so mirror it. "false" means valid, not invalid.
+  const invalid =
+    ariaInvalid !== undefined &&
+    ariaInvalid !== false &&
+    ariaInvalid !== "false";
   return (
     <UiNumberInput
+      className={join("hashti-number-input", className)}
+      aria-invalid={ariaInvalid}
+      data-invalid={invalid ? "" : undefined}
       {...props}
-      className={join("hashti-number-input", props.className)}
     />
   );
 }

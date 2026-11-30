@@ -77,6 +77,16 @@
   outline-offset: -2px;
 }
 
+.hashti-number-input[data-invalid] .hashti-number-input-group {
+  border-color: var(--hashti-support-error);
+}
+
+/* Blocked steps: at min/max ui-sdk disables the button itself, not the group. */
+.hashti-number-input__step[data-disabled] {
+  color: var(--hashti-text-disabled);
+  cursor: not-allowed;
+}
+
 .hashti-number-input-group[data-readonly] {
   border-style: dashed;
   background: var(--hashti-layer-02);
