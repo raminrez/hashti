@@ -18,4 +18,6 @@ import { OTPInputDemo } from "../../src/components/otp-input-demo";
 | `OTPInputSlot`      | One character box; `data-active`, `data-fake-caret`. |
 | `OTPInputSeparator` | A visual break between groups.                       |
 
+Typing fills the slots from the native input's caret; arrow keys, `Home`/`End` move the active slot (RTL-aware), and `Backspace`/`Delete` clear characters. The slots are drawn only — the hidden input behind them keeps the real focus.
+
 Styling lives in `@hashti/styles` under `.hashti-otp-input*` — control boxes with a focus-blue active slot and a blinking fake caret.
