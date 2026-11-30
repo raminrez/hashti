@@ -1,6 +1,7 @@
 "use client";
 
 import type { ComponentProps } from "react";
+import { join } from "@hashti/utils";
 import {
   Switch as UiSwitch,
   SwitchThumb as UiSwitchThumb,
@@ -15,9 +16,9 @@ interface SwitchProps extends ComponentProps<typeof UiSwitch> {
 function Switch({ size, className, ...props }: SwitchProps) {
   return (
     <UiSwitch
-      className={`hashti-switch${className ? ` ${className}` : ""}`}
       data-size={size}
       {...props}
+      className={join("hashti-switch", className)}
     />
   );
 }
@@ -28,8 +29,8 @@ function SwitchThumb({
 }: ComponentProps<typeof UiSwitchThumb>) {
   return (
     <UiSwitchThumb
-      className={`hashti-switch__thumb${className ? ` ${className}` : ""}`}
       {...props}
+      className={join("hashti-switch__thumb", className)}
     />
   );
 }
