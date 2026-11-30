@@ -117,11 +117,14 @@
 }
 
 @media (hover: hover) {
-  .hashti-alert-dialog-close:not([data-pending]):hover {
+  .hashti-alert-dialog-close:not([data-pending], [data-disabled]):hover {
     background: var(--hashti-background-hover);
   }
 
-  .hashti-alert-dialog-close[data-danger]:not([data-pending]):hover {
+  .hashti-alert-dialog-close[data-danger]:not(
+      [data-pending],
+      [data-disabled]
+    ):hover {
     background: var(--hashti-button-danger-hover);
   }
 }
@@ -138,6 +141,11 @@
   border-color: transparent;
   background: var(--hashti-button-danger-primary);
   color: var(--hashti-text-on-color);
+}
+
+.hashti-alert-dialog-close[data-disabled] {
+  color: var(--hashti-text-disabled);
+  cursor: not-allowed;
 }
 
 .hashti-alert-dialog-close[data-pending] {
