@@ -11,6 +11,36 @@ import {
   PaginationPrevious,
 } from "./pagination";
 
+function ChevronLeft() {
+  return (
+    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+      <path
+        d="m10 3-5 5 5 5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function ChevronRight() {
+  return (
+    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+      <path
+        d="m6 3 5 5-5 5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 const meta = {
   title: "Components/Pagination",
   component: Pagination,
@@ -53,7 +83,9 @@ const meta = {
           {({ items }) => (
             <>
               <PaginationItem>
-                <PaginationPrevious aria-label="Previous page" />
+                <PaginationPrevious aria-label="Previous page">
+                  <ChevronLeft />
+                </PaginationPrevious>
               </PaginationItem>
               {items.map((item) => (
                 <PaginationItem key={item}>
@@ -65,7 +97,9 @@ const meta = {
                 </PaginationItem>
               ))}
               <PaginationItem>
-                <PaginationNext aria-label="Next page" />
+                <PaginationNext aria-label="Next page">
+                  <ChevronRight />
+                </PaginationNext>
               </PaginationItem>
             </>
           )}
