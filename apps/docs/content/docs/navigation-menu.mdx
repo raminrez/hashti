@@ -19,4 +19,6 @@ import { NavigationMenuDemo } from "../../src/components/navigation-menu-demo";
 | `NavigationMenuContent` / `NavigationMenuLink` | The panel of links.                    |
 | `NavigationMenuViewport`                       | The shared panel surface that follows. |
 
+Resting the pointer on a trigger opens its panel; `ArrowDown`/`Enter` opens from the keyboard and moves focus to the first link, arrow keys walk the links, and `Escape` closes the panel and returns focus to the trigger.
+
 Styling lives in `@hashti/styles` under `.hashti-navigation-menu*` — quiet triggers with the popover surface and a viewport that follows the open panel's size.
