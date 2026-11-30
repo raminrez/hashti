@@ -9,7 +9,17 @@ import {
   ComboboxList,
 } from "@hashti/react";
 
-const roles = ["Viewer", "Editor", "Admin"];
+const roles = [
+  "Admin",
+  "Analyst",
+  "Auditor",
+  "Developer",
+  "Editor",
+  "Manager",
+  "Reviewer",
+  "Support",
+  "Viewer",
+];
 
 export function ComboboxDemo() {
   // The root renders no element, so the width lives on a wrapping div.
@@ -21,7 +31,7 @@ export function ComboboxDemo() {
         <ComboboxContent>
           <ComboboxList>
             {roles.map((r) => (
-              <ComboboxItem key={r} value={r}>
+              <ComboboxItem key={r} value={r} disabled={r === "Reviewer"}>
                 {r}
               </ComboboxItem>
             ))}
