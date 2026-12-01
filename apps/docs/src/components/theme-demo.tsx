@@ -15,7 +15,15 @@ import {
 export function ThemeDemo() {
   return (
     <>
-      <Theme theme="dark">
+      <Theme
+        theme="dark"
+        style={{
+          display: "inline-block",
+          padding: "0.75rem 1rem",
+          borderRadius: "var(--hashti-control-radius)",
+          background: "var(--hashti-layer-01)",
+        }}
+      >
         <Dialog>
           <DialogTrigger>Open project details</DialogTrigger>
           <DialogBackdrop />
