@@ -70,11 +70,14 @@ function MailGlyph() {
 
 export function MenuDemo() {
   return (
-    <Menu onAction={(value) => console.log(value)}>
+    <Menu>
       <MenuTrigger>Actions</MenuTrigger>
       <MenuContent>
         <MenuItem value="rename">Rename</MenuItem>
         <MenuItem value="duplicate">Duplicate</MenuItem>
+        <MenuItem value="paste" disabled>
+          Paste
+        </MenuItem>
         <MenuSeparator />
         <MenuSub>
           <MenuSubTrigger>
@@ -126,7 +129,9 @@ export function MenuDemo() {
         <MenuGroup>
           <MenuGroupLabel>Danger zone</MenuGroupLabel>
           <MenuItem value="archive">Archive</MenuItem>
-          <MenuItem value="delete">Delete</MenuItem>
+          <MenuItem value="delete" destructive>
+            Delete
+          </MenuItem>
         </MenuGroup>
       </MenuContent>
     </Menu>

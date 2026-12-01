@@ -82,6 +82,11 @@
   background: var(--hashti-background-hover);
 }
 
+/* DESIGN.md: red means destructive intent. */
+.hashti-menu-item[data-destructive] {
+  color: var(--hashti-text-error);
+}
+
 .hashti-menu-item[data-disabled] {
   color: var(--hashti-text-disabled);
 }
