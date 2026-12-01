@@ -9,6 +9,18 @@ import { TriggerMenuDemo } from "../../src/components/trigger-menu-demo";
 
 <TriggerMenuDemo client:load />
 
+## Parts
+
+| Part                 | Purpose                                                                |
+| -------------------- | ---------------------------------------------------------------------- |
+| `TriggerMenu`        | Owns the trigger characters and the suggestions.                       |
+| `TriggerMenuInput`   | The field; typing a trigger opens the popup at the caret.              |
+| `TriggerMenuContent` | The popup; styled through its `data-slot` (ui-sdk renders it by data). |
+| `TriggerMenuList`    | The row list inside the popup.                                         |
+| `TriggerMenuItem`    | One suggestion; highlight and disabled states.                         |
+| `TriggerMenuStatus`  | The polite live line for loading and failure states.                   |
+| `TriggerMenuEmpty`   | The nothing-to-suggest line.                                           |
+
 ## Notes
 
 Type `@` to open the suggest popup; arrow keys highlight, Enter picks, focus stays in the field. Styling lives in `@hashti/styles` under `.hashti-trigger-menu*` — a field input with the menu popup at the caret.
