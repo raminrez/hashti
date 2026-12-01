@@ -58,6 +58,7 @@
 }
 
 .hashti-calendar__previous:focus-visible,
+.hashti-calendar__previous[data-focus-visible],
 .hashti-calendar__next:focus-visible,
 .hashti-calendar__next[data-focus-visible] {
   outline: 2px solid var(--hashti-focus);
@@ -174,6 +175,7 @@
 }
 
 .hashti-calendar__month-select:focus-visible,
+.hashti-calendar__month-select[data-focus-visible],
 .hashti-calendar__year-select:focus-visible,
 .hashti-calendar__year-select[data-focus-visible] {
   outline: 2px solid var(--hashti-focus);
