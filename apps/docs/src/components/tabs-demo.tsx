@@ -11,10 +11,12 @@ import {
 export function TabsDemo() {
   return (
     <Tabs defaultValue="overview">
-      <TabsList>
+      <TabsList aria-label="Project sections">
         <TabsTab value="overview">Overview</TabsTab>
         <TabsTab value="activity">Activity</TabsTab>
-        <TabsTab value="settings">Settings</TabsTab>
+        <TabsTab value="settings" disabled>
+          Settings
+        </TabsTab>
         <TabsIndicator />
       </TabsList>
       <TabsPanel value="overview">The project at a glance.</TabsPanel>
@@ -33,7 +35,7 @@ export function TabsVerticalDemo() {
       orientation="vertical"
       style={{ display: "flex", gap: "1rem" }}
     >
-      <TabsList>
+      <TabsList aria-label="Project sections">
         <TabsTab value="overview">Overview</TabsTab>
         <TabsTab value="activity">Activity</TabsTab>
         <TabsTab value="settings">Settings</TabsTab>

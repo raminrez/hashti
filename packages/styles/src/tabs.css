@@ -28,7 +28,7 @@
   text-align: start;
 }
 
-.hashti-tabs-tab[data-orientation="vertical"][data-selected] {
+.hashti-tabs-tab[data-selected] {
   color: var(--hashti-text-primary);
 }
 
