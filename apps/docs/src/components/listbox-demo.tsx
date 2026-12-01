@@ -17,6 +17,19 @@ function Check() {
   );
 }
 
+const toppings = [
+  "Basil",
+  "Olive",
+  "Mushroom",
+  "Mozzarella",
+  "Prosciutto",
+  "Rocket",
+  "Parmesan",
+  "Pineapple",
+  "Anchovy",
+  "Jalapeño",
+];
+
 export function ListboxDemo() {
   return (
     <Listbox
@@ -24,24 +37,18 @@ export function ListboxDemo() {
       defaultValue="basil"
       style={{ maxWidth: 280 }}
     >
-      <ListboxItem value="basil">
-        Basil
-        <ListboxItemIndicator>
-          <Check />
-        </ListboxItemIndicator>
-      </ListboxItem>
-      <ListboxItem value="olive">
-        Olive
-        <ListboxItemIndicator>
-          <Check />
-        </ListboxItemIndicator>
-      </ListboxItem>
-      <ListboxItem value="mushroom">
-        Mushroom
-        <ListboxItemIndicator>
-          <Check />
-        </ListboxItemIndicator>
-      </ListboxItem>
+      {toppings.map((topping) => (
+        <ListboxItem
+          key={topping}
+          value={topping.toLowerCase()}
+          disabled={topping === "Pineapple"}
+        >
+          {topping}
+          <ListboxItemIndicator>
+            <Check />
+          </ListboxItemIndicator>
+        </ListboxItem>
+      ))}
     </Listbox>
   );
 }

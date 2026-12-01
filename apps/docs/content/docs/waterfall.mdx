@@ -22,4 +22,6 @@ import { WaterfallDemo } from "../../src/components/waterfall-demo";
 | `WaterfallCell`                                     | A column of your own, like a size or status.                  |
 | `WaterfallBar`                                      | The span on the time axis.                                    |
 
-Styling lives in `@hashti/styles` under `.hashti-waterfall*` — a bordered panel, hairline row rules, tinted bars placed from the row's geometry variables, and a selected row that deepens its bar.
+Keyboard: Up and Down move between rows; Enter or Space selects the focused row; an arrow key or the indicator expands and collapses a span with children.
+
+Styling lives in `@hashti/styles` under `.hashti-waterfall*` — a bordered panel, hairline row rules, tinted bars placed from the row's geometry variables, and a selected row in the selected tint whose bar keeps its data ink (the pale tint would vanish on the fill).

@@ -38,7 +38,8 @@
   outline: none;
 }
 
-.hashti-date-input:has([data-slot="date-input-segment"]:focus-visible) {
+.hashti-date-input:has([data-slot="date-input-segment"]:focus-visible),
+.hashti-date-input:has([data-slot="date-input-segment"][data-focus-visible]) {
   outline: 2px solid var(--hashti-focus);
   outline-offset: 2px;
 }

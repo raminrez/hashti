@@ -19,7 +19,8 @@
   }
 }
 
-.hashti-drawer-trigger:focus-visible {
+.hashti-drawer-trigger:focus-visible,
+.hashti-drawer-trigger[data-focus-visible] {
   outline: 2px solid var(--hashti-focus);
   outline-offset: 3px;
 }
@@ -29,10 +30,20 @@
   cursor: not-allowed;
 }
 
-/* The drawer manages the backdrop's opacity; only the colour is styled here. */
+/* The drawer manages the backdrop's opacity; only the colour is styled here.
+   Top-layer popovers have no default size — dialog.css sets this geometry. */
 .hashti-drawer-backdrop {
+  position: fixed;
+  inset: 0;
   background: var(--hashti-overlay);
   backdrop-filter: blur(6px);
+}
+
+/* The blur is optional by design and off for coarse pointers. */
+@media (pointer: coarse) {
+  .hashti-drawer-backdrop {
+    backdrop-filter: none;
+  }
 }
 
 .hashti-drawer-content {
@@ -97,12 +108,14 @@
   border: none;
   padding: 0;
   margin-block: 0.5rem;
+  margin-inline: auto;
   border-radius: 999px;
   background: var(--hashti-border-strong-01);
   cursor: grab;
 }
 
-.hashti-drawer-handle:focus-visible {
+.hashti-drawer-handle:focus-visible,
+.hashti-drawer-handle[data-focus-visible] {
   outline: 2px solid var(--hashti-focus);
   outline-offset: 2px;
 }
@@ -152,7 +165,8 @@
   }
 }
 
-.hashti-drawer-close:focus-visible {
+.hashti-drawer-close:focus-visible,
+.hashti-drawer-close[data-focus-visible] {
   outline: 2px solid var(--hashti-focus);
   outline-offset: -2px;
 }

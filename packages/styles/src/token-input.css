@@ -18,7 +18,8 @@
 
 /* The editor is the focusable element itself; :has covers a focused token part. */
 .hashti-token-input-editor:focus-visible,
-.hashti-token-input-editor:has(:focus-visible) {
+.hashti-token-input-editor:has(:focus-visible),
+.hashti-token-input-editor:has([data-focus-visible]) {
   outline: 2px solid var(--hashti-focus);
   outline-offset: 2px;
 }
@@ -34,6 +35,11 @@
   background: var(--hashti-button-disabled);
   color: var(--hashti-text-disabled);
   cursor: not-allowed;
+}
+
+.hashti-token-input-editor[data-readonly] {
+  border-style: dashed;
+  background: var(--hashti-layer-accent-01);
 }
 
 .hashti-token-input-token {
@@ -80,12 +86,17 @@
   }
 }
 
-.hashti-token-input-token-remove:focus-visible {
+.hashti-token-input-token-remove:focus-visible,
+.hashti-token-input-token-remove[data-focus-visible] {
   outline: 2px solid var(--hashti-focus);
   outline-offset: 2px;
 }
 
 .hashti-token-input-token-remove[data-disabled] {
   color: var(--hashti-text-disabled);
+  cursor: not-allowed;
+}
+
+.hashti-token-input-token-remove[data-readonly] {
   cursor: not-allowed;
 }

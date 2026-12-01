@@ -19,7 +19,9 @@ export function SegmentedControlVerticalDemo() {
       <SegmentedControlIndicator />
       <SegmentedControlItem value="top">Top</SegmentedControlItem>
       <SegmentedControlItem value="middle">Middle</SegmentedControlItem>
-      <SegmentedControlItem value="bottom">Bottom</SegmentedControlItem>
+      <SegmentedControlItem value="bottom" disabled>
+        Bottom
+      </SegmentedControlItem>
     </SegmentedControl>
   );
 }

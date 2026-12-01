@@ -42,9 +42,9 @@
   }
 }
 
+/* Disabled keeps its surface and mutes the ink — the arrow must not lose the
+   control chrome its enabled sibling has. */
 .hashti-carousel-arrow[data-disabled] {
-  border-color: transparent;
-  background: transparent;
   color: var(--hashti-text-disabled);
   cursor: not-allowed;
 }
@@ -71,7 +71,9 @@
 }
 
 .hashti-carousel-arrow:focus-visible,
-.hashti-carousel-indicator:focus-visible {
+.hashti-carousel-arrow[data-focus-visible],
+.hashti-carousel-indicator:focus-visible,
+.hashti-carousel-indicator[data-focus-visible] {
   outline: var(--hashti-focus-width) solid var(--hashti-focus);
   outline-offset: var(--hashti-focus-offset);
 }

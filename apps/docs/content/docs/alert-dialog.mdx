@@ -20,4 +20,4 @@ import { AlertDialogDemo } from "../../src/components/alert-dialog-demo";
 | `AlertDialogTitle` / `AlertDialogDescription` | The question and context.                                                                                                              |
 | `AlertDialogClose`                            | One answer; `value="confirm"` is the agreeing one. `data-danger` (set by you; ui-sdk only emits `data-pending`) marks destructive ink. |
 
-Styling lives in `@hashti/styles` under `.hashti-alert-dialog*` — the dialog surface with answer buttons; the destructive answer carries error ink. An outside press does not dismiss it; Escape does, and any Close part answers.
+Styling lives in `@hashti/styles` under `.hashti-alert-dialog*` — the dialog surface with answer buttons; the destructive answer carries error ink. An outside press does not dismiss it; Escape does, and any Close part answers. While open, focus starts on the first answer, Tab cycles through the answers, and closing returns focus to the trigger.

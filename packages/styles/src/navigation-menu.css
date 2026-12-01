@@ -39,7 +39,8 @@
   }
 }
 
-.hashti-navigation-menu-trigger:focus-visible {
+.hashti-navigation-menu-trigger:focus-visible,
+.hashti-navigation-menu-trigger[data-focus-visible] {
   outline: 2px solid var(--hashti-focus);
   outline-offset: 3px;
 }
@@ -75,11 +76,17 @@
   scale: 0.98;
 }
 
+/* Inside the viewport the panel chrome (border, fill, shadow, radius) comes
+   from the viewport itself; the content's own chrome would double it. */
 .hashti-navigation-menu-viewport > [data-slot="navigation-menu-content"] {
   position: absolute;
   inset-block-start: 0;
   inset-inline-start: 0;
   inline-size: max-content;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .hashti-navigation-menu-link {
@@ -89,6 +96,12 @@
   color: var(--hashti-text-primary);
   font-size: 0.875rem;
   text-decoration: none;
+}
+
+.hashti-navigation-menu-link:focus-visible,
+.hashti-navigation-menu-link[data-focus-visible] {
+  outline: 2px solid var(--hashti-focus);
+  outline-offset: 3px;
 }
 
 @media (hover: hover) {

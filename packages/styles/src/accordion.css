@@ -52,7 +52,8 @@
   color: var(--hashti-text-secondary);
 }
 
-.hashti-accordion__trigger:focus-visible {
+.hashti-accordion__trigger:focus-visible,
+.hashti-accordion__trigger[data-focus-visible] {
   outline: 2px solid var(--hashti-focus);
   outline-offset: 3px;
 }

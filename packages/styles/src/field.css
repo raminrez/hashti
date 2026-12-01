@@ -23,10 +23,6 @@
   color: var(--hashti-text-secondary);
 }
 
-.hashti-field__description[data-invalid] {
-  color: var(--hashti-text-error);
-}
-
 .hashti-field__error {
   margin-block-start: -0.5625rem;
   padding: 0.25rem 0.75rem;
@@ -42,7 +38,8 @@
   z-index: 1;
 }
 
-.hashti-field[data-invalid] :is(.hashti-input, .hashti-textarea) {
+.hashti-field[data-invalid]
+  :is(.hashti-input, .hashti-textarea, .hashti-select-trigger) {
   position: relative;
   z-index: 2;
   border-end-start-radius: var(--hashti-border-radius-recovery);

@@ -56,7 +56,8 @@
 }
 
 .hashti-slider-thumb[data-dragging],
-.hashti-slider-thumb:has(:focus-visible) {
+.hashti-slider-thumb:has(:focus-visible),
+.hashti-slider-thumb:has([data-focus-visible]) {
   inline-size: 1.25rem;
   block-size: 1.25rem;
 }
@@ -65,7 +66,8 @@
   cursor: grabbing;
 }
 
-.hashti-slider-thumb:has(:focus-visible) {
+.hashti-slider-thumb:has(:focus-visible),
+.hashti-slider-thumb:has([data-focus-visible]) {
   outline: 2px solid var(--hashti-focus);
   outline-offset: 2px;
 }
@@ -77,6 +79,15 @@
 
 .hashti-slider-control[data-disabled] {
   cursor: not-allowed;
+}
+
+/* Disabled keeps its value legible but drops the interactive blue. */
+.hashti-slider-control[data-disabled] .hashti-slider-indicator {
+  background: var(--hashti-border-disabled);
+}
+
+.hashti-slider-control[data-disabled] .hashti-slider-thumb {
+  background: var(--hashti-button-disabled);
 }
 
 .hashti-slider-thumb[data-disabled] {

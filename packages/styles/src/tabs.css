@@ -28,7 +28,7 @@
   text-align: start;
 }
 
-.hashti-tabs-tab[data-orientation="vertical"][data-selected] {
+.hashti-tabs-tab[data-selected] {
   color: var(--hashti-text-primary);
 }
 
@@ -43,7 +43,8 @@
   cursor: not-allowed;
 }
 
-.hashti-tabs-tab:focus-visible {
+.hashti-tabs-tab:focus-visible,
+.hashti-tabs-tab[data-focus-visible] {
   outline: 2px solid var(--hashti-focus);
   outline-offset: 3px;
 }

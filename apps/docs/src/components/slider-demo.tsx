@@ -11,15 +11,25 @@ import {
 
 export function SliderDemo() {
   return (
-    <Slider defaultValue={60} aria-label="Volume">
-      <SliderValue />
-      <SliderControl>
-        <SliderTrack>
-          <SliderIndicator />
-          <SliderThumb />
-        </SliderTrack>
-      </SliderControl>
-    </Slider>
+    <div style={{ display: "grid", gap: "1rem" }}>
+      <Slider defaultValue={60} aria-label="Volume">
+        <SliderValue />
+        <SliderControl>
+          <SliderTrack>
+            <SliderIndicator />
+            <SliderThumb />
+          </SliderTrack>
+        </SliderControl>
+      </Slider>
+      <Slider defaultValue={40} disabled aria-label="Muted level">
+        <SliderControl>
+          <SliderTrack>
+            <SliderIndicator />
+            <SliderThumb />
+          </SliderTrack>
+        </SliderControl>
+      </Slider>
+    </div>
   );
 }
 

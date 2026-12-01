@@ -11,4 +11,8 @@ import { TimeInputDemo } from "../../src/components/time-input-demo";
 
 ## Notes
 
-The root renders its segments (hour/minute, plus seconds and AM/PM per props). Styling mirrors DateInput — one bordered field, empty segments in secondary ink.
+The root renders its segments (hour/minute, plus seconds and AM/PM per props).
+Styling mirrors DateInput — one bordered field, empty segments in secondary
+ink, disabled and invalid keyed on the field state, and the focus ring on the
+root rather than the segments (composite-group pattern). Arrow keys move
+between segments, typing fills the focused one.

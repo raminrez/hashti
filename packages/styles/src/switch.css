@@ -31,7 +31,8 @@
   outline: 1px solid var(--hashti-support-error);
 }
 
-.hashti-switch:focus-visible {
+.hashti-switch:focus-visible,
+.hashti-switch[data-focus-visible] {
   outline: 2px solid var(--hashti-focus);
   outline-offset: 2px;
 }
@@ -62,6 +63,17 @@
 
 .hashti-switch[data-size="sm"][data-checked] .hashti-switch__thumb {
   translate: 1rem -50%;
+}
+
+/* translate is physical: reverse the slide under rtl, per ui-sdk's contract. */
+:where([dir="rtl"]) .hashti-switch[data-checked] .hashti-switch__thumb {
+  translate: -1.25rem -50%;
+}
+
+:where([dir="rtl"])
+  .hashti-switch[data-size="sm"][data-checked]
+  .hashti-switch__thumb {
+  translate: -1rem -50%;
 }
 
 .hashti-switch[data-disabled] .hashti-switch__thumb {

@@ -25,7 +25,8 @@
   }
 }
 
-.hashti-file-input-trigger:focus-visible {
+.hashti-file-input-trigger:focus-visible,
+.hashti-file-input-trigger[data-focus-visible] {
   outline: 2px solid var(--hashti-focus);
   outline-offset: 2px;
 }
@@ -76,6 +77,18 @@
   cursor: not-allowed;
 }
 
+/* Disabled mutes the whole control: rows and their remove buttons too. */
+.hashti-file-input[data-disabled] .hashti-file-input-item {
+  border-color: var(--hashti-border-disabled);
+  background: var(--hashti-button-disabled);
+  color: var(--hashti-text-disabled);
+}
+
+.hashti-file-input[data-disabled] .hashti-file-input-item-remove {
+  color: var(--hashti-text-disabled);
+  cursor: not-allowed;
+}
+
 .hashti-file-input-list {
   display: grid;
   gap: 0.25rem;
@@ -116,7 +129,8 @@
   }
 }
 
-.hashti-file-input-item-remove:focus-visible {
+.hashti-file-input-item-remove:focus-visible,
+.hashti-file-input-item-remove[data-focus-visible] {
   outline: 2px solid var(--hashti-focus);
   outline-offset: 2px;
 }

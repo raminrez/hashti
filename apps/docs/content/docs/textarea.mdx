@@ -14,6 +14,12 @@ import { Textarea } from "@hashti/react";
     rows={4}
   />
   <Textarea
+    aria-label="Feedback"
+    aria-invalid
+    defaultValue="This entry is not valid."
+    rows={2}
+  />
+  <Textarea
     aria-label="Notes"
     defaultValue="Read-only notes."
     readOnly
@@ -25,6 +31,9 @@ import { Textarea } from "@hashti/react";
 ## Props
 
 Textarea passes every native textarea prop through — `rows`, `placeholder`,
-`maxLength` — plus ui-sdk's controlled state and change reasons.
+`maxLength` — plus ui-sdk's controlled state and change reasons, `autoResize`
+to grow with the content, and `submitShortcut` (`"enter"` or `"mod+enter"`)
+to run `onSubmit`; without it, Enter adds a line and the form's own submit
+shortcut applies.
 
-Styling lives in `@hashti/styles` under `.hashti-textarea`: the input control recipes with multi-line geometry and vertical-only resizing.
+Styling lives in `@hashti/styles` under `.hashti-textarea`: the input control recipes with multi-line geometry and vertical-only resizing. A passed `aria-invalid` is mirrored to `data-invalid`, which turns the border to the error color.

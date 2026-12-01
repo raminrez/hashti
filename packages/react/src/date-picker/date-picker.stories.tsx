@@ -62,6 +62,7 @@ const meta = {
         }}
         style={{ maxInlineSize: range ? 420 : 260 }}
       >
+        <DatePickerHint />
         <div className="hashti-date-picker__field">
           <DatePickerInput
             aria-label={range ? "Start date" : "Due date"}
@@ -86,7 +87,6 @@ const meta = {
             <CalendarIcon />
           </DatePickerTrigger>
         </div>
-        <DatePickerHint />
         <DatePickerContent />
       </DatePicker>
     );
@@ -108,4 +108,8 @@ export const Range: Story = {
     months: 2,
     defaultValue: ["2026-10-12", "2026-10-16"],
   },
+};
+
+export const Disabled: Story = {
+  args: { disabled: true },
 };

@@ -50,7 +50,9 @@
 }
 
 .hashti-pagination-link:focus-visible,
-.hashti-pagination-step:focus-visible {
+.hashti-pagination-link[data-focus-visible],
+.hashti-pagination-step:focus-visible,
+.hashti-pagination-step[data-focus-visible] {
   outline: 2px solid var(--hashti-focus);
   outline-offset: 2px;
 }

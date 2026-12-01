@@ -34,6 +34,10 @@
 
 .hashti-tree-item-label[data-selected] {
   background: var(--hashti-background-selected);
+
+  /* The fill supports the indicator; focus ink is the second signal, the same
+     pairing Toggle and navigation-current use. */
+  color: var(--hashti-focus);
 }
 
 .hashti-tree-item-label[data-current] {
@@ -52,7 +56,8 @@
 }
 
 /* Focus stays on the item, so the ring follows its row. */
-.hashti-tree-item:focus-visible > .hashti-tree-item-label {
+.hashti-tree-item:focus-visible > .hashti-tree-item-label,
+.hashti-tree-item[data-focus-visible] > .hashti-tree-item-label {
   outline: var(--hashti-focus-width) solid var(--hashti-focus);
   outline-offset: var(--hashti-focus-offset);
 }

@@ -8,6 +8,10 @@
   color: var(--hashti-text-primary);
   font-size: 1rem;
   line-height: 1.5rem;
+
+  /* A mention field grows with content; the UA resize grip is chrome the
+     component never designed (TokenInput, its sibling, has none). */
+  resize: none;
   transition: border-color var(--hashti-duration-fast-01)
     var(--hashti-ease-entrance);
 }
@@ -18,7 +22,8 @@
 }
 
 /* The ring is the open affordance: the border does not change with data-open. */
-.hashti-trigger-menu-input:focus-visible {
+.hashti-trigger-menu-input:focus-visible,
+.hashti-trigger-menu-input[data-focus-visible] {
   outline: 2px solid var(--hashti-focus);
   outline-offset: 2px;
 }

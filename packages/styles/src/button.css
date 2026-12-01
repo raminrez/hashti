@@ -27,7 +27,8 @@
   min-block-size: 3rem;
 }
 
-.hashti-button:focus-visible {
+.hashti-button:focus-visible,
+.hashti-button[data-focus-visible] {
   outline: 2px solid var(--hashti-focus);
   outline-offset: 3px;
 }
@@ -115,6 +116,13 @@
 
 .hashti-button[data-variant="ghost"] {
   padding-inline: 0.75rem;
+}
+
+/* A pressed toggle-button keeps the selected vocabulary: selected fill with
+   focus ink, so the active state survives the variant backgrounds above. */
+.hashti-button[aria-pressed="true"] {
+  background: var(--hashti-background-selected);
+  color: var(--hashti-focus);
 }
 
 .hashti-button[data-variant="primary"][data-disabled],

@@ -37,11 +37,13 @@
 }
 
 /* The group is the field: the ring sits on it, not the inner input. */
-.hashti-number-input__control:focus-visible {
+.hashti-number-input__control:focus-visible,
+.hashti-number-input__control[data-focus-visible] {
   outline: none;
 }
 
-.hashti-number-input-group:has(:focus-visible) {
+.hashti-number-input-group:has(:focus-visible),
+.hashti-number-input-group:has([data-focus-visible]) {
   outline: 2px solid var(--hashti-focus);
   outline-offset: 2px;
 }
@@ -69,9 +71,20 @@
 }
 
 /* Negative offset: the group clips, so the ring is drawn inside the button. */
-.hashti-number-input__step:focus-visible {
+.hashti-number-input__step:focus-visible,
+.hashti-number-input__step[data-focus-visible] {
   outline: 2px solid var(--hashti-focus);
   outline-offset: -2px;
+}
+
+.hashti-number-input[data-invalid] .hashti-number-input-group {
+  border-color: var(--hashti-support-error);
+}
+
+/* Blocked steps: at min/max ui-sdk disables the button itself, not the group. */
+.hashti-number-input__step[data-disabled] {
+  color: var(--hashti-text-disabled);
+  cursor: not-allowed;
 }
 
 .hashti-number-input-group[data-readonly] {

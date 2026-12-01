@@ -40,6 +40,9 @@ export function ToolbarDemo() {
         <ToolbarButton aria-label="Align center">
           <Icon d="M3 4h10M5 8h6M4 12h8" />
         </ToolbarButton>
+        <ToolbarButton aria-label="Align right" disabled>
+          <Icon d="M3 4h10M7 8h4M4 12h8" />
+        </ToolbarButton>
       </ToolbarGroup>
       <ToolbarSeparator />
       <ToolbarInput
