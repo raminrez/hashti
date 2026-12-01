@@ -56,7 +56,8 @@
 }
 
 /* Focus stays on the item, so the ring follows its row. */
-.hashti-tree-item:focus-visible > .hashti-tree-item-label {
+.hashti-tree-item:focus-visible > .hashti-tree-item-label,
+.hashti-tree-item[data-focus-visible] > .hashti-tree-item-label {
   outline: var(--hashti-focus-width) solid var(--hashti-focus);
   outline-offset: var(--hashti-focus-offset);
 }
