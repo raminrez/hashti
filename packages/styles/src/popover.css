@@ -25,6 +25,10 @@
   outline-offset: 3px;
 }
 
+.hashti-popover-trigger[data-open] {
+  background: var(--hashti-background-hover);
+}
+
 .hashti-popover-trigger[data-disabled] {
   color: var(--hashti-text-disabled);
   cursor: not-allowed;
