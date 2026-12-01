@@ -104,3 +104,37 @@ Heights`, story-only overrides) measured all six offenders; decided
   across every surface — the 2026-11-23 pass kept it and flags it once here.
   Next step: a DESIGN.md line either blessing the borderless rest state or
   defining one; do not patch component by component.
+
+Recorded from the 2026-12-01 fleet audit (all 58 components cycled; reports in
+`/private/var/folders/.../opencode/hashti-fleet/findings/`). These are the
+`needs decision` items workers recorded instead of improvising:
+
+- **G12 — Timeline horizontal orientation has no designed layout.** The CSS
+  lays items out on a vertical grid; with `data-orientation="horizontal"`
+  every part keeps the vertical geometry, so a horizontal timeline renders
+  wrong. The stories expose the orientation control. Next step: design where
+  title/time/description sit and how the connector runs horizontally, then a
+  `data-orientation="horizontal"` stylesheet section.
+- **G13 — Combobox async `data-pending` unpainted.** ui-sdk emits it on the
+  "create option" row; no design expectation exists. Next step: DESIGN.md
+  decision (muted ink vs spinner) and one CSS rule.
+- **G14 — Invalid paint in chips-mode combobox.** ui-sdk's field puts
+  `data-invalid` on the control, but in multiple mode the chips container is
+  the field visually; an invalid chips combobox paints only the bare input.
+  Next step: decide which part carries invalid paint in chips mode.
+- **G15 — Unwrapped ui-sdk parts (family-wide pattern).** Six wrappers omit
+  ui-sdk parts: PopoverArrow/PopoverShortcut, NumberInputScrubArea(+Cursor),
+  NavigationMenuLinkIcon/Indicator, CarouselPlayToggle, CheckboxGroup (plus
+  its `.hashti-checkbox-group` styles). Adding them unused trips knip's
+  zero-dead-code baseline, and each needs a visual design (arrow tip, scrub
+  cursor, indicator, play icon, group presentation). Next step: one decision
+  — wrap-and-design each, or record "wrapper ships the parts Hashti designs"
+  as the contract; then land part+design together.
+- **G16 — `data-readonly` family split.** Text controls (input, textarea,
+  combobox, token-input) paint readonly dashed + accent surface; radio (and
+  checkbox/switch by extension) emit it unpainted. Painting radio alone
+  breaks family consistency. Next step: decide what readonly means on
+  selection controls (G8 overlaps here).
+- **G17 — image-cropper `status` (loading/error) has no visual treatment.**
+  ui-sdk exposes it; no design expectation recorded. Next step: decide
+  whether loading/error paint is needed or document as consumer-owned.
