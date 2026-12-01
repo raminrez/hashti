@@ -1,6 +1,7 @@
 "use client";
 
 import type { ComponentProps } from "react";
+import { join } from "@hashti/utils";
 import { Separator as UiSeparator } from "@ui-sdk/react/separator";
 
 function Separator({
@@ -8,10 +9,7 @@ function Separator({
   ...props
 }: ComponentProps<typeof UiSeparator>) {
   return (
-    <UiSeparator
-      className={`hashti-separator${className ? ` ${className}` : ""}`}
-      {...props}
-    />
+    <UiSeparator className={join("hashti-separator", className)} {...props} />
   );
 }
 
