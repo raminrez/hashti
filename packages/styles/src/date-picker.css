@@ -42,6 +42,14 @@
   border-color: var(--hashti-support-error);
 }
 
+/* ui-sdk puts data-readonly on the root and the plain readonly attribute on
+   the input; the field recipe's dashed cue covers both. */
+.hashti-date-picker[data-readonly] .hashti-date-picker-input,
+.hashti-date-picker-input[readonly] {
+  border-style: dashed;
+  background: var(--hashti-layer-02);
+}
+
 .hashti-date-picker-input[data-disabled] {
   border-color: var(--hashti-border-disabled);
   background: var(--hashti-button-disabled);
@@ -186,8 +194,9 @@
 }
 
 /* ui-sdk's popup renders its header as an anonymous div around Previous,
-   heading, Next — give it the Calendar header's flex row. */
-.hashti-date-picker-content > div:first-child {
+   heading, Next — give it the Calendar header's flex row. The slot anchor
+   keeps the target on ui-sdk data attributes, not element position. */
+.hashti-date-picker-content div:has(> [data-slot="calendar-previous"]) {
   display: flex;
   align-items: center;
   gap: 0.25rem;
@@ -239,6 +248,14 @@
   }
 }
 
+.hashti-date-picker-content [data-slot="calendar-previous"]:focus-visible,
+.hashti-date-picker-content [data-slot="calendar-previous"][data-focus-visible],
+.hashti-date-picker-content [data-slot="calendar-next"]:focus-visible,
+.hashti-date-picker-content [data-slot="calendar-next"][data-focus-visible] {
+  outline: 2px solid var(--hashti-focus);
+  outline-offset: 2px;
+}
+
 .hashti-date-picker-content [data-slot="calendar-heading"] {
   flex: 1;
   margin: 0;
@@ -251,7 +268,10 @@
 
 .hashti-date-picker-content [data-slot="calendar-grid"] {
   border-collapse: collapse;
-  inline-size: 100%;
+
+  /* auto, not 100%: the content is fit-content and absolutely positioned —
+     a full-width table inflates its max-content to the viewport. */
+  inline-size: auto;
   table-layout: fixed;
 }
 
@@ -294,6 +314,18 @@
   font-weight: 700;
 }
 
+.hashti-date-picker-content [data-slot="calendar-day"][data-disabled],
+.hashti-date-picker-content [data-slot="calendar-day"][data-unavailable] {
+  color: var(--hashti-text-disabled);
+  cursor: not-allowed;
+}
+
 .hashti-date-picker-content [data-slot="calendar-day"][data-outside] {
   color: var(--hashti-text-secondary);
+}
+
+.hashti-date-picker-content [data-slot="calendar-day"]:focus-visible,
+.hashti-date-picker-content [data-slot="calendar-day"][data-focus-visible] {
+  outline: 2px solid var(--hashti-focus);
+  outline-offset: 2px;
 }

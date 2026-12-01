@@ -109,3 +109,7 @@ export const Range: Story = {
     defaultValue: ["2026-10-12", "2026-10-16"],
   },
 };
+
+export const Disabled: Story = {
+  args: { disabled: true },
+};
