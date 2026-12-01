@@ -22,6 +22,14 @@
   outline: none;
 }
 
+/* The panel is the field: the input stays bare and the ring sits on the root
+   (composite-field pattern, as date-input). */
+.hashti-command:has(.hashti-command-input:focus-visible),
+.hashti-command:has(.hashti-command-input[data-focus-visible]) {
+  outline: 2px solid var(--hashti-focus);
+  outline-offset: 2px;
+}
+
 .hashti-command-input::placeholder {
   color: var(--hashti-text-secondary);
   opacity: 1;
@@ -84,6 +92,12 @@
   font-size: 0.8125rem;
   line-height: 1.25rem;
   text-align: center;
+}
+
+/* With matches, the part renders null children but keeps its element —
+   an empty box would read as dead space under the list. */
+.hashti-command-empty:empty {
+  display: none;
 }
 
 .hashti-command__skeleton-row {
