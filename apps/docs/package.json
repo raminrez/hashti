@@ -13,16 +13,19 @@
   },
   "dependencies": {
     "@astrojs/react": "^7.1.7",
+    "@fumadocs/astro": "0.3.0",
     "@hashti/react": "workspace:*",
     "@hashti/styles": "workspace:*",
-    "@fumadocs/astro": "0.3.0",
+    "@ui-sdk/vue": "0.1.0-beta.13",
+    "@ui-sdk/web": "0.1.0-beta.13",
     "astro": "^7.4.10",
     "fumadocs-core": "16.19.4",
     "fumadocs-ui": "npm:@fumadocs/base-ui@16.19.4",
     "react": "catalog:",
     "react-dom": "catalog:",
     "sharp": "^0.35.5",
-    "takumi-js": "^2.20.0"
+    "takumi-js": "^2.20.0",
+    "vue": "3.5.47"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",

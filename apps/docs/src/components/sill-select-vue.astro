@@ -1,0 +1,81 @@
+<div
+  class="hashti-theme my-4 rounded-lg p-4"
+  data-hashti-sill
+  data-sill-framework="vue"
+  data-sill-vue
+  data-theme="light"
+  data-density="compact"
+  lang="en"
+  dir="ltr"
+>
+  <div data-sill-vue-mount></div>
+</div>
+
+<script>
+  import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectLabel,
+    SelectTrigger,
+    SelectValue,
+  } from "@ui-sdk/vue/select";
+  import { createApp, h, ref } from "vue";
+
+  const cities = [
+    { value: "tehran", label: "Tehran" },
+    { value: "shiraz", label: "Shiraz" },
+    { value: "isfahan", label: "Isfahan", disabled: true },
+    { value: "tabriz", label: "Tabriz" },
+  ];
+
+  const initialCity = "tehran";
+
+  for (const scope of document.querySelectorAll<HTMLElement>("[data-sill-vue]")) {
+    const mount = scope.querySelector("[data-sill-vue-mount]");
+    if (!mount) continue;
+
+    const city = ref<string | null>(initialCity);
+
+    createApp({
+      render: () =>
+        h("form", {
+          class: "grid max-w-xs gap-2",
+          onReset: (event: Event) => {
+            // UI SDK's Vue form input loses its value on native reset in beta.13.
+            event.preventDefault();
+            city.value = initialCity;
+          },
+        }, [
+          h(
+            Select,
+            {
+              name: "city",
+              value: city.value,
+              "onUpdate:value": (value: string | null) => { city.value = value; },
+              container: scope,
+            },
+            {
+              default: () => [
+                h(SelectLabel, { class: "hashti-select__label" }, () => "City"),
+                h(SelectTrigger, { class: "hashti-select-trigger" }, () => [
+                  h(SelectValue, { class: "hashti-select__value" }),
+                  h("span", { "aria-hidden": "true" }, "⌄"),
+                ]),
+                h(SelectContent, { class: "hashti-select-content" }, () =>
+                  cities.map((option) =>
+                    h(
+                      SelectItem,
+                      { ...option, key: option.value, class: "hashti-select-item" },
+                      () => option.label,
+                    ),
+                  ),
+                ),
+              ],
+            },
+          ),
+          h("button", { type: "reset", class: "justify-self-start underline" }, "Reset"),
+        ]),
+    }).mount(mount);
+  }
+</script>

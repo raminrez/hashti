@@ -4,6 +4,9 @@ description: Chooses one option from a popup list.
 ---
 
 import { SelectDemo } from "../../src/components/select-demo";
+import { SillSelectDemo } from "../../src/components/sill-select-demo";
+import SillSelectVue from "../../src/components/sill-select-vue.astro";
+import SillSelectWeb from "../../src/components/sill-select-web.astro";
 
 ## Usage
 
@@ -23,3 +26,17 @@ Pair the select with `Field` for a label, description and error: a `Field` marke
 Styling lives in `@hashti/styles` under `.hashti-select-*` — a field-style trigger, an 18px popover surface with the design shadow, items highlighted in background-hover as the keyboard moves and the selected item's check in focus blue.
 
 Keyboard: Enter or ArrowDown opens the popup, the arrows move the highlight, Enter commits, Escape closes.
+
+## Sill pilot
+
+The preview applies Sill tokens to the same Select parts. Try the three densities, the dark palette, and the Persian labels and direction.
+
+<SillSelectDemo client:load />
+
+### Vue
+
+<SillSelectVue />
+
+### Web Components
+
+<SillSelectWeb />
