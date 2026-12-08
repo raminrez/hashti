@@ -1,6 +1,6 @@
 # ADR 0001 · Pilot Sill with Select
 
-**Status** Accepted for pilot
+**Status** Accepted for pilot. Public scope updated by [ADR 0002](0002-public-sill-direction.md).
 
 **Date** 2026-12-08
 
@@ -28,7 +28,7 @@ Persian specimens resolve Dana through a local font face and include a fallback 
 
 Run the docs server with `bun run dev`, then use `node scripts/check-sill-select.mjs`. The browser check covers keyboard navigation, disabled options, Escape and focus restoration, Latin and Persian typeahead, theme and portal scope, density, reduced motion, popup width and form reset at 320 and 1280 px in Chromium. A separate Chromium smoke check verified touch selection and dismissal with coarse-pointer targets at least 44 px, found no tagged axe violations in the closed specimens, and confirmed the local DanaVF face was used for Persian glyphs.
 
-The [active rollout plan](../../plans/sill-rollout.md) tracks open checks, evidence, and the criteria for expanding beyond Select.
+These results were recorded on UI SDK beta.13. The [active rollout plan](../../plans/sill-rollout.md) tracks current work.
 
 ## Pilot gates
 
@@ -39,7 +39,7 @@ The [active rollout plan](../../plans/sill-rollout.md) tracks open checks, evide
 
 ## Consequences
 
-The token bridge lets consumers try Sill while keeping existing Frame behavior and styling as the default. Hashti maintains one style contract across targets and depends on UI SDK support for interaction parity. Expansion stays component-by-component and depends on the pilot gates for each target.
+The token bridge lets consumers try Sill while keeping existing Frame behavior and styling as the default. Hashti maintains one style contract across targets and depends on UI SDK support for interaction parity. The pilot gates document the original acceptance criteria. [ADR 0002](0002-public-sill-direction.md) sets the current rollout scope.
 
 ## Repository references
 

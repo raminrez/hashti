@@ -23,7 +23,7 @@ used by Hashti are retained in [tokens.json](tokens.json).
 
 ## Token workflow
 
-Frame remains the default. For the pilot, apply `data-hashti-sill`,
+Frame is the current default in code. For scoped Sill specimens, apply `data-hashti-sill`,
 `data-theme="light|dark"`, and
 `data-density="compact|balanced|comfortable"` to the ancestor that also
 contains the overlay portal. Set `lang` and `dir` on that scope.

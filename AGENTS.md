@@ -2,8 +2,8 @@
 
 For Sill work, start with the [active rollout plan](plans/sill-rollout.md),
 [Sill foundations](design/sill/README.md), and
-[ADR 0001](docs/adr/0001-sill-select-pilot.md).
-[DESIGN.md](DESIGN.md) governs Frame, the default appearance.
+[the public Sill direction](docs/adr/0002-public-sill-direction.md).
+[DESIGN.md](DESIGN.md) describes Frame, the current catalog appearance.
 Use the isolated feature worktree and review one rollout stage at a time.
 
 ## Branching and identity
@@ -47,8 +47,9 @@ component, its parts, files, exports, and docs pages.
 ## Sill rollout
 
 - Preserve public React exports, props, Hashti part classes, and UI SDK state
-  attributes. UI SDK owns interactions and accessibility behavior. Vue and
-  Web Component specimens compose upstream UI SDK parts in the docs workspace.
+  attributes. UI SDK owns interactions and accessibility behavior. Read the
+  installed binding’s `docs/llms.txt` and relevant component docs under
+  `node_modules/@ui-sdk/` before changing its integration.
 - Apply Sill through the shared stylesheet and a scoped `data-hashti-sill`
   ancestor. Keep component styles on `--hashti-*` tokens and map Sill roles in
   the [bridge](packages/styles/src/sill.css). Put palette and density changes in

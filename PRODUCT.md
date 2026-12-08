@@ -15,24 +15,24 @@ site is where contributors inspect the components and try the rollout.
 ## Goals
 
 - Keep the existing React catalog consistent across light and dark modes.
-- Apply Sill to the Hashti component laboratory in small, verified stages.
-- Reuse the same CSS and state conventions in Vue and Web Component specimens.
-  The React package is the shipped adapter. The other specimens live in the
-  docs workspace while cross-framework behavior is evaluated.
+- Build a public Hashti catalog with Sill as its visual direction.
+- Aim for React, Vue, Svelte, Solid, Web Components, and Angular integrations
+  using shared CSS. React is the existing Hashti adapter. Vue and Web
+  Component specimens are in the docs workspace. The first public release’s
+  package lineup and coverage are open.
 - Test Persian RTL, English LTR, responsive layout, and keyboard and
   assistive-technology behavior in the rendered experience.
 
 ## Visual direction
 
-[Frame](DESIGN.md) is the default Hashti appearance. It uses cool neutral
-surfaces, neutral actions, blue focus and selection, and comfortable controls.
-[Sill](design/sill/README.md) is the opt-in Signal / Pixel direction for the
-laboratory. The [rollout plan](plans/sill-rollout.md) records component scope,
-current evidence, and release gates.
+[Sill](design/sill/README.md) is the intended public Hashti appearance.
+[Frame](DESIGN.md) is the visual baseline for the existing catalog during
+the transition. The [rollout plan](plans/sill-rollout.md) records component
+scope and current evidence.
 
 ## Delivery
 
 Hashti is a Bun monorepo. Feature work starts from `dev` and follows the
-[repository instructions](AGENTS.md). Keep Vue and Web Component work scoped
-to verified upstream UI SDK parts and shared Hashti CSS. Push and deployment
+[repository instructions](AGENTS.md). Build framework integrations on verified upstream UI SDK parts and shared
+Hashti CSS. Push and deployment
 require maintainer authorization.

@@ -167,10 +167,9 @@ components:
 
 # Design System: Hashti — Frame
 
-This document specifies Frame, the default Hashti appearance. Sill is an
-opt-in design language under evaluation in the component laboratory. See the
-[Sill foundations](design/sill/README.md) for its visual rules and
-[rollout plan](plans/sill-rollout.md) for component coverage and verification.
+This document specifies Frame, the existing catalog’s appearance.
+[Sill](design/sill/README.md) governs the intended public Hashti appearance.
+The [rollout plan](plans/sill-rollout.md) tracks the transition.
 
 ## Overview
 

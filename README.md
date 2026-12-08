@@ -39,10 +39,9 @@ Commits go through [lefthook](https://lefthook.dev): pre-commit formats and lint
 
 ## Design and rollout
 
-[Frame](DESIGN.md) is the default. The [Sill foundations](design/sill/README.md)
-describe the opt-in styles used in the Select laboratory. The
-[rollout plan](plans/sill-rollout.md) tracks Select verification and the next
-components. Vue and Web Component examples are available in the Select docs.
+[Frame](DESIGN.md) is the current catalog’s appearance. The
+[Sill foundations](design/sill/README.md) define the intended public appearance. The
+[rollout plan](plans/sill-rollout.md) tracks the catalog transition and public release decisions. Vue and Web Component examples are available in the Select docs.
 
 ## Adding a component
 

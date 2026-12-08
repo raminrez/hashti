@@ -1,27 +1,25 @@
 # Hashti Sill rollout
 
-**Status** Select implemented. Release verification in progress.
+**Status** Public Sill direction accepted. Launch coverage and packaging are open.
 
-Sill Architecture 01 is the approved baseline. [ADR 0001](../docs/adr/0001-sill-select-pilot.md) records how it applies to Hashti.
-[Frame](../DESIGN.md) remains the default Hashti appearance. Apply
-[Sill foundations](../design/sill/README.md) to verified specimens in the docs
-laboratory. Preserve existing React APIs, UI SDK behavior and state attributes,
-Hashti class names, and the scoped overlay contract. Vue and Web Component
-specimens use the same stylesheet through their installed UI SDK parts.
+[Sill Architecture 01](../design/sill/README.md) governs public Hashti.
+[ADR 0002](../docs/adr/0002-public-sill-direction.md) records the current
+product decision. Frame is the current implementation baseline. Preserve
+existing public React APIs, Hashti part classes, and UI SDK behavior and
+state attributes as the visual system moves to Sill.
 
-## 1. Close the Select pilot
+## 1. Update UI SDK and keep the catalog working
 
-| Area | Evidence on the pilot |
-| --- | --- |
-| Build and static checks | Docs build, workspace typecheck, JS and CSS lint, unit tests, and generated Sill CSS freshness passed. |
-| Chromium keyboard and form behavior | React, Vue, and Web Component specimens passed at 320 and 1280 px. Covered accessible naming, disabled options, keyboard selection, Escape and focus return, English and Persian typeahead, popup fit, density, dark and light specimens, reduced motion, and reset. |
-| Chromium touch, accessibility, and fonts | Touch selection and outside dismissal passed with 44 px minimum targets. Scoped axe checks found no tagged violations in closed specimens. Chromium confirmed actual DanaVF glyph rendering. |
-| Cross-browser and assistive technology | Safari and Firefox, native 200% zoom, and VoiceOver announcements remain open. |
-| Remaining parity | Exercise both palettes and both directions for each binding. Check controlled updates and one change event per selection, disabled trigger behavior, collision and scroll in a short viewport, mixed-script labels, and actual Latin font resolution. Record where bindings differ. |
+Installed versions are Core, React, and Vue `0.1.0-beta.24` and Web
+Components `0.1.0-beta.23`. Before changing a component, read the installed
+binding’s entry points and component docs under `node_modules/@ui-sdk/<binding>/docs/`.
+Use the locked package versions when reporting verification.
 
-Use the [Select docs](../apps/docs/content/docs/select.mdx) and the existing
-[component contract](../design-system/components/select.md). Run from the
-repository root:
+The [Select pilot ADR](../docs/adr/0001-sill-select-pilot.md) preserves the
+earlier results. Its examples and browser script remain available for
+regression checks. There is no separate Select acceptance gate before
+Button or Field/Input. Review Hashti’s labeling, visible focus, contrast,
+RTL, and responsive layout during normal component work.
 
 ```sh
 bun install --frozen-lockfile
@@ -34,35 +32,10 @@ bun run contrast
 bun run build
 ```
 
-With `bun run dev` running locally, use
-`node scripts/check-sill-select.mjs` for the repeatable Chromium check.
-`bun run contrast` checks Frame. For Sill, check the rendered combinations
-used by the specimens, including text, focus indicators, control borders, and
-error states in both palettes. Use WCAG 2.2 AA criteria from the baseline.
-Treat automated accessibility checks as regression evidence.
+`bun run contrast` checks Frame. Verify Sill’s rendered role combinations
+in both palettes during component work.
 
-### Manual acceptance
-
-- In Safari and Firefox, work through Tab, opening, arrows, typeahead, disabled
-  options, a single commit, Escape without a commit, and focus return. Verify
-  outside dismissal, layout in a short viewport, and 200% browser zoom. Check
-  that the popup remains within the viewport, scrolls when necessary, and
-  retains its locale and theme.
-- In Safari with VoiceOver, record the browser and OS versions and the spoken
-  label, current value, expanded state, active option, and committed selection
-  for each specimen. Verify that focus can continue through the surrounding
-  form. Note the VoiceOver language used for Persian.
-- Compare React, Vue, and Web event payloads, form values, and UI SDK state
-  attributes. Record the Vue controlled reset as a binding-specific workaround.
-  Keep all existing React exports, props and class hooks. Capture a Frame
-  before-and-after check with no Sill scope applied.
-
-Record each result with the binding, browser, platform, theme, direction,
-viewport and relevant evidence. Close this stage when the open scenarios pass
-or the maintainer accepts a documented upstream limitation with a bounded
-impact on the pilot.
-
-## 2. Extend the laboratory to Button
+## 2. Establish Button
 
 Start from the [current Button contract](../design-system/components/button.md),
 stylesheet, stories, and existing docs example. Map the Sill action roles where
@@ -77,7 +50,7 @@ they fit the current variants. Keep any added role scoped in the shared styles.
 - [ ] Record additional bindings only where their installed UI SDK parts
   support the same contract. Update the Button docs and coverage record.
 
-## 3. Extend the laboratory to Field and Input
+## 3. Establish Field and Input
 
 Start from the [Field](../design-system/components/field.md) and
 [Input](../design-system/components/input.md) contracts. Verify the pair
@@ -92,9 +65,15 @@ together with existing label, guidance, and recovery anatomy.
 - [ ] Update the component docs and run the relevant browser checks again
   with Select and Button in the same scope.
 
-## Release boundary
+## Public release scope
 
-This plan covers Hashti’s opt-in laboratory. It leaves product-site migrations
-and a default theme change for separate decisions. The working branch can hold
-local commits. Publishing packages, pushing, merging to main, or deploying
-requires the maintainer’s authorization.
+Make the styles package self-contained. A package dry run includes
+`index.css` and component styles, while its imports of Frame and Sill
+tokens point outside the archive. Verify the packed package in a clean
+consumer before using it as a framework integration entry point.
+
+
+Decide the first release’s framework coverage, package lineup, and existing
+Frame users’ upgrade path before making public compatibility claims. Document
+the verified components and runtime versions for each integration. Package
+publication, push, and deployment require maintainer authorization.
