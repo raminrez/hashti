@@ -17,9 +17,8 @@ site is where contributors inspect the components and try the rollout.
 - Keep the existing React catalog consistent across light and dark modes.
 - Build a public Hashti catalog with Sill as its visual direction.
 - Aim for React, Vue, Svelte, Solid, Web Components, and Angular integrations
-  using shared CSS. React is the existing Hashti adapter. Vue and Web
-  Component specimens are in the docs workspace. The first public release’s
-  package lineup and coverage are open.
+  using shared CSS. The first public release is React-only at
+  `0.0.1-alpha`. Vue and Web Component specimens remain in the docs workspace.
 - Test Persian RTL, English LTR, responsive layout, and keyboard and
   assistive-technology behavior in the rendered experience.
 
@@ -27,7 +26,8 @@ site is where contributors inspect the components and try the rollout.
 
 [Sill](design/sill/README.md) is the intended public Hashti appearance.
 [Frame](DESIGN.md) is the visual baseline for the existing catalog during
-the transition. The [rollout plan](plans/sill-rollout.md) records component
+the transition and will remain available as an explicit alpha compatibility
+option. The [rollout plan](plans/sill-rollout.md) records component
 scope and current evidence.
 
 ## Delivery

@@ -19,10 +19,16 @@ This decision supersedes the pilot-only product scope in ADR 0001. Its
 technical decisions about shared CSS, upstream behavior, and existing
 React contracts still apply.
 
-Aim for integrations across React, Vue, Svelte, Solid, Web Components, and
-Angular. Public claims will describe the components and versions verified
-with Hashti styling in each framework. The maintained package lineup and
-first release’s coverage are open product decisions.
+The first public release is React-only at `0.0.1-alpha`. It ships
+`@hashti/react` and a self-contained `@hashti/styles` entry. Sill is the default
+appearance for the alpha, with an explicit Frame compatibility option.
+Whether every existing React export is advertised as alpha-ready depends on
+the agreed component coverage and verification.
+
+The longer-term goal is documented integrations for Vue, Svelte, Solid,
+Web Components, and Angular using shared Hashti CSS with upstream UI SDK
+parts. Public claims describe only verified Hashti coverage. The Vue and
+Web Component specimens continue to provide development evidence.
 
 Use UI SDK for interaction and accessibility behavior. Hashti is responsible
 for how it composes and styles those parts, including names and messages,

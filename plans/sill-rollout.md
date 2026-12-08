@@ -1,6 +1,6 @@
 # Hashti Sill rollout
 
-**Status** Public Sill direction accepted. Launch coverage and packaging are open.
+**Status** React-only `0.0.1-alpha` agreed. Component coverage and Frame compatibility interface are open.
 
 [Sill Architecture 01](../design/sill/README.md) governs public Hashti.
 [ADR 0002](../docs/adr/0002-public-sill-direction.md) records the current
@@ -47,8 +47,7 @@ they fit the current variants. Keep any added role scoped in the shared styles.
   supported densities with usable touch targets.
 - [ ] Verify keyboard use and rendered contrast in both palettes. Exercise
   English and Persian labels at narrow widths and test directional icons in RTL.
-- [ ] Record additional bindings only where their installed UI SDK parts
-  support the same contract. Update the Button docs and coverage record.
+- [ ] Update the Button docs and React alpha coverage record.
 
 ## 3. Establish Field and Input
 
@@ -65,15 +64,18 @@ together with existing label, guidance, and recovery anatomy.
 - [ ] Update the component docs and run the relevant browser checks again
   with Select and Button in the same scope.
 
-## Public release scope
+## React alpha
 
-Make the styles package self-contained. A package dry run includes
-`index.css` and component styles, while its imports of Frame and Sill
-tokens point outside the archive. Verify the packed package in a clean
-consumer before using it as a framework integration entry point.
-
-
-Decide the first release’s framework coverage, package lineup, and existing
-Frame users’ upgrade path before making public compatibility claims. Document
-the verified components and runtime versions for each integration. Package
-publication, push, and deployment require maintainer authorization.
+- Target `0.0.1-alpha` for the public launch packages. Prepare `@hashti/react`
+  and a self-contained `@hashti/styles` entry. Test the packed packages and
+  any transitive workspace dependencies from a clean React consumer.
+- Make Sill the default in the alpha and provide an explicit Frame
+  compatibility option. Verify the default and compatibility paths against
+  the same React component APIs.
+- A package dry run includes `index.css` and component styles, while its
+  imports of Frame and Sill tokens point outside the archive. Make those
+  imports resolve from the installed package before claiming npm usability.
+- Publish docs that state the verified alpha component coverage. Broader
+  framework integrations are follow-on work, using the same styles package
+  and upstream UI SDK parts.
+- Package publication, push, and deployment require maintainer authorization.
