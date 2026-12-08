@@ -36,8 +36,8 @@
         "@fumadocs/astro": "0.3.0",
         "@hashti/react": "workspace:*",
         "@hashti/styles": "workspace:*",
-        "@ui-sdk/vue": "0.1.0-beta.13",
-        "@ui-sdk/web": "0.1.0-beta.13",
+        "@ui-sdk/vue": "0.1.0-beta.24",
+        "@ui-sdk/web": "0.1.0-beta.23",
         "astro": "^7.4.10",
         "fumadocs-core": "16.19.4",
         "fumadocs-ui": "npm:@fumadocs/base-ui@16.19.4",
@@ -90,8 +90,8 @@
   "catalog": {
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
-    "@ui-sdk/core": "^0.1.0-beta.13",
-    "@ui-sdk/react": "^0.1.0-beta.13",
+    "@ui-sdk/core": "0.1.0-beta.24",
+    "@ui-sdk/react": "0.1.0-beta.24",
     "bun-types": "^1.4.5",
     "jscpd": "^5.4.3",
     "knip": "^6.46.1",
@@ -757,13 +757,13 @@
 
     "@typescript/typescript-win32-x64": ["@typescript/typescript-win32-x64@7.0.2", "", { "os": "win32", "cpu": "x64" }, "sha512-0BQ3HkAHHlKLSp1qRvf3SUhGpGsDuhB/jgFw75guyqbxJqEaS0Cw/VFO8i2nHglJUzQCRtMMR/IBAKE3ETMC4g=="],
 
-    "@ui-sdk/core": ["@ui-sdk/core@0.1.0-beta.13", "", {}, "sha512-URjk9hqdc/cZKDtw6Gb9NqjY48U8l0EgoP4d5ghlooa3av+GrR0iSmsav133UU4oelcuKIO1ZPJ4j7gIPMr1Vg=="],
+    "@ui-sdk/core": ["@ui-sdk/core@0.1.0-beta.24", "", {}, "sha512-TuWtM1As1YzkciHUqEgdNho7KbhPYa23LDHAHZTc+Yo+epnKhEYP9EHJxHJaBc0DNqzkAueF+cnNnWSebCIKTQ=="],
 
-    "@ui-sdk/react": ["@ui-sdk/react@0.1.0-beta.13", "", { "peerDependencies": { "@types/react": ">=19.2.10", "@ui-sdk/core": "^0.1.0-beta.13", "react": ">=19", "react-dom": ">=19" }, "optionalPeers": ["@types/react"] }, "sha512-Gz85tAcPJHwnv90WMIAtED3fDamqVD3F3FF3uKsA/TsL+KbaeHSgX1gGdIpNcnzkmDO8YZk9aZBKgCFgpaCcHA=="],
+    "@ui-sdk/react": ["@ui-sdk/react@0.1.0-beta.24", "", { "peerDependencies": { "@types/react": ">=19.2.10", "@ui-sdk/core": "^0.1.0-beta.24", "react": ">=19", "react-dom": ">=19" }, "optionalPeers": ["@types/react"] }, "sha512-6vYEgrOlZV+pj9JD4+f2WSAgLlq1ILoX6COdzfB0dawks/mnlcOUWGRVlWJd2mFVYkf5YMfMA841D6rrrCPHcA=="],
 
-    "@ui-sdk/vue": ["@ui-sdk/vue@0.1.0-beta.13", "", { "peerDependencies": { "@nuxt/kit": "^4.0.0 || ^5.0.0-0", "@nuxt/schema": "^4.0.0 || ^5.0.0-0", "@ui-sdk/core": "^0.1.0-beta.13", "nuxt": "^4.0.0 || ^5.0.0-0", "vue": ">=3.5" }, "optionalPeers": ["@nuxt/kit", "@nuxt/schema", "nuxt"] }, "sha512-5L96lv1BQgOaXmtUKxoXkl3rnskXWUcA2r6Wa4c6/g8VzvBDniCDttHdpRZEK2E6QsSluqQXSfSmLubJAiF+sQ=="],
+    "@ui-sdk/vue": ["@ui-sdk/vue@0.1.0-beta.24", "", { "peerDependencies": { "@nuxt/kit": "^4.0.0 || ^5.0.0-0", "@nuxt/schema": "^4.0.0 || ^5.0.0-0", "@ui-sdk/core": "^0.1.0-beta.24", "nuxt": "^4.0.0 || ^5.0.0-0", "vue": ">=3.5" }, "optionalPeers": ["@nuxt/kit", "@nuxt/schema", "nuxt"] }, "sha512-Da9sZh1ljIzIQd8IdNDeyQA9pJ37i7aB3BMUBEvSWRsU7zI6K4Nfn3RZgJL/zHhMbS66ngPLRB+k+s6dRh5qnA=="],
 
-    "@ui-sdk/web": ["@ui-sdk/web@0.1.0-beta.13", "", { "peerDependencies": { "@ui-sdk/core": "^0.1.0-beta.13" } }, "sha512-f3lnxrjlTCHagChy/6ZW+4Axv9XcDfPnawkxCL++mZ1NbLMf302WPvbwwP1w+/bxOgxucu4euLYOQ6aPoYzXZw=="],
+    "@ui-sdk/web": ["@ui-sdk/web@0.1.0-beta.23", "", { "peerDependencies": { "@ui-sdk/core": "^0.1.0-beta.23" } }, "sha512-F9pBNGyn8MAxuKnGNVChDCJiqaOs3+cEeNIGEEy9edLNDGRsogJMvzp+x+zHFMc+74lAXl0XByeHJmLJ+0vf8g=="],
 
     "@ungap/structured-clone": ["@ungap/structured-clone@1.4.0", "", {}, "sha512-1mEZtMKPM09vDmQt5y7YvmN2+DFTP7Tg0EWXdic8/C6VRnpb33e4ghisCIE3WZjsE2N8mf+QV1Zqh7ZFYLWInQ=="],
 
