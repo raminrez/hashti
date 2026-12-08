@@ -11,8 +11,8 @@ and shared component values. Add any additional layer to the ordered layer
 statement before assigning styles to it.
 
 Sill foundations are authored in [`sill/tokens.json`](sill/tokens.json) and
-generated into `design/../packages/styles/src/tokens.generated.css`. The catalog token extensions remain in
-`design/tokens.css`. The styles package applies the Sill role mappings
+packaged with the catalog extensions in `packages/styles/src/tokens.generated.css`.
+The extensions are authored in `design/tokens.css`. The styles package applies the Sill role mappings
 globally. Component selectors consume the `--hashti-*` roles. See the
 [Sill foundations](sill/README.md) for settings and regeneration commands.
 

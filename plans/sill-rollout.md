@@ -40,6 +40,18 @@ viewport. Both controls retained a 44 px minimum there. The contrast audit
 now reads the active role aliases. Dark muted text uses `#b4b4bd` to meet
 the existing content contrast target.
 
+### Packed React consumer
+
+The [Dalan settings example](../examples/dalan-settings/README.md) builds
+from local Hashti tarballs installed outside the workspace. All 61 CSS
+imports resolve within the installed styles package. Chromium at 320 and
+1280 px verified required-title validation and focus, keyboard selection,
+saved settings after reload, and Persian RTL with dark Sill styles.
+
+Dalan’s existing conversion screen still uses earlier Hashti APIs, including
+its original theme values and vendored CSS. The isolated example provides a
+tested form before the actual converter integration.
+
 ## 2. Establish Button
 
 Start from the [current Button contract](../design-system/components/button.md),
