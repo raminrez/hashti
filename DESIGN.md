@@ -167,6 +167,11 @@ components:
 
 # Design System: Hashti — Frame
 
+This document specifies Frame, the default Hashti appearance. Sill is an
+opt-in design language under evaluation in the component laboratory. See the
+[Sill foundations](design/sill/README.md) for its visual rules and
+[rollout plan](plans/sill-rollout.md) for component coverage and verification.
+
 ## Overview
 
 **Creative North Star: "A clear frame for the task"**
@@ -189,7 +194,7 @@ consistent relationships between type, borders, spacing, and corners.
 - Presses answer with ink and a slight scale, never with delayed feedback.
 
 **Authority and scope · 20 November 2026, reconciled to current tree.** Frame is
-the design direction recorded here. The authored token values live in
+the design direction recorded here. The authored Frame token values live in
 [`design/tokens.css`](design/tokens.css); every token reaches consumers as a
 `--hashti-<token-name>` custom property; themes switch on `data-theme`
 (`light`, `dark`, `system` following `prefers-color-scheme`), and `light` is the
@@ -219,7 +224,7 @@ CSS variable names. Each light role has a separately authored dark counterpart.
 Every role maps to a public `--hashti-*` token in
 [`design/tokens.css`](design/tokens.css).
 
-**Contrast policy · 20 November 2026.** Every foreground/background pair the
+**Frame contrast policy · 20 November 2026.** Every foreground/background pair the
 stylesheets actually compose must pass WCAG 2.x AA and the APCA
 recommendation for its role (body text Lc ≥ 75, content text Lc ≥ 60,
 non-text UI Lc ≥ 30). The pairs are audited by
@@ -473,7 +478,7 @@ returns to the trigger.
 - **Don't** rely on color alone for validation, selection, or status.
 - **Don't** clip an error to preserve a screenshot's height.
 - **Don't** turn every content section or data row into a rounded card.
-- **Don't** invent token values in generated `tokens.css` / `tokens.json`.
+- **Don't** invent token values in generated token files. Edit the corresponding authored token source.
 - **Don't** re-implement RAC interaction states with pseudo-classes; style the `data-*` attributes.
 - **Don't** infer a public API or full accessibility support from a prototype image.
 - **Don't** copy a reference library's visual identity or API wholesale.

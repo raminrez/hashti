@@ -18,7 +18,7 @@ assigns every stylesheet to a layer at import time:
 
 | Layer               | Owner                            | Contains                                                |
 | ------------------- | -------------------------------- | ------------------------------------------------------- |
-| `hashti.tokens`     | `design/tokens.css` (generated)  | `--hashti-*` custom properties, per `data-theme` value. |
+| `hashti.tokens`     | `design/tokens.css` (Frame); `design/sill/` (Sill source and output)  | `--hashti-*` custom properties, per `data-theme` value. |
 | `hashti.components` | `packages/styles/src/<name>.css` | Everything a component looks like.                      |
 
 Two layers are all the shipped cascade needs: tokens lose to components by construction, and
@@ -29,6 +29,13 @@ Planned future layers (reset, motion, coarse pointers, dark elevation, accessibi
 idea for when `frame.css`-era concerns return; add them to the line-1 order statement first if one
 ever ships. Never add a layer without adding it to that ordered list first. `!important` is not a
 layer.
+
+Frame values are authored in `design/tokens.css`. Sill values are authored in
+[`sill/tokens.json`](sill/tokens.json) and generated into `sill/tokens.css`.
+The [Sill bridge](../packages/styles/src/sill.css) maps scoped Sill roles onto
+Hashti tokens in the same `hashti.tokens` layer. Component styles consume the
+Hashti roles through the existing class and UI SDK state contracts. See the
+[Sill foundations](sill/README.md) for the scope and regeneration commands.
 
 ## One file per component
 

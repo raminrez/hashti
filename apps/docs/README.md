@@ -1,13 +1,15 @@
-# docs
+# Hashti documentation
 
-This is an Astro application generated with [Create Fumadocs](https://github.com/fuma-nama/fumadocs).
+The site uses Astro and Fumadocs. From the repository root:
 
-Run development server:
-
-```bash
-npm run dev
-# or
-pnpm dev
-# or
-yarn dev
+```sh
+bun install
+bun run dev
+bun run build
 ```
+
+Open [the local docs](http://localhost:4321/docs). The
+[Select page](content/docs/select.mdx) contains the opt-in Sill pilot, with
+React, Vue, and Web Component examples. See the
+[Sill rollout plan](../../plans/sill-rollout.md) for the browser checks and
+the next component stages.

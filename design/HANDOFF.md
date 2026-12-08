@@ -1,4 +1,9 @@
 # Hashti design system — agent handoff
+> **Historical extraction handoff.** The text below records an earlier
+> migration. For current work, read [AGENTS.md](../AGENTS.md),
+> [Frame’s design spec](../DESIGN.md), and the [Sill rollout plan](../plans/sill-rollout.md).
+> UI SDK owns current interaction behavior. Current token sources and
+> styles are documented in the [CSS conventions](css-conventions.md).
 
 This bundle transfers the Hashti design system to a fresh implementation that
 does **not** use React Aria Components (RAC). Everything here is

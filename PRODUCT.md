@@ -2,35 +2,37 @@
 
 ## What this is
 
-Hashti is a personal React component library that wraps
-[ui-sdk](https://github.com/) parts with the Hashti "Frame" visual language.
-Wrappers compose ui-sdk parts and add the `hashti-*` class contract; all
-appearance lives in `@hashti/styles`. No behavioral re-implementation: ui-sdk
-owns interaction, focus, and accessibility; Hashti owns appearance.
+Hashti is a personal component library built on [UI SDK](https://ui-sdk.dev).
+`@hashti/react` composes UI SDK parts and keeps the Hashti API and `hashti-*`
+class contract. `@hashti/styles` owns visual presentation across frameworks.
+UI SDK supplies interaction, focus, state, and accessibility behavior.
 
 ## People
 
-- **Ramin** — sole maintainer. Builds and reviews one component per cycle with
-  coding agents (opencode + herdr sub-agents). No external users yet.
+Ramin maintains Hashti and reviews each component cycle. The Astro and Fumadocs
+site is where contributors inspect the components and try the rollout.
 
 ## Goals
 
-- Complete, consistent appearance for the full ui-sdk catalog in light and
-  dark themes, verified by rendered checks, not by assumption.
-- Keep wrappers thin: compose, add the class, nothing else.
-- Keep `@hashti/styles` framework-agnostic so Vue/Svelte packages can use it
-  verbatim later.
+- Keep the existing React catalog consistent across light and dark modes.
+- Apply Sill to the Hashti component laboratory in small, verified stages.
+- Reuse the same CSS and state conventions in Vue and Web Component specimens.
+  The React package is the shipped adapter. The other specimens live in the
+  docs workspace while cross-framework behavior is evaluated.
+- Test Persian RTL, English LTR, responsive layout, and keyboard and
+  assistive-technology behavior in the rendered experience.
 
-## Constraints
+## Visual direction
 
-- Bun monorepo, bun packages; no remote yet — all work lands on `dev`.
-- Tokens only in styles: `var(--hashti-*)` and ui-sdk CSS vars; no raw hex.
-- Class contract: `hashti-<block>__<element>`, modifiers via attributes only.
-- Gates per commit: typecheck (raw), lint, lint:css, format:check, deadcode,
-  tests, duplicates.
+[Frame](DESIGN.md) is the default Hashti appearance. It uses cool neutral
+surfaces, neutral actions, blue focus and selection, and comfortable controls.
+[Sill](design/sill/README.md) is the opt-in Signal / Pixel direction for the
+laboratory. The [rollout plan](plans/sill-rollout.md) records component scope,
+current evidence, and release gates.
 
-## Selected direction
+## Delivery
 
-**Frame** — "A clear frame for the task" — is the selected visual direction,
-specified in [DESIGN.md](DESIGN.md). Cool neutral surfaces, neutral primary
-action, blue focus/selection, explicit status meaning, 44px default controls.
+Hashti is a Bun monorepo. Feature work starts from `dev` and follows the
+[repository instructions](AGENTS.md). Keep Vue and Web Component work scoped
+to verified upstream UI SDK parts and shared Hashti CSS. Push and deployment
+require maintainer authorization.

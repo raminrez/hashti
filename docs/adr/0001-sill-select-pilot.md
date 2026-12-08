@@ -1,6 +1,7 @@
 # ADR 0001 · Pilot Sill with Select
 
 **Status** Accepted for pilot
+
 **Date** 2026-12-08
 
 ## Context
@@ -21,13 +22,13 @@ Use `data-hashti-sill` with `data-theme="light|dark"` on the ancestor that also 
 
 The [Select docs](../../apps/docs/content/docs/select.mdx) host all three fixtures. Vue and Web UI SDK are pinned to beta.13 in the docs workspace. The Vue fixture uses `onUpdate:value` and handles the reset event because the beta.13 hidden Vue form control loses its submitted value on native reset. The Web fixture uses the form-associated custom element and native reset. Its Hashti trigger class belongs on the inner button that receives UI SDK state attributes. React keeps its existing `onValueChange` contract. The fixtures use UI SDK items as the option source, including disabled state.
 
-Persian specimens resolve Dana through a local font face and include a fallback stack. Latin uses the approved Inter-first stack. Local font files are neither copied nor bundled.
+Persian specimens resolve Dana through a local font face and include a fallback stack. Latin uses the baseline’s Inter-first candidate stack. Local font files are neither copied nor bundled.
 
 ## Verification
 
 Run the docs server with `bun run dev`, then use `node scripts/check-sill-select.mjs`. The browser check covers keyboard navigation, disabled options, Escape and focus restoration, Latin and Persian typeahead, theme and portal scope, density, reduced motion, popup width and form reset at 320 and 1280 px in Chromium. A separate Chromium smoke check verified touch selection and dismissal with coarse-pointer targets at least 44 px, found no tagged axe violations in the closed specimens, and confirmed the local DanaVF face was used for Persian glyphs.
 
-The pilot remains open for screen-reader announcements, native browser zoom, and parity across additional browsers and devices.
+The [active rollout plan](../../plans/sill-rollout.md) tracks open checks, evidence, and the criteria for expanding beyond Select.
 
 ## Pilot gates
 
