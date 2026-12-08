@@ -1,149 +1,179 @@
 .hashti-button {
+  --hashti-button-fill: transparent;
+
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   min-block-size: max(var(--sill-density), var(--hashti-touch-min-size));
-  min-inline-size: 0;
+  min-inline-size: var(--hashti-touch-min-size);
   max-inline-size: 100%;
   overflow-wrap: anywhere;
-  padding: 0.25rem 1rem;
-  border: 1px solid transparent;
+  padding: 0.375rem 0.75rem;
+  border: var(--sill-border-width) solid transparent;
   border-radius: var(--hashti-control-radius);
-  font-size: 0.875rem;
+  background-color: var(--hashti-button-fill);
+  color: var(--hashti-text-primary);
+  font-size: var(--sill-text-body);
   font-weight: 500;
-  line-height: 1.25rem;
+  line-height: var(--sill-leading-body);
+  text-align: center;
   cursor: pointer;
-  transition: transform var(--hashti-duration-moderate-02)
-    var(--hashti-ease-press);
+  transition:
+    background-color var(--sill-motion-fast) ease-out,
+    transform var(--sill-motion-normal) var(--hashti-ease-press);
 }
 
 .hashti-button[data-size="sm"] {
   min-block-size: max(2rem, var(--hashti-touch-min-size));
+  padding-block: 0.125rem;
 }
 
 .hashti-button[data-size="lg"] {
   min-block-size: 3rem;
 }
 
+.hashti-button[lang]:lang(fa) {
+  font-family: var(--sill-font-fa);
+  letter-spacing: normal;
+}
+
+/* The icon opts in because many symbols keep their meaning in either direction. */
+.hashti-button:dir(rtl) [data-mirror] {
+  scale: -1 1;
+}
+
 .hashti-button:focus-visible,
 .hashti-button[data-focus-visible] {
-  outline: 2px solid var(--hashti-focus);
-  outline-offset: 3px;
+  outline: var(--hashti-focus-width) solid var(--hashti-focus);
+  outline-offset: var(--hashti-focus-offset);
+}
+
+.hashti-button[data-variant="primary"] {
+  --hashti-button-fill: var(--hashti-button-primary);
+
+  border-color: var(--hashti-button-fill);
+  color: var(--hashti-text-on-color);
+}
+
+.hashti-button[data-variant="secondary"] {
+  --hashti-button-fill: color-mix(
+    in srgb,
+    var(--hashti-text-primary) 8%,
+    var(--hashti-layer-01)
+  );
+}
+
+.hashti-button[data-variant="tertiary"] {
+  --hashti-button-fill: var(--hashti-layer-01);
+
+  border-color: var(--hashti-border-strong-01);
+}
+
+.hashti-button[data-variant="danger"] {
+  --hashti-button-fill: var(--hashti-support-error);
+
+  border-color: var(--hashti-button-fill);
+  color: var(--hashti-text-on-color);
+}
+
+.hashti-button[data-variant="danger-tertiary"],
+.hashti-button[data-variant="danger-ghost"] {
+  color: var(--hashti-support-error);
+}
+
+.hashti-button[data-variant="danger-tertiary"] {
+  --hashti-button-fill: var(--hashti-layer-01);
+
+  border-color: currentcolor;
+}
+
+.hashti-button[aria-pressed="true"] {
+  --hashti-button-fill: color-mix(
+    in srgb,
+    var(--hashti-focus) 15%,
+    var(--hashti-layer-01)
+  );
+
+  border-color: var(--hashti-focus);
+  color: var(--hashti-text-primary);
+}
+
+@media (hover: hover) {
+  .hashti-button:hover:not([data-disabled], [data-pending]) {
+    background-color: color-mix(
+      in srgb,
+      currentcolor 8%,
+      var(--hashti-button-fill)
+    );
+    text-decoration: underline;
+  }
+}
+
+.hashti-button:active:not([data-disabled], [data-pending]) {
+  background-color: color-mix(
+    in srgb,
+    currentcolor 12%,
+    var(--hashti-button-fill)
+  );
+  transition-duration: var(--sill-motion-fast);
+  transform: scale(0.97);
+}
+
+.hashti-button[data-disabled] {
+  border-color: transparent;
+  color: var(--hashti-text-secondary);
+  cursor: not-allowed;
+}
+
+.hashti-button[data-disabled]:is(
+    [data-variant="primary"],
+    [data-variant="secondary"],
+    [data-variant="danger"]
+  ) {
+  --hashti-button-fill: color-mix(
+    in srgb,
+    var(--hashti-text-primary) 8%,
+    var(--hashti-layer-01)
+  );
+}
+
+.hashti-button[data-disabled]:is(
+    [data-variant="tertiary"],
+    [data-variant="danger-tertiary"]
+  ) {
+  border-color: var(--hashti-border-subtle-00);
 }
 
 .hashti-button[data-pending] {
   cursor: progress;
 }
 
-.hashti-button[data-disabled] {
-  cursor: not-allowed;
+.hashti-button:not([data-pending]) [data-show="pending"],
+.hashti-button[data-pending] [data-show="idle"] {
+  display: none;
 }
 
-@media (hover: hover) {
-  .hashti-button[data-variant="primary"]:hover:not([data-disabled]) {
-    background: var(--hashti-button-primary-hover);
+/* The fallback stays in the padding so the label and target stay in place. */
+.hashti-button[data-pending]:not(:has([data-show="pending"]))::after {
+  position: absolute;
+  inset-block-start: calc(50% - 0.25rem);
+  inset-inline-end: 0.1875rem;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border: 1px solid currentcolor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  content: "";
+  animation: hashti-button-pending calc(var(--sill-motion-normal) * 4) linear
+    infinite;
+}
+
+@keyframes hashti-button-pending {
+  to {
+    transform: rotate(1turn);
   }
-
-  .hashti-button[data-variant="secondary"]:hover:not([data-disabled]) {
-    background: var(--hashti-button-secondary-hover);
-  }
-
-  .hashti-button[data-variant="tertiary"]:hover:not([data-disabled]) {
-    background: var(--hashti-button-tertiary-hover);
-  }
-
-  .hashti-button[data-variant="ghost"]:hover:not([data-disabled]) {
-    background: var(--hashti-background-hover);
-  }
-
-  .hashti-button[data-variant="danger"]:hover:not([data-disabled]) {
-    background: var(--hashti-button-danger-hover);
-  }
-
-  .hashti-button[data-variant="danger-tertiary"]:hover:not([data-disabled]),
-  .hashti-button[data-variant="danger-ghost"]:hover:not([data-disabled]) {
-    background: var(--hashti-button-danger-hover);
-    color: var(--hashti-text-on-color);
-  }
-}
-
-.hashti-button:active:not([data-disabled]) {
-  transition-duration: var(--hashti-duration-fast-01);
-  transform: scale(0.97);
-}
-
-.hashti-button[data-size="sm"]:active:not([data-disabled]) {
-  transform: scale(0.98);
-}
-
-.hashti-button[data-size="lg"]:active:not([data-disabled]) {
-  transform: scale(0.96);
-}
-
-.hashti-button[data-variant="primary"],
-.hashti-button[data-variant="danger"] {
-  background: var(--hashti-button-primary);
-  color: var(--hashti-text-on-color);
-}
-
-.hashti-button[data-variant="danger"] {
-  background: var(--hashti-button-danger-primary);
-}
-
-.hashti-button[data-variant="secondary"] {
-  background: var(--hashti-button-secondary);
-  color: var(--hashti-text-primary);
-}
-
-.hashti-button[data-variant="tertiary"] {
-  border-color: var(--hashti-border-strong-01);
-  color: var(--hashti-text-primary);
-}
-
-.hashti-button[data-variant="ghost"],
-.hashti-button[data-variant="danger-tertiary"],
-.hashti-button[data-variant="danger-ghost"] {
-  background: transparent;
-  color: var(--hashti-text-primary);
-}
-
-.hashti-button[data-variant="danger-tertiary"],
-.hashti-button[data-variant="danger-ghost"] {
-  color: var(--hashti-button-danger-secondary);
-}
-
-.hashti-button[data-variant="ghost"] {
-  padding-inline: 0.75rem;
-}
-
-/* A pressed toggle-button keeps the selected vocabulary: selected fill with
-   focus ink, so the active state survives the variant backgrounds above. */
-.hashti-button[aria-pressed="true"] {
-  background: var(--hashti-background-selected);
-  color: var(--hashti-focus);
-}
-
-.hashti-button[data-variant="primary"][data-disabled],
-.hashti-button[data-variant="secondary"][data-disabled],
-.hashti-button[data-variant="danger"][data-disabled] {
-  background: var(--hashti-button-disabled);
-  color: var(--hashti-text-disabled);
-  border-color: transparent;
-}
-
-.hashti-button[data-variant="tertiary"][data-disabled] {
-  background: transparent;
-  border-color: var(--hashti-border-disabled);
-  color: var(--hashti-text-disabled);
-}
-
-.hashti-button[data-variant="ghost"][data-disabled],
-.hashti-button[data-variant="danger-tertiary"][data-disabled],
-.hashti-button[data-variant="danger-ghost"][data-disabled] {
-  background: transparent;
-  color: var(--hashti-text-disabled);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -151,7 +181,11 @@
     transition: none;
   }
 
-  .hashti-button:active:not([data-disabled]) {
+  .hashti-button:active:not([data-disabled], [data-pending]) {
     transform: none;
+  }
+
+  .hashti-button[data-pending]::after {
+    animation: none;
   }
 }
