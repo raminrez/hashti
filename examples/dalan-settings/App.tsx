@@ -185,7 +185,7 @@ export default function App() {
             <FieldDescription>{t.authorHint}</FieldDescription>
           </Field>
           <div className="conversion-extraction">
-            <Select<Extraction, false>
+            <Select<Extraction>
               name="extraction"
               value={settings.extraction}
               onValueChange={(extraction) => {
