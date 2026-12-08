@@ -1,5 +1,10 @@
 # Hashti-new: standing program rules
 
+## Executor workflow
+
+- For Hashti code changes, delegate implementation to the lowest-cost
+  available coding model; the coordinating agent reviews and verifies.
+
 For design work, start with [DESIGN.md](DESIGN.md), the
 [Sill foundations](design/sill/README.md), and the
 [active rollout plan](plans/sill-rollout.md).

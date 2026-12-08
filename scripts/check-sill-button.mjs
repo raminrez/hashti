@@ -55,6 +55,8 @@ try {
 
       await save.press("Enter");
       await pending.waitFor();
+      assert.equal(await save.getAttribute("aria-label"), null);
+      assert.equal(await save.innerText(), "Save");
       assert.ok(
         await pending.evaluate((node) => node === document.activeElement),
       );
@@ -68,6 +70,20 @@ try {
           ];
         }),
         ['""', "8px", "none"],
+      );
+      assert.deepEqual(
+        await pending.evaluate((node) => {
+          const before = node.getBoundingClientRect();
+          const indicator = getComputedStyle(node, "::after");
+          return [
+            indicator.inlineSize,
+            indicator.blockSize,
+            indicator.borderTopWidth,
+            indicator.insetInlineEnd,
+            before.height,
+          ];
+        }),
+        ["14px", "14px", "2px", "6px", 40],
       );
       await pending.waitFor({ state: "hidden" });
 
@@ -112,15 +128,50 @@ try {
     isMobile: true,
   });
   await mobile.goto(url, { waitUntil: "domcontentloaded" });
-  const iconOnly = mobile.locator('.hashti-button[aria-label="Add item"]');
+  const iconOnly = mobile.locator(
+    '.hashti-button[data-icon-only][aria-label="Add item"]',
+  );
   const box = await iconOnly.boundingBox();
-  assert.ok(box && box.width >= 44 && box.height >= 44);
+  assert.ok(box);
+  assert.equal(box.width, 44);
+  assert.equal(box.height, 44);
   assert.ok(
     await mobile.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   );
   console.log("Icon-only Button meets the 44×44px touch target at 320px");
+
+  const desktop = await browser.newPage({
+    viewport: { width: 1280, height: 900 },
+    hasTouch: false,
+  });
+  await desktop.goto(url, { waitUntil: "domcontentloaded" });
+  const hovered = desktop.getByRole("button", { name: "Save", exact: true });
+  await hovered.hover();
+  assert.equal(
+    await hovered.evaluate((node) => getComputedStyle(node).textDecorationLine),
+    "none",
+  );
+  await desktop.close();
+
+  const densityPage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await densityPage.goto(url, { waitUntil: "domcontentloaded" });
+  await densityPage.evaluate(() => {
+    const root = document.documentElement;
+    root.dataset.density = "balanced";
+  });
+  for (const [size, expected] of [["sm", 32], ["md", 40], ["lg", 48]]) {
+    const button = densityPage.locator(
+      `.hashti-button[data-icon-only][data-size="${size}"]`,
+    );
+    const boxForSize = await button.boundingBox();
+    assert.ok(boxForSize, `missing ${size} icon-only Button`);
+    assert.equal(boxForSize.width, expected);
+    assert.equal(boxForSize.height, expected);
+  }
+  await densityPage.close();
+  console.log("Desktop icon-only sizes stay square; Button hover has no underline");
 } finally {
   await browser.close();
 }

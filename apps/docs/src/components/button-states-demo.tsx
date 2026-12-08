@@ -20,6 +20,8 @@ export function ButtonStatesDemo() {
       <Button onClick={simulateAction} pendingAnnouncement="Saving">
         Save
       </Button>
+      <Button variant="primary">Primary hover</Button>
+      <Button variant="danger">Danger hover</Button>
       <Button
         variant="secondary"
         onClick={simulateAction}
@@ -39,7 +41,13 @@ export function ButtonStatesDemo() {
           →
         </span>
       </Button>
-      <Button variant="ghost" aria-label="Add item">
+      <Button variant="ghost" aria-label="Add item" data-icon-only size="sm">
+        <span aria-hidden="true">+</span>
+      </Button>
+      <Button variant="ghost" aria-label="Add item" data-icon-only size="md">
+        <span aria-hidden="true">+</span>
+      </Button>
+      <Button variant="ghost" aria-label="Add item" data-icon-only size="lg">
         <span aria-hidden="true">+</span>
       </Button>
     </div>

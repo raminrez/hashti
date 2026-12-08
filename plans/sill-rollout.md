@@ -54,7 +54,7 @@ tested form before the actual converter integration.
 
 ## 2. Button
 
-Button uses the Sill action and danger roles, hover underline, 8 px
+Button uses the Sill action and danger roles, hover fill, 8 px
 corners, and the 120/200 ms interaction timings. The existing seven
 semantic variants and UI SDK interaction contract remain available.
 
@@ -63,8 +63,9 @@ semantic variants and UI SDK interaction contract remain available.
 - The [Button docs](../apps/docs/content/docs/button.mdx) show the default
   spinner, custom pending content, Persian RTL, and a named icon-only action.
   Pending remains visible with reduced motion and focus stays on the button.
-- At 320 px on a coarse pointer, the icon-only action met the 44 × 44 px
-  target and the page fit the viewport. Balanced sizes measure 32/40/48 px.
+- Icon-only Button uses an explicit marker and is square at each size; at 320 px
+  on a coarse pointer it measures at least 44 × 44 px and the page fits. Balanced
+  sizes measure 32/40/48 px. The default pending spinner is 14 px.
 
 With `bun run dev` running, use `node scripts/check-sill-button.mjs` to
 repeat the pending, keyboard, Persian typography, and touch checks.

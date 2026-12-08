@@ -29,8 +29,8 @@ import { ButtonStatesDemo } from "../../src/components/button-states-demo";
 </div>
 
 The minimum heights are 32, 40, and 48 px at balanced density. The default
-`md` size follows `data-density`, if set. On coarse pointers, the minimum
-width and height are 44 px.
+`md` size follows `data-density`, if set. On coarse pointers, an icon-only
+Button is at least 44 × 44 px; the large size remains 48 × 48 px.
 
 ## States and labels
 
@@ -41,8 +41,9 @@ one. Both examples finish after two seconds. Return a Promise from `onClick`
 to show pending feedback. Button keeps focus and ignores further presses
 until the Promise settles.
 
-Use `data-show="idle"` and `data-show="pending"` to swap visuals while the
-label stays in place. Custom pending content replaces the default spinner.
+Use `data-show="idle"` and `data-show="pending"` to swap visuals. The default
+spinner occupies the label area while the accessible name and button geometry
+stay in place. Custom pending content replaces the default spinner.
 
 ```tsx
 <Button onClick={exportFile} pendingAnnouncement="Exporting">
@@ -59,7 +60,9 @@ label stays in place. Custom pending content replaces the default spinner.
 Set `lang="fa"` for Persian text and `dir="rtl"` for right-to-left layout on
 the Button or its surrounding scope. Add `data-mirror` to an icon that should
 reverse in RTL, such as a forward arrow. Give an icon-only Button an
-`aria-label` that names the action, such as “Add item.”
+`aria-label` that names the action, such as “Add item,” and mark it with
+`data-icon-only`. The marker is explicit; an accessible name alone does not
+change the layout.
 
 ## Props
 

@@ -48,14 +48,17 @@ lives entirely in `@hashti/styles`.
   tertiary/ghost for descending emphasis, `danger*` for destructive actions.
 - `size` accepts `"sm"`, `"md"` (default), or `"lg"` and is emitted as
   `data-size`. The default size follows inherited density. At balanced density,
-  the minimum heights are 32, 40, and 48 px respectively. On coarse pointers,
-  Button has a 44 px minimum in both dimensions.
+  the minimum heights are 32, 40, and 48 px respectively. Explicitly mark an
+  icon-only Button with `data-icon-only`; its dimensions are square at each
+  size, and at least 44 × 44 px on coarse pointers (48 × 48 px when large).
+  `aria-label` alone does not
+  imply icon-only layout.
 - All other props forward to ui-sdk `Button`: `disabled`,
   `focusableWhenDisabled`, `type` (`"button"` default), `pendingAnnouncement`,
   `render`, native button attributes. See
   `node_modules/@ui-sdk/react/docs/components/button.md`.
 - Children provide the visible label. Give an icon-only Button its accessible
-  name through `aria-label`.
+  name through `aria-label` and explicitly set `data-icon-only`.
 
 ## Behaviour and states
 
@@ -63,15 +66,17 @@ ui-sdk emits `data-slot="button"`, `data-disabled` when disabled, and
 `data-pending` while the Promise returned by `onClick` is running.
 
 Hashti styles the variants with Sill action roles, an 8 px radius, and a
-visible blue keyboard focus outline. Enabled actions underline on hover where
-hover is available and scale briefly when pressed. Reduced motion removes the
-press scale and the default spinner animation.
+visible blue keyboard focus outline. Hover changes the fill, and the button
+scales briefly when pressed. Reduced motion removes the press scale and the
+default spinner animation.
 
-Pending Button shows a spinner while preserving the label and focus. To swap
-visuals, mark descendants `data-show="idle"` and `data-show="pending"`.
+Pending Button shows a 14 px spinner in place of its visible label while
+preserving the accessible name and focus. To swap visuals, mark descendants
+`data-show="idle"` and `data-show="pending"`.
 Hashti shows the marked content in the corresponding state. Providing custom
 pending content replaces the spinner. A stable label keeps the action
-identifiable while the visual changes.
+identifiable while the visual changes. For icon-only Buttons, the fallback
+spinner replaces the visible icon while pending; the accessible name remains.
 
 Set `lang="fa"` on the Button or its scope to use the Persian font stack and
 normal tracking. Direction follows `dir`. Mark directional icons with
