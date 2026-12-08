@@ -1,6 +1,6 @@
 ---
 title: Button
-description: Runs an action, shows that it's working, and stays reachable when disabled.
+description: Runs an action and shows when an asynchronous action is pending.
 ---
 
 import { Button } from "@hashti/react";
@@ -20,23 +20,53 @@ import { ButtonStatesDemo } from "../../src/components/button-states-demo";
 
 ## Sizes
 
-<div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+<div
+  style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}
+>
   <Button size="sm">Small</Button>
   <Button>Medium</Button>
   <Button size="lg">Large</Button>
 </div>
 
-## States
+The minimum heights are 32, 40, and 48 px at balanced density. The default
+`md` size follows `data-density`, if set. On coarse pointers, the minimum
+width and height are 44 px.
+
+## States and labels
 
 <ButtonStatesDemo client:load />
 
+Press **Save** for the default pending indicator or **Export** for a custom
+one. Both examples finish after two seconds. Return a Promise from `onClick`
+to show pending feedback. Button keeps focus and ignores further presses
+until the Promise settles.
+
+Use `data-show="idle"` and `data-show="pending"` to swap visuals while the
+label stays in place. Custom pending content replaces the default spinner.
+
+```tsx
+<Button onClick={exportFile} pendingAnnouncement="Exporting">
+  <span data-show="idle" aria-hidden="true">
+    ↓
+  </span>
+  <span data-show="pending" aria-hidden="true">
+    …
+  </span>
+  Export
+</Button>
+```
+
+Set `lang="fa"` for Persian text and `dir="rtl"` for right-to-left layout on
+the Button or its surrounding scope. Add `data-mirror` to an icon that should
+reverse in RTL, such as a forward arrow. Give an icon-only Button an
+`aria-label` that names the action, such as “Add item.”
+
 ## Props
 
-| Prop                  | Type                                                                                                   | Description                                         |
-| --------------------- | ------------------------------------------------------------------------------------------------------ | --------------------------------------------------- |
-| `variant`             | `"primary" \| "secondary" \| "tertiary" \| "ghost" \| "danger" \| "danger-tertiary" \| "danger-ghost"` | Visual style. Default `primary`.                    |
-| `size`                | `"sm" \| "md" \| "lg"`                                                                                 | Minimum height: 32/44/48px. Default `md`.           |
-| `disabled`            | `boolean`                                                                                              | Stops presses.                                      |
-| `pendingAnnouncement` | `string`                                                                                               | What screen readers hear after a second of pending. |
-
-Button owns its pending state: return a Promise from `onClick` and the button shows `data-pending`, keeps focus, and ignores further presses until it settles.
+| Prop                    | Type                                                                                                   | Description                                                                                             |
+| ----------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| `variant`               | `"primary" \| "secondary" \| "tertiary" \| "ghost" \| "danger" \| "danger-tertiary" \| "danger-ghost"` | Visual style. Defaults to `primary`.                                                                    |
+| `size`                  | `"sm" \| "md" \| "lg"`                                                                                 | Size. Defaults to `md`.                                                                                 |
+| `disabled`              | `boolean`                                                                                              | Blocks activation.                                                                                      |
+| `focusableWhenDisabled` | `boolean`                                                                                              | Keeps a disabled Button in the tab order.                                                               |
+| `pendingAnnouncement`   | `string`                                                                                               | Screen reader message after a second of pending. Defaults to “Loading.” Set it in the label's language. |

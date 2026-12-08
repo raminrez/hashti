@@ -52,19 +52,24 @@ Dalan’s existing conversion screen still uses earlier Hashti APIs, including
 its original theme values and vendored CSS. The isolated example provides a
 tested form before the actual converter integration.
 
-## 2. Establish Button
+## 2. Button
 
-Start from the [current Button contract](../design-system/components/button.md),
-stylesheet, stories, and existing docs example. Use the Sill action roles
-with the existing semantic variants.
+Button uses the Sill action and danger roles, hover underline, 8 px
+corners, and the 120/200 ms interaction timings. The existing seven
+semantic variants and UI SDK interaction contract remain available.
 
-- [ ] Existing semantic variants and component API work with visible focus.
-- [ ] Sill specimens cover neutral and danger actions, focus, hover and pressed
-  states, disabled and pending states, icon-only accessible names, and the
-  supported densities with usable touch targets.
-- [ ] Verify keyboard use and rendered contrast in both palettes. Exercise
-  English and Persian labels at narrow widths and test directional icons in RTL.
-- [ ] Update the Button docs and internal coverage record.
+- Chromium checked all seven variants at rest, on hover, and while pressed
+  in both palettes. The lowest measured text contrast was 5.00:1.
+- The [Button docs](../apps/docs/content/docs/button.mdx) show the default
+  spinner, custom pending content, Persian RTL, and a named icon-only action.
+  Pending remains visible with reduced motion and focus stays on the button.
+- At 320 px on a coarse pointer, the icon-only action met the 44 × 44 px
+  target and the page fit the viewport. Balanced sizes measure 32/40/48 px.
+
+With `bun run dev` running, use `node scripts/check-sill-button.mjs` to
+repeat the pending, keyboard, Persian typography, and touch checks.
+See the [Button contract](../design-system/components/button.md) for
+composition and accessibility guidance.
 
 ## 3. Establish Field and Input
 
