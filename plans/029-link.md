@@ -37,7 +37,7 @@ render={<a href/>}` picks the styles up too (the deferred list's
 - `apps/docs/content/docs/meta.json` — `pages`:
   `["index", "accordion", "avatar", "badge", "button", "checkbox", "collapsible", "dialog", "field", "hover-card", "input", "kbd", "label", "listbox", "menu", "meter", "popover", "progress", "radio", "scroll-area", "select", "separator", "slider", "switch", "tabs", "textarea", "toast", "toggle", "tooltip"]`.
 
-### Reference implementation (old system: `frame.css` `.hashti-link` block ~line 129)
+### Earlier implementation
 
 Facts (small — style-only):
 

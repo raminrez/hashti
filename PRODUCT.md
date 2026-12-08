@@ -16,7 +16,7 @@ laboratory.
 ## Goals
 
 - Keep the existing React catalog consistent across light and dark modes.
-- Use Sill as the visual direction for Hashti in Ramin’s own projects.
+- Validate Sill in Ramin’s projects before preparing a public release.
 - Aim for React, Vue, Svelte, Solid, Web Components, and Angular integrations
   using shared CSS. A future public release starts with React at
   `0.0.1-alpha`. Vue and Web Component specimens remain in the docs workspace.
@@ -25,11 +25,10 @@ laboratory.
 
 ## Visual direction
 
-[Sill](design/sill/README.md) is the intended public Hashti appearance.
-[Frame](DESIGN.md) is the visual baseline for the existing catalog during
-the transition and will remain available as an explicit alpha compatibility
-option. The [rollout plan](plans/sill-rollout.md) records component
-scope and current evidence.
+[Sill](DESIGN.md) is Hashti’s visual language. The shared stylesheet
+supplies it across the catalog, with light and dark modes and three
+control densities. The [rollout plan](plans/sill-rollout.md) records
+component scope and verification.
 
 ## Delivery
 

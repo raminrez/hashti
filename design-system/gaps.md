@@ -43,9 +43,9 @@ neither blocks work nor authorises repairs; system work goes to craft.
   numeric spacing + container ladder, layer/field/border alias families,
   status/support extras); 83 kept — token totals 538 → 83. Seven tokens
   (`border-strong`, `border-subtle`, `field`, `icon-interactive`,
-  `link-primary-hover`, `overlay-radius`, `size-md`) kept because plans/ and
-  design/extraction/ prose name them; `text-helper`, `text-placeholder`,
-  `button-primary-active`, `border-subtle-03` kept because
+  `link-primary-hover`, `overlay-radius`, `size-md`) were kept because they
+  appeared in historical design notes. The tokens `text-helper`, `text-placeholder`,
+  `button-primary-active`, and `border-subtle-03` were kept because
   design-system/scripts/contrast-audit.mjs pairs them.
 - **G5 — Off-ladder control heights.** toolbar buttons and drawer/popover/
   dialog closes at 36px, menubar triggers at 32px, segmented-control 40px —

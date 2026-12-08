@@ -1,9 +1,8 @@
 # Hashti-new: standing program rules
 
-For Sill work, start with the [active rollout plan](plans/sill-rollout.md),
-[Sill foundations](design/sill/README.md), and
-[the public Sill direction](docs/adr/0002-public-sill-direction.md).
-[DESIGN.md](DESIGN.md) describes Frame, the current catalog appearance.
+For design work, start with [DESIGN.md](DESIGN.md), the
+[Sill foundations](design/sill/README.md), and the
+[active rollout plan](plans/sill-rollout.md).
 Use the isolated feature worktree and review one rollout stage at a time.
 
 ## Branching and identity
@@ -50,14 +49,13 @@ component, its parts, files, exports, and docs pages.
   attributes. UI SDK owns interactions and accessibility behavior. Read the
   installed binding’s `docs/llms.txt` and relevant component docs under
   `node_modules/@ui-sdk/` before changing its integration.
-- Apply Sill through the shared stylesheet and a scoped `data-hashti-sill`
-  ancestor. Keep component styles on `--hashti-*` tokens and map Sill roles in
-  the [bridge](packages/styles/src/sill.css). Put palette and density changes in
-  [tokens.json](design/sill/tokens.json), then regenerate the scoped CSS with
+- Apply Sill through `@hashti/styles` and keep component styles on
+  `--hashti-*` tokens. Put palette and density changes in
+  [tokens.json](design/sill/tokens.json), then regenerate the package CSS with
   `bun design/sill/generate.mjs`.
-- Check Frame outside the scope and Sill inside it. Include light and dark,
-  English LTR and Persian RTL, narrow widths, computed styles, and keyboard
-  operation. Carry `lang`, `dir`, and the theme through overlay containers.
+- Check light and dark, English LTR and Persian RTL, narrow widths, computed
+  styles, and keyboard operation. Carry theme, density, `lang`, and `dir`
+  through overlay containers.
 - Run `bun design/sill/generate.mjs --check` and the rollout stage's rendered
   checks. Record coverage and outstanding manual checks in the
   [rollout plan](plans/sill-rollout.md).

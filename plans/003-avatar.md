@@ -52,7 +52,7 @@ established file shape to multi-part components.
 - Styling: "Set the root's size and let the image and fallback fill it."
 - `className` passed to parts is merged by ui-sdk.
 
-### Design rules that bite (from `design/extraction/`, `design/css-conventions.md`)
+### Design rules (from `design/css-conventions.md`)
 
 - Hashti adds `data-size` (`xs` | `sm` | `md` | `lg` | `xl`) on the root —
   Hashti-owned variant attribute, allowed by `design/ui-sdk-patterns.md` §4.
@@ -202,9 +202,7 @@ In `packages/styles/src/tokens.css`:
 --hashti-text-secondary: #b1b6c3;
 ```
 
-(Values from `design/extraction/tokens.md` line 109 `text-secondary`; the
-radius token name and value from `design/tokens.css`. Radius is not
-theme-dependent — root block only.)
+(This cycle used the same radius in both palettes.)
 
 **Verify**: `grep -c "border-radius-max" packages/styles/src/tokens.css` → `1`;
 `grep -c "text-secondary" packages/styles/src/tokens.css` → `3`.

@@ -103,6 +103,7 @@ try {
   for (const width of [320, 1280]) {
     const page = await browser.newPage({
       viewport: { width, height: 640 },
+      colorScheme: "light",
       reducedMotion: "reduce",
     });
     try {
@@ -115,6 +116,22 @@ try {
             .length === 3
         );
       });
+      const defaultSelect = page.getByRole("combobox", {
+        name: "Role",
+        exact: true,
+      });
+      assert.deepEqual(
+        await defaultSelect.evaluate((node) => {
+          const style = getComputedStyle(node);
+          return {
+            color: style.color,
+            minBlockSize: style.minBlockSize,
+          };
+        }),
+        { color: "rgb(24, 24, 27)", minBlockSize: "40px" },
+        "The ordinary Select uses the Sill light palette and balanced density",
+      );
+
       await page.getByRole("checkbox", { name: "Persian (RTL)" }).check();
       await page.getByRole("checkbox", { name: "Dark" }).check();
 

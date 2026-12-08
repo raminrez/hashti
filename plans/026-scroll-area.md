@@ -51,7 +51,7 @@ command palettes, preference panes) sits inside later.
 - `type` prop controls when the scrollbar shows (docs: When Scrollbars
   Show).
 
-### Design rules that bite (from `design/DESIGN.md`, `design/extraction/`)
+### Design rules
 
 - **Root**: `position: relative; overflow: hidden;` (the size comes from
   the consumer — inline style or their layout; the demo sets

@@ -1,6 +1,6 @@
 /* Generated from tokens.json. Run bun design/sill/generate.mjs. */
 
-[data-hashti-sill] {
+:root {
   --sill-brand: #ff5500;
   --sill-radius: 8px;
   --sill-density: 40px;
@@ -19,6 +19,11 @@
   --sill-elevation-flat: none;
   --sill-text-body: 16px;
   --sill-leading-body: 1.6;
+}
+
+:root,
+[data-theme="light"],
+[data-theme="system"] {
   --sill-canvas: #fafafa;
   --sill-surface: #ffffff;
   --sill-text: #18181b;
@@ -33,11 +38,11 @@
   --sill-warning: #92400e;
 }
 
-[data-hashti-sill][data-theme="dark"] {
+[data-theme="dark"] {
   --sill-canvas: #141416;
   --sill-surface: #1c1c20;
   --sill-text: #fafafa;
-  --sill-muted: #a1a1aa;
+  --sill-muted: #b4b4bd;
   --sill-border: #3f3f46;
   --sill-control: #85858f;
   --sill-action: #fafafa;
@@ -48,14 +53,32 @@
   --sill-warning: #fcd34d;
 }
 
-[data-hashti-sill][data-density="compact"] {
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]),
+  [data-theme="system"] {
+    --sill-canvas: #141416;
+    --sill-surface: #1c1c20;
+    --sill-text: #fafafa;
+    --sill-muted: #b4b4bd;
+    --sill-border: #3f3f46;
+    --sill-control: #85858f;
+    --sill-action: #fafafa;
+    --sill-on-action: #18181b;
+    --sill-focus: #93c5fd;
+    --sill-error: #fca5a5;
+    --sill-success: #86efac;
+    --sill-warning: #fcd34d;
+  }
+}
+
+[data-density="compact"] {
   --sill-density: 32px;
 }
 
-[data-hashti-sill][data-density="balanced"] {
+[data-density="balanced"] {
   --sill-density: 40px;
 }
 
-[data-hashti-sill][data-density="comfortable"] {
+[data-density="comfortable"] {
   --sill-density: 48px;
 }

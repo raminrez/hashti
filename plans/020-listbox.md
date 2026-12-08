@@ -58,7 +58,7 @@ visible inline surface.
 - Indicator has `data-selected`/`data-unchecked`-like states
   (`data-selected` on the check inside).
 
-### Design rules that bite (from `design/DESIGN.md`, `design/extraction/`)
+### Design rules
 
 - **Surface (inline)**: same recipe as the menu popup but in flow —
   background `var(--hashti-layer-01)`, border `1px solid

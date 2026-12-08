@@ -23,13 +23,13 @@ import SillSelectWeb from "../../src/components/sill-select-web.astro";
 
 Pair the select with `Field` for a label, description and error: a `Field` marked `invalid` paints the trigger's border in the error color and shows the `FieldError`.
 
-Styling lives in `@hashti/styles` under `.hashti-select-*` — a field-style trigger, an 18px popover surface with the design shadow, items highlighted in background-hover as the keyboard moves and the selected item's check in focus blue.
+Select uses the shared Sill palette from `@hashti/styles`. The current option is highlighted as you move through the list, and a check marks the selected option when you include `SelectItemIndicator`.
 
 Keyboard: Enter or ArrowDown opens the popup, the arrows move the highlight, Enter commits, Escape closes.
 
-## Sill pilot
+## Density, theme, and direction
 
-The preview applies Sill tokens to the same Select parts. Try the three densities, the dark palette, and the Persian labels and direction.
+Try compact, balanced, and comfortable densities, switch to dark mode, or view the Persian labels in a right-to-left layout.
 
 <SillSelectDemo client:load />
 

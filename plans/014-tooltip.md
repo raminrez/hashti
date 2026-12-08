@@ -44,7 +44,7 @@ dark in light mode. Small, but it establishes the inverse-surface recipe.
   `data-starting-style`/`data-ending-style`, `data-side`, `data-align`.
 - Keep it to plain text — a tooltip can't be focused.
 
-### Design rules that bite (from `design/DESIGN.md`, old implementation, `design/css-conventions.md`)
+### Design rules (from `design/css-conventions.md`)
 
 - **Inverse surface**: `var(--hashti-background-inverse)`, ink
   `var(--hashti-text-inverse)` — dark in light mode, light in dark.

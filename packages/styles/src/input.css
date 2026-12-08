@@ -1,6 +1,6 @@
 .hashti-input {
   inline-size: 100%;
-  min-block-size: 2.75rem;
+  min-block-size: max(var(--sill-density), var(--hashti-touch-min-size));
   padding: 0 0.75rem;
   border: 1px solid var(--hashti-border-strong-01);
   border-radius: var(--hashti-control-radius);

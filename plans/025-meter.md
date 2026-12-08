@@ -47,7 +47,7 @@ semantics.
 - `format`, `locale`, `getValueLabel` — behavior props, no styling.
 - Parts receive `value` and `percent` in state/class hooks.
 
-### Design rules that bite (from `design/DESIGN.md`, old implementation, status vocabulary)
+### Design rules
 
 - **Root**: `display: flex; flex-direction: column; gap: 0.5rem;
 inline-size: 100%;`

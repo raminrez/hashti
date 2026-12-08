@@ -2,8 +2,8 @@
 
 ## Active work
 
-- [Sill rollout](sill-rollout.md) tracks the Select pilot and the Button and
-  Field/Input stages.
+- [Sill rollout](sill-rollout.md) tracks internal coverage for Select, Button, and Field/Input
+  and the future React alpha.
 
 ## Original component build-out
 

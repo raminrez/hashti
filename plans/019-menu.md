@@ -54,7 +54,7 @@ submenus and checkbox/radio menus hang off it later.
   never `:hover`), `data-disabled`, `data-has-icon`.
 - The menu renders in the top layer; `[data-theme]` ancestry works.
 
-### Design rules that bite (from `design/DESIGN.md`, `design/extraction/`)
+### Design rules
 
 - **Surface**: popover recipe with ONE difference — `padding: 0` (DESIGN.md:
   "Popovers and menus take the popover shadow, 18px corners, and zero

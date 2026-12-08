@@ -44,7 +44,7 @@ Textarea completes the text-entry family. It reuses Input's control recipes
 - `value`/`defaultValue`/`onValueChange` with the same change reasons as
   Input; native attributes (`rows`, `placeholder`, `maxLength`) pass through.
 
-### Design rules that bite (from `design/DESIGN.md`, `design/extraction/`)
+### Design rules
 
 - Same control recipes as Input: control border (`--hashti-border-strong-01`),
   `--hashti-layer-01` surface, `--hashti-control-radius`, entered text

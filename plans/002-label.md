@@ -80,9 +80,9 @@ another element. It reuses the file shape Separator established.
   so no `user-select: none` is needed in CSS.
 - `className` passed to the part is merged by ui-sdk.
 
-### Design rules that bite (from `design/DESIGN.md`, `design/css-conventions.md`, `design/extraction/tokens.md`)
+### Design rules
 
-- Label typography (DESIGN.md `label` role, extraction `label-01`):
+- Label typography:
   **14px / 20px line-height / weight 600** → `font-size: 0.875rem;
 line-height: 1.25rem; font-weight: 600`.
 - Ink: label is primary ink → `var(--hashti-fg)`.

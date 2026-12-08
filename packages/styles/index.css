@@ -2,7 +2,6 @@
 
 @import "../../design/tokens.css" layer(hashti.tokens);
 @import "../../design/sill/tokens.css" layer(hashti.tokens);
-@import "./src/sill.css" layer(hashti.tokens);
 @import "./src/base.css" layer(hashti.tokens);
 @import "./src/theme.css" layer(hashti.components);
 @import "./src/button.css" layer(hashti.components);

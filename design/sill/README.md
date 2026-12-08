@@ -1,43 +1,32 @@
-# Sill foundations in Hashti
+# Sill foundations
 
-Sill Architecture 01 is the approved baseline for the Hashti pilot. Its
-Select contract, accessibility criteria, and repository audit informed the
-[pilot decision](../../docs/adr/0001-sill-select-pilot.md). The source values
-used by Hashti are retained in [tokens.json](tokens.json).
+Sill is Hashti’s visual language. `@hashti/styles` applies it to Hashti
+components through the shared `--hashti-*` roles and class contract. See
+[the design system](../../DESIGN.md) for visual and interaction guidance.
 
-## Appearance
+## Consumer settings
 
-- Use the Signal / Pixel direction for the laboratory. Reserve Sill orange
-  for identity. Use neutral primary actions and semantic focus and status
-  colors with independently defined light and dark palettes.
-- Use the 4 px spacing grid and 8 px control radius. Compact, balanced, and
-  comfortable densities are 32, 40, and 48 px. On coarse pointers, the pilot
-  uses a 44 px minimum for Select targets. Let wrapped text increase height.
-- The Latin candidate stack starts with Inter. The Persian pilot uses local
-  Dana Variable with fallbacks. Keep Persian tracking normal, retain the
-  script’s shaping, and isolate mixed-direction values with `bdi` where
-  needed. Verify the actual rendered font. Font files stay local.
-- Use logical spacing and alignment. Mirror directional icons when their
-  meaning depends on direction. Pixel artwork is decorative unless paired with
-  an accessible equivalent. Honor reduced motion.
+- React `Theme` accepts `light`, `dark`, or `system`. Its default is
+  `system`, which follows the OS and applies the resolved mode to
+  `data-theme`. Other consumers can set `data-theme` on their root.
+- Set `data-density="compact|balanced|comfortable"` for 32, 40, or 48 px.
+  Balanced is the default. Coarse-pointer targets have a 44 px minimum.
+  Wrapped content can grow.
+- Set the document or local scope’s `lang` and `dir`, such as `fa` and
+  `rtl` for Persian. Keep overlays in that scope or apply the same theme,
+  density, language, and direction to their container.
 
 ## Token workflow
 
-Frame is the current default in code. For scoped Sill specimens, apply `data-hashti-sill`,
-`data-theme="light|dark"`, and
-`data-density="compact|balanced|comfortable"` to the ancestor that also
-contains the overlay portal. Set `lang` and `dir` on that scope.
-
-Edit the JSON source and regenerate its CSS. The [bridge](../../packages/styles/src/sill.css)
-maps the scoped `--sill-*` variables onto existing Hashti roles. Components
-consume `--hashti-*` properties and UI SDK state attributes.
+Edit [tokens.json](tokens.json) and regenerate [tokens.css](tokens.css).
+The styles package imports the generated tokens and maps them to shared
+roles. Additional catalog token values live in [../tokens.css](../tokens.css).
 
 ```sh
 bun design/sill/generate.mjs
 bun design/sill/generate.mjs --check
+bun run contrast
 ```
 
-Check rendered color pairs for the affected states in both palettes.
-`bun run contrast` audits the Frame palette. The
-[rollout plan](../../plans/sill-rollout.md) lists the Sill checks and records
-which checks have run.
+Check rendered color pairs across affected states in both modes. Record
+component coverage in [the rollout plan](../../plans/sill-rollout.md).

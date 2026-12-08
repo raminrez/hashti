@@ -11,12 +11,27 @@ function rule(selector, values) {
   return `${selector} {\n${declarations}\n}\n`;
 }
 
+const dark = rule('[data-theme="dark"]', tokens.themes.dark);
+const system = rule(
+  ':root:not([data-theme]),\n[data-theme="system"]',
+  tokens.themes.dark,
+);
+const systemDark = system
+  .trimEnd()
+  .split("\n")
+  .map((line) => `  ${line}`)
+  .join("\n");
 const output = [
   "/* Generated from tokens.json. Run bun design/sill/generate.mjs. */\n",
-  rule("[data-hashti-sill]", { ...tokens.base, ...tokens.themes.light }),
-  rule('[data-hashti-sill][data-theme="dark"]', tokens.themes.dark),
+  rule(":root", tokens.base),
+  rule(
+    ':root,\n[data-theme="light"],\n[data-theme="system"]',
+    tokens.themes.light,
+  ),
+  dark,
+  `@media (prefers-color-scheme: dark) {\n${systemDark}\n}\n`,
   ...Object.entries(tokens.density).map(([name, density]) =>
-    rule(`[data-hashti-sill][data-density="${name}"]`, { density }),
+    rule(`[data-density="${name}"]`, { density }),
   ),
 ].join("\n");
 

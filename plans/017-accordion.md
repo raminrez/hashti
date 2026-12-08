@@ -48,7 +48,7 @@ or grid-rows trick) is the recipe Collapsible and Disclosure reuse.
   closing the open item (check the API section for exact names — read
   `## Multiple` and `## Collapsible` before writing the demo).
 
-### Design rules that bite (from `design/DESIGN.md`, `design/css-conventions.md`)
+### Design rules (from `design/css-conventions.md`)
 
 - **Item**: separated rows — `border-block-end: 1px solid
 var(--hashti-border-subtle-00)` between items (a divider list, not

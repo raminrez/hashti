@@ -33,9 +33,7 @@ rule.
 - `apps/docs/content/docs/meta.json` — `pages`:
   `["index", "accordion", "avatar", "button", "checkbox", "collapsible", "dialog", "field", "hover-card", "input", "kbd", "label", "listbox", "menu", "meter", "popover", "progress", "radio", "scroll-area", "select", "separator", "slider", "switch", "tabs", "textarea", "toast", "toggle", "tooltip"]`.
 
-### Reference implementation (old system: `/Users/raminrezaei/Documents/Projects/Personal/hashti/packages/react/src/components/badge/badge.tsx` + the badge block in `packages/react/src/frame.css` around line 2718)
-
-Read both before writing. Facts:
+### Earlier implementation
 
 - `Badge` props: `content?`/`count?` (the marker text; number clamps at
   `maxCount` (default 99) to "99+"; `max` is an alias), `isDot?` (dot
@@ -55,7 +53,7 @@ data-kind data-placement>`. With `children` → wraps in
 - Copy the rendering logic verbatim, changing only the modifier class to
   `data-dot` and keeping `data-kind`/`data-placement`.
 
-### Design rules that bite (tokenize the old frame.css block)
+### Design rules
 
 - `.hashti-badge`: inline-flex, centered, `min-inline-size: 1.125rem;
 block-size: 1.125rem; padding: 0 0.3125rem; border-radius:

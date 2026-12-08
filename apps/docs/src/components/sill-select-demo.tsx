@@ -69,7 +69,6 @@ export function SillSelectDemo() {
         theme={dark ? "dark" : "light"}
         lang={lang}
         dir={persian ? "rtl" : "ltr"}
-        data-hashti-sill=""
         data-sill-framework="react"
         data-density={density}
         className="rounded-lg p-4"

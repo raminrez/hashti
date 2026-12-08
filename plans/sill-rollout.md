@@ -2,12 +2,10 @@
 
 **Status** Internal Sill rollout first. A public announcement is a future milestone.
 
-[Sill Architecture 01](../design/sill/README.md) governs public Hashti.
-[ADR 0002](../docs/adr/0002-public-sill-direction.md) records the current
-product direction. Validate Sill in the maintainer’s projects. Frame is the
-current implementation baseline. Preserve
-existing public React APIs, Hashti part classes, and UI SDK behavior and
-state attributes as the visual system moves to Sill.
+[Sill](../design/sill/README.md) is Hashti’s visual language. The
+[design decision](../docs/adr/0002-public-sill-direction.md) sets internal
+use first. Verify Sill in the maintainer’s projects and preserve the React
+API, Hashti part classes, and UI SDK behavior and state attributes.
 
 ## 1. Update UI SDK and keep the catalog working
 
@@ -18,9 +16,8 @@ Use the locked package versions when reporting verification.
 
 The [Select pilot ADR](../docs/adr/0001-sill-select-pilot.md) preserves the
 earlier results. Its examples and browser script remain available for
-regression checks. There is no separate Select acceptance gate before
-Button or Field/Input. Review Hashti’s labeling, visible focus, contrast,
-RTL, and responsive layout during normal component work.
+regression checks. Review Hashti’s labeling, visible focus, contrast, RTL, and responsive
+layout during normal component work.
 
 ```sh
 bun install --frozen-lockfile
@@ -33,16 +30,23 @@ bun run contrast
 bun run build
 ```
 
-`bun run contrast` checks Frame. Verify Sill’s rendered role combinations
+`bun run contrast` checks the Sill palette. Verify rendered role combinations
 in both palettes during component work.
+
+Current verification covers the default Select at 320 and 1280 px in
+Chromium, the existing React, Vue, and Web Component Select examples, and
+light, dark, and system colors on Button and Input at a narrow touch
+viewport. Both controls retained a 44 px minimum there. The contrast audit
+now reads the active role aliases. Dark muted text uses `#b4b4bd` to meet
+the existing content contrast target.
 
 ## 2. Establish Button
 
 Start from the [current Button contract](../design-system/components/button.md),
-stylesheet, stories, and existing docs example. Map the Sill action roles where
-they fit the current variants. Keep any added role scoped in the shared styles.
+stylesheet, stories, and existing docs example. Use the Sill action roles
+with the existing semantic variants.
 
-- [ ] Existing Frame variants, component API, and focus appearance still pass.
+- [ ] Existing semantic variants and component API work with visible focus.
 - [ ] Sill specimens cover neutral and danger actions, focus, hover and pressed
   states, disabled and pending states, icon-only accessible names, and the
   supported densities with usable touch targets.
@@ -61,9 +65,9 @@ together with existing label, guidance, and recovery anatomy.
 - [ ] Check the three densities, touch targets, wrapping translations,
   mixed-script values, and bidirectional alignment at narrow widths and zoom.
 - [ ] Verify readable error text and distinct focus and invalid states in
-  both palettes. Preserve the existing Frame layout and public contracts.
+  both palettes. Preserve existing layout and public contracts.
 - [ ] Update the component docs and run the relevant browser checks again
-  with Select and Button in the same scope.
+  with Select and Button together.
 
 ## Future React alpha
 
@@ -72,12 +76,8 @@ Prepare this stage when public release work begins.
 - Target `0.0.1-alpha` for the public launch packages. Prepare `@hashti/react`
   and a self-contained `@hashti/styles` entry. Test the packed packages and
   any transitive workspace dependencies from a clean React consumer.
-- Make Sill the default in the alpha and provide an explicit Frame
-  compatibility option. Verify the default and compatibility paths against
-  the same React component APIs.
-- A package dry run includes `index.css` and component styles, while its
-  imports of Frame and Sill tokens point outside the archive. Make those
-  imports resolve from the installed package before claiming npm usability.
+- Verify that the packed stylesheet includes its generated tokens and that
+  every stylesheet import resolves within the installed package.
 - Publish docs that state the verified alpha component coverage. Broader
   framework integrations are follow-on work, using the same styles package
   and upstream UI SDK parts.

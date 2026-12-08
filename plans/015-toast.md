@@ -50,7 +50,7 @@ notifications and alerts come later if asked).
   `data-pending`.
 - Place the region once near the app root.
 
-### Design rules that bite (from `design/DESIGN.md`, `design/extraction/`)
+### Design rules
 
 - **Region**: `position: fixed; inset-block-end: 1rem; inset-inline-end:
 1rem; display: grid; gap: 0.5rem; inline-size: 22rem;` (bottom-end,

@@ -39,9 +39,10 @@ Commits go through [lefthook](https://lefthook.dev): pre-commit formats and lint
 
 ## Design and rollout
 
-[Frame](DESIGN.md) is the current catalog’s appearance. The
-[Sill foundations](design/sill/README.md) define the intended public appearance. The
-[rollout plan](plans/sill-rollout.md) tracks the catalog transition and public release decisions. Vue and Web Component examples are available in the Select docs.
+[Sill](DESIGN.md) is Hashti’s visual language and comes with `@hashti/styles`.
+The [rollout plan](plans/sill-rollout.md) tracks internal component coverage
+and the future React alpha. Vue and Web Component examples are available in
+the Select docs.
 
 ## Adding a component
 

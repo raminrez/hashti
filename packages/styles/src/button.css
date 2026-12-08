@@ -4,7 +4,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-block-size: 2.75rem;
+  min-block-size: max(var(--sill-density), var(--hashti-touch-min-size));
   min-inline-size: 0;
   max-inline-size: 100%;
   overflow-wrap: anywhere;
@@ -20,7 +20,7 @@
 }
 
 .hashti-button[data-size="sm"] {
-  min-block-size: 2rem;
+  min-block-size: max(2rem, var(--hashti-touch-min-size));
 }
 
 .hashti-button[data-size="lg"] {

@@ -53,7 +53,7 @@ and Hover Card copy this shape.
   with flip; defaults are ui-sdk's (do not re-specify in CSS).
 - Renders in the top layer; `[data-theme]` ancestry works.
 
-### Design rules that bite (from `design/DESIGN.md`, `design/extraction/`)
+### Design rules
 
 - **Surface**: `var(--hashti-layer-01)` background, 1px
   `var(--hashti-border-subtle-00)` border,

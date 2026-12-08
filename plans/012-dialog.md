@@ -56,7 +56,7 @@ the Toast host.
 - The title names the dialog; the description gives context; several Close
   parts are allowed; icon-only close needs an accessible name.
 
-### Design rules that bite (from `design/DESIGN.md`)
+### Design rules
 
 - **Surface radius**: 18px overlay — `var(--hashti-popover-radius)`
   (DESIGN.md groups popovers, menus and dialogs at the 18px overlay radius).
