@@ -1,0 +1,366 @@
+/* Generated from design/tokens.css and design/sill/tokens.json. Run bun design/sill/generate.mjs. */
+
+/* Hashti design tokens.
+ *
+ * One theme, three modes: light (the :root default), dark, and system
+ * (follows prefers-color-scheme until an explicit data-theme wins).
+ * Values are hand-authored; `bun run contrast` audits every
+ * foreground/background pair the stylesheets compose.
+ */
+@layer hashti.tokens {
+  :root {
+    --hashti-font-sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+    --hashti-font-mono:
+      "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+    --hashti-border-radius-04: 0.25rem;
+    --hashti-border-radius-08: 0.5rem;
+    --hashti-border-radius-mark: 0.3125rem;
+    --hashti-border-radius-recovery: 0.1875rem;
+    --hashti-border-radius-16: 1rem;
+    --hashti-border-radius-max: 999999px;
+    --hashti-size-md: 2.5rem;
+    --hashti-body-compact-01-font-size: 0.875rem;
+    --hashti-label-01-font-size: 0.75rem;
+    --hashti-duration-fast-01: 130ms;
+    --hashti-duration-fast-02: 175ms;
+    --hashti-duration-moderate-01: 230ms;
+    --hashti-duration-moderate-02: 310ms;
+    --hashti-duration-slow-02: 730ms;
+    --hashti-ease-entrance: cubic-bezier(0.16, 1, 0.3, 1);
+    --hashti-ease-press: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  :root,
+  [data-theme="light"] {
+    --hashti-background: #f5f6f8;
+    --hashti-background-hover: #eef1f6;
+    --hashti-background-inverse: #272a32;
+    --hashti-background-selected: #e7edff;
+    --hashti-background-selected-hover: #e7edff;
+    --hashti-border-disabled: #dde1e8;
+    --hashti-border-strong-01: #7f8795;
+    --hashti-border-strong-02: #7f8795;
+    --hashti-border-strong-03: #7f8795;
+    --hashti-border-subtle-00: #dde1e8;
+    --hashti-border-subtle-01: #dde1e8;
+    --hashti-border-subtle-02: #dde1e8;
+    --hashti-border-subtle-03: #c6c6c6;
+    --hashti-button-danger-hover: #91212d;
+    --hashti-button-danger-primary: #aa2735;
+    --hashti-button-danger-secondary: #aa2735;
+    --hashti-button-disabled: #eef1f6;
+    --hashti-button-primary: #272a32;
+    --hashti-button-primary-active: #555b6b;
+    --hashti-button-primary-hover: #434754;
+    --hashti-button-secondary: #eef1f6;
+    --hashti-button-secondary-hover: #dde1e8;
+    --hashti-button-tertiary-hover: #eef1f6;
+    --hashti-field-01: #ffffff;
+    --hashti-field-02: #ffffff;
+    --hashti-field-03: #ffffff;
+    --hashti-focus: #365ccb;
+    --hashti-icon-interactive: #0f62fe;
+    --hashti-icon-on-color: #ffffff;
+    --hashti-interactive: #365ccb;
+    --hashti-layer-01: #ffffff;
+    --hashti-layer-02: #eef1f6;
+    --hashti-layer-03: #eef1f6;
+    --hashti-layer-accent-01: #eef1f6;
+    --hashti-link-primary: #365ccb;
+    --hashti-link-primary-hover: #365ccb;
+    --hashti-link-visited: #365ccb;
+    --hashti-notification-background-error: #ffe8eb;
+    --hashti-notification-background-success: #e1f2e8;
+    --hashti-notification-background-warning: #fff0ce;
+    --hashti-overlay: rgb(18 22 32 / 50%);
+    --hashti-shadow: rgb(0 0 0 / 14%);
+    --hashti-shadow-modal: 0 16px 48px var(--hashti-shadow);
+    --hashti-shadow-popover: 0 8px 24px var(--hashti-shadow);
+    --hashti-shadow-toast:
+      0 10px 30px rgb(0 0 0 / 12%), 0 2px 8px rgb(0 0 0 / 6%);
+    --hashti-support-error: #aa2735;
+    --hashti-support-info: #365ccb;
+    --hashti-support-success: #246343;
+    --hashti-support-warning: #75500d;
+    --hashti-text-disabled: #7f8795;
+    --hashti-text-error: #aa2735;
+    --hashti-text-helper: #606674;
+    --hashti-text-inverse: #ffffff;
+    --hashti-text-on-color: #ffffff;
+    --hashti-text-placeholder: #606674;
+    --hashti-text-primary: #25272c;
+    --hashti-text-secondary: #606674;
+    --hashti-font-sans:
+      ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+      sans-serif;
+    --hashti-font-mono:
+      ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+      "Liberation Mono", monospace;
+    --hashti-size-md: 2.75rem;
+    --hashti-body-compact-01-font-size: 0.875rem;
+    --hashti-label-01-font-size: 0.875rem;
+    --hashti-control-radius: 0.625rem;
+    --hashti-popover-radius: 1.125rem;
+    --hashti-overlay-radius: 1.125rem;
+    --hashti-focus-width: 2px;
+    --hashti-focus-offset: 2px;
+    color-scheme: light;
+  }
+  [data-theme="dark"] {
+    --hashti-background: #18191d;
+    --hashti-background-hover: #2c2f38;
+    --hashti-background-inverse: #f1f2f6;
+    --hashti-background-selected: #333f62;
+    --hashti-background-selected-hover: #333f62;
+    --hashti-border-disabled: #3e424d;
+    --hashti-border-strong-01: #7d8493;
+    --hashti-border-strong-02: #7d8493;
+    --hashti-border-strong-03: #7d8493;
+    --hashti-border-subtle-00: #3e424d;
+    --hashti-border-subtle-01: #3e424d;
+    --hashti-border-subtle-02: #3e424d;
+    --hashti-border-subtle-03: #6f6f6f;
+    --hashti-button-danger-hover: #ffb8be;
+    --hashti-button-danger-primary: #ffacb3;
+    --hashti-button-danger-secondary: #ffacb3;
+    --hashti-button-disabled: #2c2f38;
+    --hashti-button-primary: #f1f2f6;
+    --hashti-button-primary-active: #ccd2df;
+    --hashti-button-primary-hover: #d6dae3;
+    --hashti-button-secondary: #2c2f38;
+    --hashti-button-secondary-hover: #3e424d;
+    --hashti-button-tertiary-hover: #2c2f38;
+    --hashti-field-01: #22242a;
+    --hashti-field-02: #22242a;
+    --hashti-field-03: #22242a;
+    --hashti-focus: #a9bdff;
+    --hashti-icon-interactive: #ffffff;
+    --hashti-icon-on-color: #22242a;
+    --hashti-interactive: #a9bdff;
+    --hashti-layer-01: #22242a;
+    --hashti-layer-02: #2c2f38;
+    --hashti-layer-03: #2c2f38;
+    --hashti-layer-accent-01: #2c2f38;
+    --hashti-link-primary: #a9bdff;
+    --hashti-link-primary-hover: #a9bdff;
+    --hashti-link-visited: #a9bdff;
+    --hashti-notification-background-error: #452830;
+    --hashti-notification-background-success: #203a2b;
+    --hashti-notification-background-warning: #3e3321;
+    --hashti-overlay: rgb(18 22 32 / 50%);
+    --hashti-shadow: rgb(0 0 0 / 14%);
+    --hashti-shadow-modal:
+      0 16px 48px rgb(0 0 0 / 50%), inset 0 0 1px 0 rgba(255, 255, 255, 0.2);
+    --hashti-shadow-popover:
+      0 8px 24px rgb(0 0 0 / 50%), inset 0 0 1px 0 rgba(255, 255, 255, 0.2);
+    --hashti-shadow-toast:
+      0 10px 30px rgb(0 0 0 / 50%), 0 2px 8px rgb(0 0 0 / 50%);
+    --hashti-support-error: #ffacb3;
+    --hashti-support-info: #a9bdff;
+    --hashti-support-success: #a4d9b8;
+    --hashti-support-warning: #e7c383;
+    --hashti-text-disabled: #7d8493;
+    --hashti-text-error: #ffc9cd;
+    --hashti-text-helper: #b1b6c3;
+    --hashti-text-inverse: #22242a;
+    --hashti-text-on-color: #22242a;
+    --hashti-text-placeholder: #b1b6c3;
+    --hashti-text-primary: #f1f2f6;
+    --hashti-text-secondary: #b1b6c3;
+    --hashti-font-sans:
+      ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+      sans-serif;
+    --hashti-font-mono:
+      ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+      "Liberation Mono", monospace;
+    --hashti-size-md: 2.75rem;
+    --hashti-body-compact-01-font-size: 0.875rem;
+    --hashti-label-01-font-size: 0.875rem;
+    --hashti-control-radius: 0.625rem;
+    --hashti-popover-radius: 1.125rem;
+    --hashti-overlay-radius: 1.125rem;
+    --hashti-focus-width: 2px;
+    --hashti-focus-offset: 2px;
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]):not([data-theme="dark"]),
+    [data-theme="system"] {
+      --hashti-background: #18191d;
+      --hashti-background-hover: #2c2f38;
+      --hashti-background-inverse: #f1f2f6;
+      --hashti-background-selected: #333f62;
+      --hashti-background-selected-hover: #333f62;
+      --hashti-border-disabled: #3e424d;
+      --hashti-border-strong-01: #7d8493;
+      --hashti-border-strong-02: #7d8493;
+      --hashti-border-strong-03: #7d8493;
+      --hashti-border-subtle-00: #3e424d;
+      --hashti-border-subtle-01: #3e424d;
+      --hashti-border-subtle-02: #3e424d;
+      --hashti-border-subtle-03: #6f6f6f;
+      --hashti-button-danger-hover: #ffb8be;
+      --hashti-button-danger-primary: #ffacb3;
+      --hashti-button-danger-secondary: #ffacb3;
+      --hashti-button-disabled: #2c2f38;
+      --hashti-button-primary: #f1f2f6;
+      --hashti-button-primary-active: #ccd2df;
+      --hashti-button-primary-hover: #d6dae3;
+      --hashti-button-secondary: #2c2f38;
+      --hashti-button-secondary-hover: #3e424d;
+      --hashti-button-tertiary-hover: #2c2f38;
+      --hashti-field-01: #22242a;
+      --hashti-field-02: #22242a;
+      --hashti-field-03: #22242a;
+      --hashti-focus: #a9bdff;
+      --hashti-icon-interactive: #ffffff;
+      --hashti-icon-on-color: #22242a;
+      --hashti-interactive: #a9bdff;
+      --hashti-layer-01: #22242a;
+      --hashti-layer-02: #2c2f38;
+      --hashti-layer-03: #2c2f38;
+      --hashti-layer-accent-01: #2c2f38;
+      --hashti-link-primary: #a9bdff;
+      --hashti-link-primary-hover: #a9bdff;
+      --hashti-link-visited: #a9bdff;
+      --hashti-notification-background-error: #452830;
+      --hashti-notification-background-success: #203a2b;
+      --hashti-notification-background-warning: #3e3321;
+      --hashti-overlay: rgb(18 22 32 / 50%);
+      --hashti-shadow: rgb(0 0 0 / 14%);
+      --hashti-shadow-modal:
+        0 16px 48px rgb(0 0 0 / 50%), inset 0 0 1px 0 rgba(255, 255, 255, 0.2);
+      --hashti-shadow-popover:
+        0 8px 24px rgb(0 0 0 / 50%), inset 0 0 1px 0 rgba(255, 255, 255, 0.2);
+      --hashti-shadow-toast:
+        0 10px 30px rgb(0 0 0 / 50%), 0 2px 8px rgb(0 0 0 / 50%);
+      --hashti-support-error: #ffacb3;
+      --hashti-support-info: #a9bdff;
+      --hashti-support-success: #a4d9b8;
+      --hashti-support-warning: #e7c383;
+      --hashti-text-disabled: #7d8493;
+      --hashti-text-error: #ffc9cd;
+      --hashti-text-helper: #b1b6c3;
+      --hashti-text-inverse: #22242a;
+      --hashti-text-on-color: #22242a;
+      --hashti-text-placeholder: #b1b6c3;
+      --hashti-text-primary: #f1f2f6;
+      --hashti-text-secondary: #b1b6c3;
+      --hashti-font-sans:
+        ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      --hashti-font-mono:
+        ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+        "Liberation Mono", monospace;
+      --hashti-size-md: 2.75rem;
+      --hashti-body-compact-01-font-size: 0.875rem;
+      --hashti-label-01-font-size: 0.875rem;
+      --hashti-control-radius: 0.625rem;
+      --hashti-popover-radius: 1.125rem;
+      --hashti-overlay-radius: 1.125rem;
+      --hashti-focus-width: 2px;
+      --hashti-focus-offset: 2px;
+      color-scheme: dark;
+    }
+  }
+  :root,
+  [data-theme],
+  [data-hashti-layer="0"] {
+    --hashti-field: var(--hashti-field-01);
+    --hashti-border-subtle: var(--hashti-border-subtle-00);
+    --hashti-border-strong: var(--hashti-border-strong-01);
+  }
+  [data-hashti-layer="1"] {
+    --hashti-field: var(--hashti-field-02);
+    --hashti-border-subtle: var(--hashti-border-subtle-01);
+    --hashti-border-strong: var(--hashti-border-strong-02);
+  }
+  [data-hashti-layer="2"],
+  [data-hashti-layer="3"] {
+    --hashti-field: var(--hashti-field-03);
+    --hashti-border-subtle: var(--hashti-border-subtle-02);
+    --hashti-border-strong: var(--hashti-border-strong-03);
+  }
+}
+
+:root {
+  --sill-brand: #ff5500;
+  --sill-radius: 8px;
+  --sill-density: 40px;
+  --sill-space: 4px;
+  --sill-font-latin: Inter Variable,Inter,system-ui,sans-serif;
+  --sill-font-fa: SillDana,DanaVF,Dana,Vazirmatn,Tahoma,sans-serif;
+  --sill-focus-width: 2px;
+  --sill-focus-offset: 3px;
+  --sill-icon-sm: 16px;
+  --sill-icon-md: 20px;
+  --sill-icon-lg: 24px;
+  --sill-motion-fast: 120ms;
+  --sill-motion-normal: 200ms;
+  --sill-measure: 65ch;
+  --sill-border-width: 1px;
+  --sill-elevation-flat: none;
+  --sill-text-body: 16px;
+  --sill-leading-body: 1.6;
+}
+
+:root,
+[data-theme="light"],
+[data-theme="system"] {
+  --sill-canvas: #fafafa;
+  --sill-surface: #ffffff;
+  --sill-text: #18181b;
+  --sill-muted: #52525b;
+  --sill-border: #d4d4d8;
+  --sill-control: #71717a;
+  --sill-action: #18181b;
+  --sill-on-action: #ffffff;
+  --sill-focus: #2563eb;
+  --sill-error: #b91c1c;
+  --sill-success: #166534;
+  --sill-warning: #92400e;
+}
+
+[data-theme="dark"] {
+  --sill-canvas: #141416;
+  --sill-surface: #1c1c20;
+  --sill-text: #fafafa;
+  --sill-muted: #b4b4bd;
+  --sill-border: #3f3f46;
+  --sill-control: #85858f;
+  --sill-action: #fafafa;
+  --sill-on-action: #18181b;
+  --sill-focus: #93c5fd;
+  --sill-error: #fca5a5;
+  --sill-success: #86efac;
+  --sill-warning: #fcd34d;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]),
+  [data-theme="system"] {
+    --sill-canvas: #141416;
+    --sill-surface: #1c1c20;
+    --sill-text: #fafafa;
+    --sill-muted: #b4b4bd;
+    --sill-border: #3f3f46;
+    --sill-control: #85858f;
+    --sill-action: #fafafa;
+    --sill-on-action: #18181b;
+    --sill-focus: #93c5fd;
+    --sill-error: #fca5a5;
+    --sill-success: #86efac;
+    --sill-warning: #fcd34d;
+  }
+}
+
+[data-density="compact"] {
+  --sill-density: 32px;
+}
+
+[data-density="balanced"] {
+  --sill-density: 40px;
+}
+
+[data-density="comfortable"] {
+  --sill-density: 48px;
+}

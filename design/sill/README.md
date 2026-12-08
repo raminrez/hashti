@@ -18,7 +18,7 @@ components through the shared `--hashti-*` roles and class contract. See
 
 ## Token workflow
 
-Edit [tokens.json](tokens.json) and regenerate [tokens.css](tokens.css).
+Edit [tokens.json](tokens.json) and regenerate the [packaged token stylesheet](../../packages/styles/src/tokens.generated.css).
 The styles package imports the generated tokens and maps them to shared
 roles. Additional catalog token values live in [../tokens.css](../tokens.css).
 
