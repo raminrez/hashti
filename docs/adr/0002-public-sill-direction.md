@@ -19,7 +19,8 @@ This decision supersedes the pilot-only product scope in ADR 0001. Its
 technical decisions about shared CSS, upstream behavior, and existing
 React contracts still apply.
 
-The first public release is React-only at `0.0.1-alpha`. It ships
+The maintainer is Hashti’s only current consumer. Roll out Sill in his
+projects first. A future public release starts with React at `0.0.1-alpha`. It ships
 `@hashti/react` and a self-contained `@hashti/styles` entry. Sill is the default
 appearance for the alpha, with an explicit Frame compatibility option.
 Whether every existing React export is advertised as alpha-ready depends on

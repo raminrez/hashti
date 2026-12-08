@@ -1,10 +1,11 @@
 # Hashti Sill rollout
 
-**Status** React-only `0.0.1-alpha` agreed. Component coverage and Frame compatibility interface are open.
+**Status** Internal Sill rollout first. A public announcement is a future milestone.
 
 [Sill Architecture 01](../design/sill/README.md) governs public Hashti.
 [ADR 0002](../docs/adr/0002-public-sill-direction.md) records the current
-product decision. Frame is the current implementation baseline. Preserve
+product direction. Validate Sill in the maintainer’s projects. Frame is the
+current implementation baseline. Preserve
 existing public React APIs, Hashti part classes, and UI SDK behavior and
 state attributes as the visual system moves to Sill.
 
@@ -47,7 +48,7 @@ they fit the current variants. Keep any added role scoped in the shared styles.
   supported densities with usable touch targets.
 - [ ] Verify keyboard use and rendered contrast in both palettes. Exercise
   English and Persian labels at narrow widths and test directional icons in RTL.
-- [ ] Update the Button docs and React alpha coverage record.
+- [ ] Update the Button docs and internal coverage record.
 
 ## 3. Establish Field and Input
 
@@ -64,7 +65,9 @@ together with existing label, guidance, and recovery anatomy.
 - [ ] Update the component docs and run the relevant browser checks again
   with Select and Button in the same scope.
 
-## React alpha
+## Future React alpha
+
+Prepare this stage when public release work begins.
 
 - Target `0.0.1-alpha` for the public launch packages. Prepare `@hashti/react`
   and a self-contained `@hashti/styles` entry. Test the packed packages and

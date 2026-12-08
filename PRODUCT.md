@@ -9,15 +9,16 @@ UI SDK supplies interaction, focus, state, and accessibility behavior.
 
 ## People
 
-Ramin maintains Hashti and reviews each component cycle. The Astro and Fumadocs
-site is where contributors inspect the components and try the rollout.
+Ramin is Hashti’s current consumer and maintainer. His projects are the first
+place to use and refine Sill. The Astro and Fumadocs site is the component
+laboratory.
 
 ## Goals
 
 - Keep the existing React catalog consistent across light and dark modes.
-- Build a public Hashti catalog with Sill as its visual direction.
+- Use Sill as the visual direction for Hashti in Ramin’s own projects.
 - Aim for React, Vue, Svelte, Solid, Web Components, and Angular integrations
-  using shared CSS. The first public release is React-only at
+  using shared CSS. A future public release starts with React at
   `0.0.1-alpha`. Vue and Web Component specimens remain in the docs workspace.
 - Test Persian RTL, English LTR, responsive layout, and keyboard and
   assistive-technology behavior in the rendered experience.

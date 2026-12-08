@@ -1,7 +1,7 @@
 # Hashti
 
-Hashti is a public-facing component library project built around the Sill
-visual language.
+Hashti is a component library for the maintainer’s projects, with a future
+public release planned around the Sill visual language.
 
 ## Language
 
@@ -22,7 +22,7 @@ An adapter can provide a **framework integration**.
 
 **React alpha**
 
-The first public Hashti release, version `0.0.1-alpha`, with React as its
+The planned first public Hashti release, version `0.0.1-alpha`, with React as its
 supported framework and **Sill** as its default appearance.
 
 **Frame compatibility**
