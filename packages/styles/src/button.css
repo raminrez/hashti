@@ -166,8 +166,13 @@
   border-inline-end-color: transparent;
   border-radius: 50%;
   content: "";
-  animation: hashti-button-pending calc(var(--sill-motion-normal) * 4) linear
-    infinite;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hashti-button[data-pending]:not(:has([data-show="pending"]))::after {
+    animation: hashti-button-pending calc(var(--sill-motion-normal) * 4) linear
+      infinite;
+  }
 }
 
 @keyframes hashti-button-pending {
@@ -183,9 +188,5 @@
 
   .hashti-button:active:not([data-disabled], [data-pending]) {
     transform: none;
-  }
-
-  .hashti-button[data-pending]::after {
-    animation: none;
   }
 }
