@@ -1,11 +1,22 @@
 # Hashti Sill rollout
 
-**Status** Internal Sill rollout first. A public announcement is a future milestone.
+**Status** Figma visual specification pending. Ramin is the first React
+consumer. The public announcement follows internal validation.
 
 [Sill](../design/sill/README.md) is Hashti’s visual language. The
 [design decision](../docs/adr/0002-public-sill-direction.md) sets internal
 use first. Verify Sill in the maintainer’s projects and preserve the React
 API, Hashti part classes, and UI SDK behavior and state attributes.
+
+## 0. Complete the Sill visual specification in Figma
+
+Create the Sill project and link its design file from [DESIGN.md](../DESIGN.md).
+Use the approved Sill Architecture 01 direction as the baseline. Complete and
+review the foundations and the React component catalog, including variants,
+interaction states, light and dark modes, all three densities, responsive
+behavior, English LTR, and Persian RTL. Record reviewed visual decisions in
+Figma and map approved tokens and styles into the repository sources. Resume
+component styling after the visual specification is reviewed.
 
 ## 1. Update UI SDK and keep the catalog working
 
@@ -16,8 +27,8 @@ Use the locked package versions when reporting verification.
 
 The [Select pilot ADR](../docs/adr/0001-sill-select-pilot.md) preserves the
 earlier results. Its examples and browser script remain available for
-regression checks. Review Hashti’s labeling, visible focus, contrast, RTL, and responsive
-layout during normal component work.
+regression checks. Review Hashti’s labeling, visible focus, contrast, RTL, and
+responsive layout during normal component work.
 
 ```sh
 bun install --frozen-lockfile
@@ -58,17 +69,22 @@ Button uses the Sill action and danger roles, hover fill, 8 px
 corners, and the 120/200 ms interaction timings. The existing seven
 semantic variants and UI SDK interaction contract remain available.
 
-- Chromium checked all seven variants at rest, on hover, and while pressed
-  in both palettes. The lowest measured text contrast was 5.00:1.
-- The [Button docs](../apps/docs/content/docs/button.mdx) show the default
-  spinner, custom pending content, Persian RTL, and a named icon-only action.
-  Pending remains visible with reduced motion and focus stays on the button.
-- Icon-only Button uses an explicit marker and is square at each size; at 320 px
-  on a coarse pointer it measures at least 44 × 44 px and the page fits. Balanced
-  sizes measure 32/40/48 px. The default pending spinner is 14 px.
+- The committed baseline has a Chromium check for all seven variants at rest,
+  on hover, and while pressed in both palettes. Its lowest measured text
+  contrast was 5.00:1.
+- The current refinement adds explicit Saving and Exporting labels with
+  separate 14 px spinners, a centered fallback spinner, and stronger primary
+  and danger feedback. Review the rendered appearance and geometry against
+  the Figma specification, including the danger-tertiary border during the
+  default pending state.
+- The [Button docs](../apps/docs/content/docs/button.mdx) cover Persian RTL and
+  a named icon-only action. Icon-only Button uses an explicit marker and is
+  square at each size; at 320 px on a coarse pointer it measures at least
+  44 × 44 px and the page fits. Balanced sizes measure 32/40/48 px.
 
 With `bun run dev` running, use `node scripts/check-sill-button.mjs` to
-repeat the pending, keyboard, Persian typography, and touch checks.
+repeat the pending, keyboard, Persian typography, and touch checks after the
+Figma review and any resulting adjustments.
 See the [Button contract](../design-system/components/button.md) for
 composition and accessibility guidance.
 
@@ -91,12 +107,13 @@ together with existing label, guidance, and recovery anatomy.
 
 Prepare this stage when public release work begins.
 
-- Target `0.0.1-alpha` for the public launch packages. Prepare `@hashti/react`
-  and a self-contained `@hashti/styles` entry. Test the packed packages and
-  any transitive workspace dependencies from a clean React consumer.
+- Target `0.0.1-alpha` with React as the only supported integration. Prepare
+  `@hashti/react` and a self-contained `@hashti/styles` entry. Test both
+  packages and their transitive workspace dependencies from a clean React
+  consumer.
 - Verify that the packed stylesheet includes its generated tokens and that
   every stylesheet import resolves within the installed package.
 - Publish docs that state the verified alpha component coverage. Broader
-  framework integrations are follow-on work, using the same styles package
-  and upstream UI SDK parts.
+  framework integrations are future work and depend on verified upstream
+  bindings.
 - Package publication, push, and deployment require maintainer authorization.

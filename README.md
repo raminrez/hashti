@@ -1,6 +1,8 @@
 # Hashti
 
-A React component library built on [ui-sdk](https://ui-sdk.dev): it wraps ui-sdk's headless primitives instead of re-implementing them, and ships every style as plain CSS you can reuse from Vue, Svelte, or anything else.
+A React component library built on [ui-sdk](https://ui-sdk.dev): it wraps
+ui-sdk's headless primitives instead of re-implementing them. Its visual
+styles are plain CSS, designed to support future framework adapters.
 
 - **Thin wrappers.** Hashti composes `@ui-sdk/react` and applies Hashti part classes.
 - **Framework-agnostic styles.** `@hashti/styles` is plain CSS keyed off `hashti-*` classes and ui-sdk `data-*` attributes, with design tokens only (`var(--hashti-*)`).
@@ -40,9 +42,11 @@ Commits go through [lefthook](https://lefthook.dev): pre-commit formats and lint
 ## Design and rollout
 
 [Sill](DESIGN.md) is Hashti’s visual language and comes with `@hashti/styles`.
-The [rollout plan](plans/sill-rollout.md) tracks internal component coverage
-and the future React alpha. Vue and Web Component examples are available in
-the Select docs.
+The next design phase completes the Sill specification in Figma, using the
+approved Sill Architecture 01 direction. The
+[rollout plan](plans/sill-rollout.md) tracks that phase, internal React
+coverage, and the future React alpha. Vue and Web Component Select specimens
+are docs examples only.
 
 ## Adding a component
 

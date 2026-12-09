@@ -22,8 +22,14 @@ verified component coverage.
 UI SDK owns primitive interaction and accessibility behavior. Hashti owns
 composition, styles, localized names and messages, focus visibility,
 contrast, responsive layout, and RTL. Vue and Web Component examples
-exercise the same CSS in the docs workspace. Broader framework integrations
-can follow the same model when their upstream bindings are verified.
+exercise the same CSS in the docs workspace as research specimens; React is
+the only supported package for the first release.
+
+Before expanding component implementation, complete the Sill visual
+specification in Figma using the approved Sill Architecture 01 direction.
+Figma will hold the reviewed visual comps. The repository token source and
+CSS define the implementation, and the component contracts document the
+public React API. UI SDK continues to own primitive behavior.
 
 This decision supersedes the [Select pilot](0001-sill-select-pilot.md).
 [The rollout plan](../../plans/sill-rollout.md) tracks internal coverage and

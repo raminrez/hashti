@@ -18,12 +18,6 @@ try {
         mode,
       );
       const save = page.getByRole("button", { name: "Save", exact: true });
-      const exportButton = page.getByRole("button", {
-        name: "Export",
-        exact: true,
-      });
-      const pending = save.and(page.locator("[data-pending]"));
-      const exporting = exportButton.and(page.locator("[data-pending]"));
       await page
         .locator("astro-island:not([ssr])")
         .getByRole("button", {
@@ -53,55 +47,73 @@ try {
           .isDisabled(),
       );
 
-      await save.press("Enter");
-      await pending.waitFor();
-      assert.equal(await save.getAttribute("aria-label"), null);
-      assert.equal(await save.innerText(), "Save");
-      assert.ok(
-        await pending.evaluate((node) => node === document.activeElement),
-      );
-      assert.deepEqual(
-        await pending.evaluate((node) => {
-          const indicator = getComputedStyle(node, "::after");
-          return [
-            indicator.content,
-            indicator.inlineSize,
-            indicator.animationName,
-          ];
-        }),
-        ['""', "8px", "none"],
-      );
-      assert.deepEqual(
-        await pending.evaluate((node) => {
-          const before = node.getBoundingClientRect();
-          const indicator = getComputedStyle(node, "::after");
-          return [
-            indicator.inlineSize,
-            indicator.blockSize,
-            indicator.borderTopWidth,
-            indicator.insetInlineEnd,
-            before.height,
-          ];
-        }),
-        ["14px", "14px", "2px", "6px", 40],
-      );
-      await pending.waitFor({ state: "hidden" });
+      for (const [name, pendingLabel] of [
+        ["Save", "Saving"],
+        ["Export", "Exporting"],
+      ]) {
+        const button = page.getByRole("button", { name, exact: true });
+        const busy = button.and(page.locator("[data-pending]"));
+        const idleVisual = button.locator('[data-show="idle"]');
+        const pendingVisual = button.locator('[data-show="pending"]');
+        const size = await button.boundingBox();
+        await idleVisual.waitFor();
+        await pendingVisual.waitFor({ state: "hidden" });
+        await button.press("Enter");
+        await busy.waitFor();
+        await pendingVisual.waitFor();
+        await idleVisual.waitFor({ state: "hidden" });
+        assert.ok(
+          await busy.evaluate((node) => node === document.activeElement),
+        );
+        assert.deepEqual(await busy.boundingBox(), size);
+        assert.equal(await pendingVisual.innerText(), pendingLabel);
+        assert.deepEqual(
+          await pendingVisual
+            .locator('[data-slot="spinner"]')
+            .evaluate((node) => {
+              const css = getComputedStyle(node);
+              return [css.inlineSize, css.blockSize, css.animationName];
+            }),
+          ["14px", "14px", "none"],
+        );
+        assert.equal(
+          await busy.evaluate(
+            (node) => getComputedStyle(node, "::after").content,
+          ),
+          "none",
+        );
+        await busy.waitFor({ state: "hidden" });
+      }
 
-      const idleVisual = exportButton.locator('[data-show="idle"]');
-      const pendingVisual = exportButton.locator('[data-show="pending"]');
-      await idleVisual.waitFor();
-      await pendingVisual.waitFor({ state: "hidden" });
-      await exportButton.press("Space");
-      await exporting.waitFor();
-      await pendingVisual.waitFor();
-      await idleVisual.waitFor({ state: "hidden" });
-      assert.equal(
-        await exporting.evaluate(
-          (node) => getComputedStyle(node, "::after").content,
-        ),
-        "none",
-      );
-      await exporting.waitFor({ state: "hidden" });
+      // Check the library fallback while the demo uses labelled pending content.
+      const fallback = await save.evaluate((node) => {
+        const button = node.cloneNode(false);
+        button.removeAttribute("aria-label");
+        button.textContent = "Save draft";
+        node.after(button);
+        const before = button.getBoundingClientRect();
+        button.setAttribute("data-pending", "");
+        const after = button.getBoundingClientRect();
+        const text = getComputedStyle(button);
+        const ring = getComputedStyle(button, "::after");
+        button.remove();
+        return [
+          before.width === after.width,
+          before.height === after.height,
+          text.color,
+          ring.inlineSize,
+          ring.insetInlineStart,
+          ring.insetInlineEnd,
+        ];
+      });
+      assert.deepEqual(fallback, [
+        true,
+        true,
+        "rgba(0, 0, 0, 0)",
+        "14px",
+        "0px",
+        "0px",
+      ]);
 
       const persian = page.getByRole("button", { name: "ادامه", exact: true });
       assert.match(
@@ -155,23 +167,34 @@ try {
   );
   await desktop.close();
 
-  const densityPage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const densityPage = await browser.newPage({
+    viewport: { width: 1280, height: 900 },
+  });
   await densityPage.goto(url, { waitUntil: "domcontentloaded" });
   await densityPage.evaluate(() => {
     const root = document.documentElement;
     root.dataset.density = "balanced";
   });
-  for (const [size, expected] of [["sm", 32], ["md", 40], ["lg", 48]]) {
+  for (const [size, expected] of [
+    ["sm", 32],
+    ["md", 40],
+    ["lg", 48],
+  ]) {
     const button = densityPage.locator(
-      `.hashti-button[data-icon-only][data-size="${size}"]`,
+      '.hashti-button[data-icon-only][aria-label="Add item"]',
     );
+    await button.evaluate((node, buttonSize) => {
+      node.setAttribute("data-size", buttonSize);
+    }, size);
     const boxForSize = await button.boundingBox();
-    assert.ok(boxForSize, `missing ${size} icon-only Button`);
+    assert.ok(boxForSize);
     assert.equal(boxForSize.width, expected);
     assert.equal(boxForSize.height, expected);
   }
   await densityPage.close();
-  console.log("Desktop icon-only sizes stay square; Button hover has no underline");
+  console.log(
+    "Desktop icon-only sizes stay square; Button hover has no underline",
+  );
 } finally {
   await browser.close();
 }

@@ -4,8 +4,9 @@
 
 Hashti is a personal component library built on [UI SDK](https://ui-sdk.dev).
 `@hashti/react` composes UI SDK parts and keeps the Hashti API and `hashti-*`
-class contract. `@hashti/styles` owns visual presentation across frameworks.
-UI SDK supplies interaction, focus, state, and accessibility behavior.
+class contract. `@hashti/styles` owns visual presentation in plain CSS; the
+React package is the supported integration for the initial release. UI SDK
+supplies primitive interaction, focus, state, and accessibility behavior.
 
 ## People
 
@@ -17,9 +18,12 @@ laboratory.
 
 - Keep the existing React catalog consistent across light and dark modes.
 - Validate Sill in Ramin’s projects before preparing a public release.
-- Aim for React, Vue, Svelte, Solid, Web Components, and Angular integrations
-  using shared CSS. A future public release starts with React at
-  `0.0.1-alpha`. Vue and Web Component specimens remain in the docs workspace.
+- Complete and approve the Sill visual system in Figma before expanding the
+  component rollout. Use the approved Sill Architecture 01 direction as its
+  baseline.
+- Keep React as the only supported package for the first public release,
+  planned at `0.0.1-alpha`. Shared CSS and isolated framework specimens can
+  inform future integrations; they do not imply support commitments.
 - Test Persian RTL, English LTR, responsive layout, and keyboard and
   assistive-technology behavior in the rendered experience.
 
@@ -32,7 +36,7 @@ component scope and verification.
 
 ## Delivery
 
-Hashti is a Bun monorepo. Feature work starts from `dev` and follows the
-[repository instructions](AGENTS.md). Build framework integrations on verified upstream UI SDK parts and shared
-Hashti CSS. Push and deployment
-require maintainer authorization.
+Hashti is a Bun monorepo. Feature work follows the
+[repository instructions](AGENTS.md). Build the React integration on verified
+upstream UI SDK parts and shared Hashti CSS. Push and deployment require
+maintainer authorization.

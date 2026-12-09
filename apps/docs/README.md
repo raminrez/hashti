@@ -8,8 +8,9 @@ bun run dev
 bun run build
 ```
 
-Open [the local docs](http://localhost:4321/docs). The
-[Select page](content/docs/select.mdx) contains React, Vue, and Web
-Component examples using the shared Hashti stylesheet. See the
-[Sill rollout plan](../../plans/sill-rollout.md) for the browser checks and
-the next component stages.
+Open [the local docs](http://localhost:4321/docs). The React catalog is the
+first supported integration. The [Select page](content/docs/select.mdx) also
+contains Vue and Web Component specimens for shared stylesheet research; they
+are not supported packages. See the
+[Sill rollout plan](../../plans/sill-rollout.md) for the Figma design phase,
+browser checks, and React component stages.

@@ -2,8 +2,9 @@
 
 ## Active work
 
-- [Sill rollout](sill-rollout.md) tracks internal coverage for Select, Button, and Field/Input
-  and the future React alpha.
+- [Sill rollout](sill-rollout.md) starts with the complete Figma design
+  specification, then tracks internal React coverage and the future React
+  alpha.
 
 ## Original component build-out
 

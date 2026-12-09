@@ -1,9 +1,34 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { Button } from "@hashti/react";
+import styles from "./button-states-demo.module.css";
 
 function simulateAction() {
   return new Promise<void>((resolve) => setTimeout(resolve, 2000));
+}
+
+function ActionLabel({
+  idle,
+  pending,
+  icon,
+}: {
+  idle: string;
+  pending: string;
+  icon?: ReactNode;
+}) {
+  return (
+    <span className={styles.label} aria-hidden="true">
+      <span data-show="idle">
+        {icon}
+        {idle}
+      </span>
+      <span data-show="pending">
+        <span data-slot="spinner" />
+        {pending}
+      </span>
+    </span>
+  );
 }
 
 export function ButtonStatesDemo() {
@@ -17,23 +42,20 @@ export function ButtonStatesDemo() {
       }}
     >
       <Button disabled>Disabled</Button>
-      <Button onClick={simulateAction} pendingAnnouncement="Saving">
-        Save
+      <Button
+        onClick={simulateAction}
+        pendingAnnouncement="Saving"
+        aria-label="Save"
+      >
+        <ActionLabel idle="Save" pending="Saving" />
       </Button>
-      <Button variant="primary">Primary hover</Button>
-      <Button variant="danger">Danger hover</Button>
       <Button
         variant="secondary"
         onClick={simulateAction}
         pendingAnnouncement="Exporting"
+        aria-label="Export"
       >
-        <span data-show="idle" aria-hidden="true">
-          ↓
-        </span>
-        <span data-show="pending" aria-hidden="true">
-          …
-        </span>
-        Export
+        <ActionLabel idle="Export" pending="Exporting" icon="↓" />
       </Button>
       <Button lang="fa" dir="rtl" variant="tertiary">
         ادامه
@@ -41,13 +63,7 @@ export function ButtonStatesDemo() {
           →
         </span>
       </Button>
-      <Button variant="ghost" aria-label="Add item" data-icon-only size="sm">
-        <span aria-hidden="true">+</span>
-      </Button>
-      <Button variant="ghost" aria-label="Add item" data-icon-only size="md">
-        <span aria-hidden="true">+</span>
-      </Button>
-      <Button variant="ghost" aria-label="Add item" data-icon-only size="lg">
+      <Button variant="ghost" aria-label="Add item" data-icon-only>
         <span aria-hidden="true">+</span>
       </Button>
     </div>

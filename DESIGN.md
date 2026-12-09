@@ -4,6 +4,17 @@ Sill is Hashti’s visual language. Import `@hashti/styles` to apply it to
 Hashti components. The same component classes and semantic variants work in
 light and dark modes.
 
+## Design authority
+
+The approved Sill Architecture 01 direction is the baseline. Complete and
+review the visual system in Figma before expanding component implementation:
+foundations, the React component catalog, variants and states, both color
+modes, density, responsive behavior, and English LTR and Persian RTL. Figma
+comps record the approved visual decisions. The repository token source,
+component CSS, and component contracts remain the implementation sources for
+tokens, styles, and APIs respectively. The target Figma file has not yet been
+linked from this project.
+
 ## Color and surfaces
 
 Use quiet, opaque surfaces and reserve Sill orange for identity. Neutral
