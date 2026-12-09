@@ -11,10 +11,19 @@ API, Hashti part classes, and UI SDK behavior and state attributes.
 ## 0. Complete the Sill visual specification in Figma
 
 The [Sill Design System file](https://www.figma.com/design/njHEz2jTXpjyjsPXt46msn/Sill-Design-System)
-contains the foundations, Button reviews, and first-pass light and dark
-specimens for every page in the React docs catalog. Review the specimens by
-family before approving their full interaction states, responsive layouts,
-and localization.
+contains the foundations and a dedicated design page for each of the 60
+React docs entries, including all 55 components documented by the installed
+UI SDK React binding. The family links below are indexes. Review the state
+and variant drafts against the upstream parts and behaviors before approving
+interaction, responsive layout, and localization coverage.
+
+The [Lists and menus showcase](https://www.figma.com/design/njHEz2jTXpjyjsPXt46msn/Sill-Design-System?node-id=10-3)
+covers group labels, separators, selection and highlight, search, multi-select,
+menu shortcuts and submenus, validation, and Persian RTL. The revised
+[Input](https://www.figma.com/design/njHEz2jTXpjyjsPXt46msn/Sill-Design-System?node-id=11-77),
+[Textarea](https://www.figma.com/design/njHEz2jTXpjyjsPXt46msn/Sill-Design-System?node-id=11-324),
+and [Number Input](https://www.figma.com/design/njHEz2jTXpjyjsPXt46msn/Sill-Design-System?node-id=11-569)
+show full-width controls and six states in both palettes.
 
 - [Forms and entry](https://www.figma.com/design/njHEz2jTXpjyjsPXt46msn/Sill-Design-System?node-id=6-3)
 - [Selection and date](https://www.figma.com/design/njHEz2jTXpjyjsPXt46msn/Sill-Design-System?node-id=6-389)
@@ -94,6 +103,8 @@ semantic variants and UI SDK interaction contract remain available.
   compares rest, keyboard focus, and disabled states for all seven variants
   in both themes. It also shows all three control heights and a Persian RTL
   example using Vazirmatn while Dana is unavailable in Figma.
+- The [Button size matrix](https://www.figma.com/design/njHEz2jTXpjyjsPXt46msn/Sill-Design-System?node-id=10-3860)
+  compares the seven variants at 32, 40, and 48 px in both themes.
 - The [Button docs](../apps/docs/content/docs/button.mdx) cover Persian RTL and
   a named icon-only action. Icon-only Button uses an explicit marker and is
   square at each size; at 320 px on a coarse pointer it measures at least
