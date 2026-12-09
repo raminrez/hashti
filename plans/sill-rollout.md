@@ -80,6 +80,10 @@ semantic variants and UI SDK interaction contract remain available.
   default pending state. The [Button draft](https://www.figma.com/design/njHEz2jTXpjyjsPXt46msn/Sill-Design-System?node-id=4-45)
   covers rest, hover, pressed, and labeled pending for primary, secondary,
   and danger at balanced density in both themes.
+- The [Button coverage draft](https://www.figma.com/design/njHEz2jTXpjyjsPXt46msn/Sill-Design-System?node-id=5-64)
+  compares rest, keyboard focus, and disabled states for all seven variants
+  in both themes. It also shows all three control heights and a Persian RTL
+  example using Vazirmatn while Dana is unavailable in Figma.
 - The [Button docs](../apps/docs/content/docs/button.mdx) cover Persian RTL and
   a named icon-only action. Icon-only Button uses an explicit marker and is
   square at each size; at 320 px on a coarse pointer it measures at least
