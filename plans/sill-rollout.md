@@ -45,6 +45,31 @@ behavior, English LTR, and Persian RTL. Record reviewed visual decisions in
 Figma and map approved tokens and styles into the repository sources. Resume
 component styling after the visual specification is reviewed.
 
+### Responsive and interaction review
+
+All 60 component pages have editable English LTR and Persian RTL specimens
+at 320 and 768 px, plus numbered anatomy. The [grid and spacing guide](https://www.figma.com/design/njHEz2jTXpjyjsPXt46msn/Sill-Design-System?node-id=25-3)
+also documents the 1280 px review layout. The Figma audit found all 240
+preview frames and no specimen wider than its preview content area. Persian
+examples use Vazirmatn where Dana is unavailable. Some technical strings and
+untranslated copy remain in the specimens.
+
+Chromium sampled all 60 local docs routes at 320 and 768 px under Persian RTL
+and at 1280 px under English LTR. It found no page-level horizontal overflow.
+Keyboard focus was sampled where the probe found a matching control. The
+Preferences route did not expose a matching Hashti specimen, and the wide
+Slider hover probe timed out.
+
+Focused interaction checks confirmed Select and Menu pointer highlight,
+arrow movement, and Escape focus return in both directions. Tabs and Calendar
+responded to arrow keys in both directions. Switch responded to Space, and
+Dialog Escape restored trigger focus. Listbox had no separate pointer-only
+highlight, and its keyboard probe was inconsistent across runs. The existing
+Select check passed. The Button check passed using a temporary copy that reads
+computed styles before removing its probe. The checked-in Button script still
+reads those styles after removal. Full per-component keyboard traversal and
+screen reader testing remain pending.
+
 ## 1. Update UI SDK and keep the catalog working
 
 Installed versions are Core, React, and Vue `0.1.0-beta.24` and Web

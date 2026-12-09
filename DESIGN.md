@@ -58,6 +58,29 @@ direction.
 - Give enabled controls immediate hover and pressed feedback where applicable.
   Respect reduced motion and verify focus visibility in forced colors.
 
+## Grid and spacing references
+
+Use the 4 px Sill base unit for relationships inside components and between
+related groups. The [Figma grid and spacing guide](https://www.figma.com/design/njHEz2jTXpjyjsPXt46msn/Sill-Design-System?node-id=25-3)
+shows actual-size spacing swatches, layout margins, gutters, fluid columns,
+and the difference between control height and the touch target.
+
+| Review width | Columns | Outer margin | Gutter |
+| --- | ---: | ---: | ---: |
+| 320 px | 4 | 16 px | 8 px |
+| 768 px | 8 | 24 px | 16 px |
+| 1280 px | 12 | 32 px | 24 px |
+
+These are Figma review layouts. Product layouts reflow according to their
+available space and component CSS. Each component page pairs a numbered
+anatomy diagram with English and Persian examples at 320 and 768 px. Keep
+Latin identifiers, filenames, and URLs readable in the Persian layout.
+
+The documentation format takes inspiration from [Carbon’s grid](https://www.carbondesignsystem.com/building-blocks/foundations/2x-grid/overview)
+and [spacing](https://www.carbondesignsystem.com/building-blocks/foundations/spacing/overview)
+guides and its component anatomy sections. Sill uses its own tokens, sizing,
+and Hashti and UI SDK component parts.
+
 ## List and menu anatomy
 
 Group related options under short labels. Use separators between groups
@@ -73,8 +96,9 @@ space for indicators, icons, shortcuts, or submenu chevrons where they apply.
 | Group label padding, top / side / bottom | 4 / 12 / 4 px | 6 / 12 / 4 px | 6 / 12 / 4 px |
 
 - **Highlight.** Pointer movement or arrow-key navigation can move the SDK’s
-  item highlight. Use a subtle fill and keep the text color readable. Style
-  the focused trigger separately from the active item in the open list.
+  item highlight where the SDK emits it. Select and Menu use pointer and
+  keyboard highlight. Listbox uses focus for its item highlight. Keep the
+  focused trigger distinct from the active item in the open list.
 - **Selection.** Keep a check or equivalent indicator visible after the
   highlight moves to another item. Document both cues in the same example.
 - **Disabled.** Use muted ink and a clear disabled state. A disabled item
