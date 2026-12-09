@@ -10,7 +10,8 @@ API, Hashti part classes, and UI SDK behavior and state attributes.
 
 ## 0. Complete the Sill visual specification in Figma
 
-Create the Sill project and link its design file from [DESIGN.md](../DESIGN.md).
+The [Sill Design System file](https://www.figma.com/design/njHEz2jTXpjyjsPXt46msn/Sill-Design-System)
+contains the foundations and an initial Button review in light and dark.
 Use the approved Sill Architecture 01 direction as the baseline. Complete and
 review the foundations and the React component catalog, including variants,
 interaction states, light and dark modes, all three densities, responsive
@@ -76,7 +77,9 @@ semantic variants and UI SDK interaction contract remain available.
   separate 14 px spinners, a centered fallback spinner, and stronger primary
   and danger feedback. Review the rendered appearance and geometry against
   the Figma specification, including the danger-tertiary border during the
-  default pending state.
+  default pending state. The [Button draft](https://www.figma.com/design/njHEz2jTXpjyjsPXt46msn/Sill-Design-System?node-id=4-45)
+  covers rest, hover, pressed, and labeled pending for primary, secondary,
+  and danger at balanced density in both themes.
 - The [Button docs](../apps/docs/content/docs/button.mdx) cover Persian RTL and
   a named icon-only action. Icon-only Button uses an explicit marker and is
   square at each size; at 320 px on a coarse pointer it measures at least

@@ -12,8 +12,8 @@ foundations, the React component catalog, variants and states, both color
 modes, density, responsive behavior, and English LTR and Persian RTL. Figma
 comps record the approved visual decisions. The repository token source,
 component CSS, and component contracts remain the implementation sources for
-tokens, styles, and APIs respectively. The target Figma file has not yet been
-linked from this project.
+tokens, styles, and APIs respectively. The [Sill Design System file](https://www.figma.com/design/njHEz2jTXpjyjsPXt46msn/Sill-Design-System)
+contains the foundations and Button review drafts.
 
 ## Color and surfaces
 
