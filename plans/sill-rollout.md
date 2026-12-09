@@ -11,7 +11,17 @@ API, Hashti part classes, and UI SDK behavior and state attributes.
 ## 0. Complete the Sill visual specification in Figma
 
 The [Sill Design System file](https://www.figma.com/design/njHEz2jTXpjyjsPXt46msn/Sill-Design-System)
-contains the foundations and an initial Button review in light and dark.
+contains the foundations, Button reviews, and first-pass light and dark
+specimens for every page in the React docs catalog. Review the specimens by
+family before approving their full interaction states, responsive layouts,
+and localization.
+
+- [Forms and entry](https://www.figma.com/design/njHEz2jTXpjyjsPXt46msn/Sill-Design-System?node-id=6-3)
+- [Selection and date](https://www.figma.com/design/njHEz2jTXpjyjsPXt46msn/Sill-Design-System?node-id=6-389)
+- [Navigation and disclosure](https://www.figma.com/design/njHEz2jTXpjyjsPXt46msn/Sill-Design-System?node-id=6-904)
+- [Overlays and feedback](https://www.figma.com/design/njHEz2jTXpjyjsPXt46msn/Sill-Design-System?node-id=6-1286)
+- [Display and layout](https://www.figma.com/design/njHEz2jTXpjyjsPXt46msn/Sill-Design-System?node-id=6-1666)
+
 Use the approved Sill Architecture 01 direction as the baseline. Complete and
 review the foundations and the React component catalog, including variants,
 interaction states, light and dark modes, all three densities, responsive
