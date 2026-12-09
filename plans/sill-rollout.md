@@ -45,6 +45,16 @@ behavior, English LTR, and Persian RTL. Record reviewed visual decisions in
 Figma and map approved tokens and styles into the repository sources. Resume
 component styling after the visual specification is reviewed.
 
+### Component documentation in Figma
+
+All 60 component pages follow the [Button worked example](https://www.figma.com/design/njHEz2jTXpjyjsPXt46msn/Sill-Design-System?node-id=38-147).
+Each guide includes usage, supported behaviors, visual specifications,
+implementation and accessibility, and references. The family indexes open
+these guides directly. The Figma audit confirmed all six sections per page,
+373 linked component instances, and no clipped documentation text. The
+implementation excerpts are references and the browser checklists track
+verification separately.
+
 ### Responsive and interaction review
 
 All 60 component pages have editable English LTR and Persian RTL specimens

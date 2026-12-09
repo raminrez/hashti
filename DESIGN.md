@@ -76,11 +76,6 @@ available space and component CSS. Each component page pairs a numbered
 anatomy diagram with English and Persian examples at 320 and 768 px. Keep
 Latin identifiers, filenames, and URLs readable in the Persian layout.
 
-The documentation format takes inspiration from [Carbon’s grid](https://www.carbondesignsystem.com/building-blocks/foundations/2x-grid/overview)
-and [spacing](https://www.carbondesignsystem.com/building-blocks/foundations/spacing/overview)
-guides and its component anatomy sections. Sill uses its own tokens, sizing,
-and Hashti and UI SDK component parts.
-
 ## List and menu anatomy
 
 Group related options under short labels. Use separators between groups
@@ -108,6 +103,12 @@ space for indicators, icons, shortcuts, or submenu chevrons where they apply.
   Listbox for choosing values.
 
 ## Showcase checklist
+
+Use the [Button documentation](https://www.figma.com/design/njHEz2jTXpjyjsPXt46msn/Sill-Design-System?node-id=38-147)
+as the worked example for a component page. Start with usage guidance, then
+show supported behaviors and link to the editable anatomy, sizing and
+responsive specimens. Include an implementation excerpt and a browser
+checklist. Keep pending verification visible in the documentation.
 
 - Show the actual component parts at supported sizes in both palettes. Use
   a single state comparison for states that share the same anatomy.
