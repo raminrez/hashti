@@ -19,7 +19,14 @@ interaction, responsive layout, and localization coverage.
 
 The [Lists and menus showcase](https://www.figma.com/design/njHEz2jTXpjyjsPXt46msn/Sill-Design-System?node-id=10-3)
 covers group labels, separators, selection and highlight, search, multi-select,
-menu shortcuts and submenus, validation, and Persian RTL. The revised
+menu shortcuts and submenus, validation, and Persian RTL. The [item-state table](https://www.figma.com/design/njHEz2jTXpjyjsPXt46msn/Sill-Design-System?node-id=17-922)
+compares pointer hover, keyboard highlight, committed selection, combined
+states, and disabled items with spacing notes for Select, Listbox, and Menu.
+
+The [Switch](https://www.figma.com/design/njHEz2jTXpjyjsPXt46msn/Sill-Design-System?node-id=13-103),
+[Calendar](https://www.figma.com/design/njHEz2jTXpjyjsPXt46msn/Sill-Design-System?node-id=14-56),
+and [Label](https://www.figma.com/design/njHEz2jTXpjyjsPXt46msn/Sill-Design-System?node-id=14-1588)
+show their anatomy in context. The revised
 [Input](https://www.figma.com/design/njHEz2jTXpjyjsPXt46msn/Sill-Design-System?node-id=11-77),
 [Textarea](https://www.figma.com/design/njHEz2jTXpjyjsPXt46msn/Sill-Design-System?node-id=11-324),
 and [Number Input](https://www.figma.com/design/njHEz2jTXpjyjsPXt46msn/Sill-Design-System?node-id=11-569)

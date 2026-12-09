@@ -13,7 +13,7 @@ modes, density, responsive behavior, and English LTR and Persian RTL. Figma
 comps record the approved visual decisions. The repository token source,
 component CSS, and component contracts remain the implementation sources for
 tokens, styles, and APIs respectively. The [Sill Design System file](https://www.figma.com/design/njHEz2jTXpjyjsPXt46msn/Sill-Design-System)
-contains the foundations and Button review drafts.
+contains the foundations, component showcases, and composition reviews.
 
 ## Color and surfaces
 
@@ -57,6 +57,46 @@ direction.
   when they close. Carry mode, density, and language through overlay placement.
 - Give enabled controls immediate hover and pressed feedback where applicable.
   Respect reduced motion and verify focus visibility in forced colors.
+
+## List and menu anatomy
+
+Group related options under short labels. Use separators between groups
+where spacing alone leaves the boundary unclear. Group labels and separators
+stay outside the arrow-key sequence. Keep option labels aligned and reserve
+space for indicators, icons, shortcuts, or submenu chevrons where they apply.
+
+| Part | Select | Listbox | Menu |
+| --- | --- | --- | --- |
+| Trigger height | 32, 40, or 48 px by density, with a 44 px coarse-pointer minimum | Inline list | 44 px minimum |
+| Item minimum height | Follows the trigger’s density and touch minimum | 40 px | 40 px |
+| Item horizontal padding and gap | 12 px and 8 px | 12 px and 8 px | 12 px and 8 px |
+| Group label padding, top / side / bottom | 4 / 12 / 4 px | 6 / 12 / 4 px | 6 / 12 / 4 px |
+
+- **Highlight.** Pointer movement or arrow-key navigation can move the SDK’s
+  item highlight. Use a subtle fill and keep the text color readable. Style
+  the focused trigger separately from the active item in the open list.
+- **Selection.** Keep a check or equivalent indicator visible after the
+  highlight moves to another item. Document both cues in the same example.
+- **Disabled.** Use muted ink and a clear disabled state. A disabled item
+  keeps its layout without gaining the highlight fill.
+- **Commands.** Use menus for actions. Provide shortcut hints where they
+  exist, and keep destructive actions visually distinct. Use Select or
+  Listbox for choosing values.
+
+## Showcase checklist
+
+- Show the actual component parts at supported sizes in both palettes. Use
+  a single state comparison for states that share the same anatomy.
+- Show a composed example when the component depends on nearby context.
+  Include a label and recovery text for a field, grouped options for a list,
+  or the trigger alongside a popup.
+- Include measurements that explain alignment and interaction targets.
+  Document the default and the exceptions. Keep touch target size distinct
+  from the visible shape, especially for switches and checkboxes.
+- Demonstrate keyboard focus with selection or validation when those cues
+  can coincide. Review long text, dense content, and Persian RTL.
+- Keep component geometry stable through loading and validation. Avoid
+  using decoration or color alone to communicate status.
 
 ## Implementation and verification
 
