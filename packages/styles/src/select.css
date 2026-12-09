@@ -4,6 +4,7 @@
   justify-content: space-between;
   gap: 0.5rem;
   inline-size: 100%;
+  min-inline-size: 0;
   min-block-size: max(var(--sill-density), var(--hashti-touch-min-size));
   padding: 0 0.75rem;
   border: 1px solid var(--hashti-border-strong-01);
@@ -13,7 +14,18 @@
   font-size: 0.875rem;
   line-height: 1.5rem;
   font-weight: 500;
+  text-align: start;
   cursor: pointer;
+}
+
+@media (hover: hover) {
+  .hashti-select-trigger:hover:not([data-disabled]) {
+    background: var(--hashti-select-background-hover);
+  }
+}
+
+.hashti-select-trigger > svg {
+  flex-shrink: 0;
 }
 
 .hashti-select-trigger:focus-visible,
@@ -38,13 +50,12 @@
 }
 
 .hashti-select__value {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 
 .hashti-select-content {
-  min-inline-size: var(--anchor-width);
+  min-inline-size: min(var(--anchor-width), var(--available-width));
   max-block-size: var(--available-height);
   max-inline-size: var(--available-width);
   overflow-wrap: anywhere;
@@ -107,6 +118,7 @@
 
 .hashti-select-item__indicator {
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
   inline-size: 1rem;

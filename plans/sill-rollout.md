@@ -75,10 +75,15 @@ arrow movement, and Escape focus return in both directions. Tabs and Calendar
 responded to arrow keys in both directions. Switch responded to Space, and
 Dialog Escape restored trigger focus. Listbox had no separate pointer-only
 highlight, and its keyboard probe was inconsistent across runs. The existing
-Select check passed. The Button check passed using a temporary copy that reads
-computed styles before removing its probe. The checked-in Button script still
-reads those styles after removal. Full per-component keyboard traversal and
-screen reader testing remain pending.
+Select check passed. Full per-component keyboard traversal and screen reader
+testing remain pending.
+
+
+A focused 320 px Chromium check used long Persian labels and a mixed-direction
+email in light and dark. Select and Menu now wrap long content and keep their
+popups inside the viewport. Select's trigger has a pointer hover fill. Both
+popups retained keyboard highlight and returned focus on Escape. Button's
+documented async label composition held its size during activation.
 
 ## 1. Update UI SDK and keep the catalog working
 

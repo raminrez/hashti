@@ -96,8 +96,7 @@ try {
         const after = button.getBoundingClientRect();
         const text = getComputedStyle(button);
         const ring = getComputedStyle(button, "::after");
-        button.remove();
-        return [
+        const result = [
           before.width === after.width,
           before.height === after.height,
           text.color,
@@ -105,6 +104,8 @@ try {
           ring.insetInlineStart,
           ring.insetInlineEnd,
         ];
+        button.remove();
+        return result;
       });
       assert.deepEqual(fallback, [
         true,
