@@ -11,6 +11,13 @@
   font-weight: 600;
   cursor: pointer;
   text-align: start;
+  overflow-wrap: anywhere;
+}
+
+@media (hover: hover) {
+  .hashti-collapsible__trigger:hover:not([data-disabled], :disabled) {
+    background: var(--hashti-background-hover);
+  }
 }
 
 /* The inline-end border makes a caret: pointing closed, down when open. */
@@ -27,6 +34,14 @@
 
 .hashti-collapsible__trigger[data-open]::after {
   rotate: 135deg;
+}
+
+.hashti-collapsible__trigger:dir(rtl)::after {
+  rotate: -45deg;
+}
+
+.hashti-collapsible__trigger[data-open]:dir(rtl)::after {
+  rotate: -135deg;
 }
 
 .hashti-collapsible__trigger[data-disabled] {

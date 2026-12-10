@@ -1,9 +1,30 @@
+.hashti-hover-card-trigger {
+  color: var(--hashti-link-primary);
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-thickness: 0.0625em;
+  text-underline-offset: 0.15em;
+}
+
+@media (hover: hover) {
+  .hashti-hover-card-trigger:hover {
+    text-decoration-thickness: 0.125em;
+  }
+}
+
+.hashti-hover-card-trigger:focus-visible,
+.hashti-hover-card-trigger[data-focus-visible] {
+  outline: var(--hashti-focus-width) solid var(--hashti-focus);
+  outline-offset: var(--hashti-focus-offset);
+}
+
 .hashti-hover-card-content {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
   inline-size: fit-content;
-  max-inline-size: 18rem;
+  max-inline-size: min(18rem, var(--available-width));
+  overflow-wrap: anywhere;
   padding: 0.75rem;
   border: 1px solid var(--hashti-border-subtle-00);
   border-radius: var(--hashti-popover-radius);

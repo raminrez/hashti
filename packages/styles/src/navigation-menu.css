@@ -64,6 +64,8 @@
   background: var(--hashti-layer-01);
   box-shadow: var(--hashti-shadow-popover);
   color: var(--hashti-text-primary);
+  max-inline-size: var(--available-width);
+  overflow-wrap: anywhere;
   transform-origin: var(--transform-origin);
   transition:
     opacity var(--hashti-duration-fast-02) var(--hashti-ease-entrance),
@@ -83,6 +85,7 @@
   inset-block-start: 0;
   inset-inline-start: 0;
   inline-size: max-content;
+  max-inline-size: calc(var(--hashti-navigation-panel-width) - 2px);
   border: none;
   border-radius: 0;
   background: transparent;
@@ -111,8 +114,10 @@
 }
 
 .hashti-navigation-menu-viewport {
+  --hashti-navigation-panel-width: var(--available-width);
+
   position: absolute;
-  inline-size: var(--viewport-width);
+  inline-size: min(var(--viewport-width), var(--hashti-navigation-panel-width));
   block-size: var(--viewport-height);
   overflow: hidden;
   border: 1px solid var(--hashti-border-subtle-00);

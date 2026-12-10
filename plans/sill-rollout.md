@@ -85,6 +85,16 @@ popups inside the viewport. Select's trigger has a pointer hover fill. Both
 popups retained keyboard highlight and returned focus on Escape. Button's
 documented async label composition held its size during activation.
 
+
+The follow-up reviewed the remaining 57 React specimens in Chromium at 320 px
+in both themes. It used long Persian content, mixed-direction identifiers and
+file names, and component-specific keyboard and pointer checks. Static
+components were checked for layout and readability. Narrow overlays and
+option lists now wrap within the available width. Disclosure triggers show
+hover feedback, and directional controls and range edges follow RTL. The
+review checked representative states. Full keyboard traversal and screen
+reader testing are still pending.
+
 ## 1. Update UI SDK and keep the catalog working
 
 Installed versions are Core, React, and Vue `0.1.0-beta.24` and Web

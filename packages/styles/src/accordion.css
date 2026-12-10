@@ -25,6 +25,13 @@
   font-weight: 600;
   cursor: pointer;
   text-align: start;
+  overflow-wrap: anywhere;
+}
+
+@media (hover: hover) {
+  .hashti-accordion__trigger:hover:not([data-disabled], :disabled) {
+    background: var(--hashti-background-hover);
+  }
 }
 
 /* The inline-end border makes a caret: pointing closed, down when open. */
@@ -41,6 +48,14 @@
 
 .hashti-accordion__trigger[data-open]::after {
   rotate: 135deg;
+}
+
+.hashti-accordion__trigger:dir(rtl)::after {
+  rotate: -45deg;
+}
+
+.hashti-accordion__trigger[data-open]:dir(rtl)::after {
+  rotate: -135deg;
 }
 
 .hashti-accordion__trigger[data-disabled] {

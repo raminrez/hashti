@@ -28,11 +28,12 @@ export function PreferencesDemo() {
   return (
     <Preferences preferences={[view]}>
       <style>{`
-        .preferences-demo__controls { display: flex; gap: 0.5rem; margin-block-end: 0.75rem; }
+        .preferences-demo__controls { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block-end: 0.75rem; }
         .preferences-demo__files { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
         .preferences-demo__files li {
           display: flex;
           justify-content: space-between;
+          overflow-wrap: anywhere;
           gap: 1rem;
           padding: 0.5rem 0.75rem;
           border: 1px solid var(--hashti-border-subtle-00);

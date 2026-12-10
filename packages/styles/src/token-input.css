@@ -69,6 +69,7 @@
 
 .hashti-token-input-token-remove {
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
   inline-size: 1.125rem;

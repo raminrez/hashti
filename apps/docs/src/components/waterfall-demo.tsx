@@ -18,7 +18,11 @@ const requests = [
 
 export function WaterfallDemo() {
   return (
-    <Waterfall aria-label="Network requests" items={requests}>
+    <Waterfall
+      aria-label="Network requests"
+      items={requests}
+      format={{ style: "unit", unit: "millisecond", unitDisplay: "narrow" }}
+    >
       <WaterfallHeaderRow>
         <WaterfallColumnHeader>Name</WaterfallColumnHeader>
         <WaterfallColumnHeader aria-label="Timeline">

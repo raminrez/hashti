@@ -37,7 +37,9 @@
 
 /* The popup floats at the caret, so it keeps its own width instead of the anchor's. */
 [data-slot="trigger-menu-content"] {
-  min-inline-size: 12rem;
+  min-inline-size: min(12rem, var(--available-width));
+  max-inline-size: var(--available-width);
+  overflow-wrap: anywhere;
   max-block-size: var(--available-height);
   overflow-y: auto;
   padding: 0;

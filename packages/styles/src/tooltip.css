@@ -39,7 +39,8 @@
 }
 
 .hashti-tooltip-content {
-  max-inline-size: 16rem;
+  max-inline-size: min(16rem, var(--available-width));
+  overflow-wrap: anywhere;
   padding: 0.25rem 0.5rem;
   border-radius: var(--hashti-border-radius-08);
   background: var(--hashti-background-inverse);

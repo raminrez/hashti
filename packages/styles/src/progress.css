@@ -45,13 +45,17 @@
   background: var(--hashti-support-success);
 }
 
+.hashti-progress-indicator:dir(rtl) {
+  --hashti-progress-slide-direction: -1;
+}
+
 @keyframes hashti-progress-slide {
   from {
-    translate: -100% 0;
+    translate: calc(-100% * var(--hashti-progress-slide-direction, 1)) 0;
   }
 
   to {
-    translate: 250% 0;
+    translate: calc(250% * var(--hashti-progress-slide-direction, 1)) 0;
   }
 }
 
