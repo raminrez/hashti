@@ -60,7 +60,7 @@ highlight) that Dialog, Popover, Tooltip, Toast and Menu reuse.
 - Keyboard/typeahead/multiple/search/async/virtualized are documented but
   **deferred** here.
 
-### Design rules that bite (from `design/DESIGN.md`, `design/extraction/`, `design/css-conventions.md`)
+### Design rules (from `design/css-conventions.md`)
 
 - **Trigger**: a field-style control — `min-block-size: 2.75rem` (44px),
   1px `var(--hashti-border-strong-01)` border, `var(--hashti-layer-01)`
@@ -70,8 +70,7 @@ highlight) that Dialog, Popover, Tooltip, Toast and Menu reuse.
   focus ring is the open affordance; no extra border change).
 - **Placeholder ink**: `[data-placeholder]` on the value → ink
   `var(--hashti-text-secondary)`.
-- **Popover surface** (extraction: popover = 1px `border-subtle` divider,
-  radius `--hashti-popover-radius` = 18px): background
+- **Popover surface** (18px radius): background
   `var(--hashti-layer-01)`, border `1px solid var(--hashti-border-subtle-00)`,
   `border-radius: var(--hashti-popover-radius)`, shadow
   `0 8px 24px var(--hashti-shadow)` (the shadow token is a COLOR — it may

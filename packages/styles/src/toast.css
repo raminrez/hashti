@@ -2,7 +2,7 @@
   position: fixed;
   inset-block-end: 1rem;
   inset-inline-end: 1rem;
-  inline-size: 22rem;
+  inline-size: min(22rem, calc(100% - 2rem));
 }
 
 /* Placement follows ui-sdk's data-side / data-align; the card design is the same on every edge. */
@@ -29,10 +29,11 @@
 
 .hashti-toast {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: start;
   gap: 0.25rem;
   padding: 0.75rem 1rem;
+  overflow-wrap: anywhere;
   border: 1px solid var(--hashti-border-subtle-00);
   border-radius: var(--hashti-control-radius);
   background: var(--hashti-layer-01);
@@ -85,7 +86,7 @@
   [data-type="success"],
   [data-type="error"]
 ) {
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
 }
 
 .hashti-toast__icons {

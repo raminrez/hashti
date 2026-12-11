@@ -52,7 +52,7 @@ recipe that Radio and Switch reuse.
   `data-indeterminate`, `data-disabled`, `data-readonly`, `data-required`.
 - `agent: { actions: ["setChecked"] }` — bridge-ready.
 
-### Design rules that bite (from `design/DESIGN.md` §Selection, `design/css-conventions.md`)
+### Design rules (from `design/css-conventions.md`)
 
 - **Mark**: 18px square (`1.125rem`), 5px corners
   (`var(--hashti-border-radius-mark)`), 1px control border

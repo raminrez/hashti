@@ -16,12 +16,11 @@ Read with: `DESIGN.md` (repo root, visual authority), `design/design-system.md`
 | `@hashti/react`   | React components: compose `@ui-sdk/react` parts, add Hashti class names, anatomy, and variants.                                    |
 | `@hashti/styles`  | Every Hashti stylesheet: `layers.css` (cascade order), `index.css` (imports `design/tokens.css`), then one CSS file per component. |
 | `design/`         | Token source (`tokens.css`), visual + interaction specs. Never copied into a package.                                              |
-| `apps/playground` | Dev harness. Imports `@hashti/styles/layers.css`, `@hashti/styles/index.css`, `@ui-sdk/core/web.css`.                              |
 
 `@hashti/react` wraps; it does not re-implement. A Hashti component is a thin
 composition layer: ui-sdk supplies state, keyboard, focus, ARIA and
 dismissal; Hashti supplies appearance, the class contract, geometry, and the
-behavior recipes DESIGN.md/design-system.md demand (44px minimums, focus ring
+behavior recipes DESIGN.md/design-system.md demand (44 px coarse-pointer targets, focus ring
 matrix, recovery band, status vocabulary).
 
 ## 1. Mapping: old concept → ui-sdk, or own it
@@ -64,9 +63,8 @@ The old system's examples are gone from this repo. The table maps each
   Locale is read from the page (`lang`) or passed per component; Hashti's
   theme is a DOM attribute, so it must be present on the element that hosts a
   popup when `container` moves it elsewhere.
-- **No appearance variants.** ui-sdk never emits `data-variant` or
-  `data-size`. Hashti adds them on its own roots (or on the ui-sdk part root)
-  and styles them.
+- **Component variants and sizes.** Hashti adds `data-variant` and
+  `data-size` to the styled root for the component’s semantic variant and size.
 - **No `data-hovered` / `data-focus-visible`.** Interaction states ui-sdk
   does emit: `data-pressed`, `data-selected`, `data-highlighted`,
   `data-open`/`data-closed`, `data-checked`/`data-unchecked`/`data-indeterminate`,
@@ -77,9 +75,7 @@ The old system's examples are gone from this repo. The table maps each
   becomes: style the attribute where ui-sdk emits one, the pseudo-class
   where it does not).
 - **No description-replacing-error slot logic.** `FieldDescription` and
-  `FieldError` are separate elements with separate ids, so Frame's
-  "guidance stays visible while recovery shows" is the default; Hashti must
-  not hide the description.
+  `FieldError` are separate elements with separate ids, so guidance can stay visible while the error is displayed.
 - **No pending form / read-only-on-submit recipe.** The application composes
   Button pending + `readOnly` fields; Hashti documents the recipe.
 
@@ -118,12 +114,10 @@ Component stylesheets live in `@hashti/styles` and are imported from
 `index.css`. They use only `var(--hashti-*)` values; ui-sdk's `--ui-*` names
 are an implementation detail of the default look, not a Hashti contract.
 
-Themes and overlays: ui-sdk content stays inside the DOM (top layer, not a
-portal), so `[data-theme]` ancestry keeps working, and `@scope`-based frame
-rules still apply. The exceptions are explicit `container` moves into a
-shadow root or iframe: then Hashti must place `data-theme`, `lang` and `dir`
-on that container itself. That is the portal rule, re-expressed for a library
-whose popups are not portalled.
+Overlay content in the top layer can inherit tokens from the DOM ancestry.
+For content moved across a theme boundary by an explicit `container`, carry
+the current `data-theme`, `data-density`, `lang`, and `dir` to the
+container.
 
 Theme preference (optional, later): `createPreference({ values: ["light",
 "dark", "system"], defaultValue: "system", attribute: "data-theme", global:
@@ -172,7 +166,7 @@ packages/react/src/<component>/<component>.tsx   # "use client" if it holds stat
 packages/react/src/<component>/index.ts           # re-export
 packages/react/src/primitives/<name>.ts           # only if needed
 packages/react/src/index.ts                       # barrel
-packages/styles/<component>/<component>.css       # imported by styles/index.css
+packages/styles/src/<component>.css               # imported by packages/styles/index.css
 ```
 
 ### Step 4 — the class contract
@@ -298,14 +292,9 @@ Do not carry these into `@hashti/react` or `@hashti/styles`:
   `data-pressed` from RAC (ui-sdk emits its own `data-pressed`, but not
   hover/focus-visible/entering/exiting; entry/exit are
   `data-starting-style`/`data-ending-style`).
-- `Theme appearanceClassName`, the layer bridge props, and `inputProps`.
-  ui-sdk has no such bridge; theme travels by DOM attribute and `container`
-  is the documented exception.
 - `@internationalized/date`, `I18nProvider`, `useLocale`, `GetInternals`
   style locale plumbing. Use `pageLocale`/`userLocale`/`toLocale`, the
   `locale` prop on date and number components, and `Intl` directly.
-- The old portal/`@scope` bridging recipe. Popups are in place; only a
-  deliberate `container` move needs theme/locale attributes re-applied.
 - RAC `Collection`, `ToggleButtonGroup`-style APIs, `useDragAndDrop` names.
   ui-sdk: `createSelection`, `createRovingFocus`, `bindDrag`,
   `createReorder`, `createTransfer`.

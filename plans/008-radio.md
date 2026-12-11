@@ -51,7 +51,7 @@ the group wrapper.
   element via `::after`-free approach: the indicator gets the dot as a
   background/child rule — see Step 2; no icon dependency).
 
-### Design rules that bite (from `design/DESIGN.md` §Selection)
+### Design rules
 
 - **Mark**: 18px round (`1.125rem`, `border-radius: 9999px` — full-round is
   the radio's established shape; do NOT use the 5px mark radius), 1px

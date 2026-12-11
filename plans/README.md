@@ -1,10 +1,18 @@
 # Implementation Plans
 
-Component build-out program for hashti-next. One plan per component cycle,
-simplest first. Execute in the order below unless dependencies say otherwise.
-Each executor: read the plan fully before starting, honor its STOP conditions.
+## Active work
 
-## Execution order & status
+- [Sill rollout](sill-rollout.md) starts with the complete Figma design
+  specification, then tracks internal React coverage and the future React
+  alpha.
+
+## Original component build-out
+
+The cycle index below records the original Hashti component work. Consult
+individual plans for component history and the current source for shipped API
+and behavior.
+
+## Original execution order and status
 
 | Plan | Title                                                    | Priority | Effort | Depends on | Status |
 | ---- | -------------------------------------------------------- | -------- | ------ | ---------- | ------ |

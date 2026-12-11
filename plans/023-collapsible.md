@@ -47,7 +47,7 @@ list). It reuses the accordion's height-animation recipe verbatim.
   panel stays mounted until its closing animation finishes; a panel open
   on first paint doesn't animate.
 
-### Design rules that bite (from `design/DESIGN.md`, accordion.css)
+### Design rules
 
 - **Trigger**: the accordion trigger recipe without the row context —
   `display: flex; align-items: center; gap: 0.5rem; min-block-size: 2.75rem;

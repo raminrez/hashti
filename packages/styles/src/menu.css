@@ -4,12 +4,15 @@
   gap: 0.5rem;
   padding: 0 0.75rem;
   min-block-size: 2.75rem;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
   border: none;
   border-radius: var(--hashti-control-radius);
   background: transparent;
   color: var(--hashti-text-primary);
   font-size: 0.875rem;
   font-weight: 500;
+  text-align: start;
   cursor: pointer;
 }
 
@@ -31,7 +34,9 @@
 }
 
 .hashti-menu-content {
-  min-inline-size: var(--anchor-width);
+  min-inline-size: min(var(--anchor-width), var(--available-width));
+  max-inline-size: var(--available-width);
+  overflow-wrap: anywhere;
   max-block-size: var(--available-height);
   overflow-y: auto;
   padding: 0;
@@ -122,6 +127,10 @@
   block-size: 1rem;
   margin-inline-start: auto;
   color: var(--hashti-text-secondary);
+}
+
+.hashti-menu-sub-trigger:dir(rtl) > svg[data-mirror] {
+  scale: -1 1;
 }
 
 .hashti-menu-sub-trigger[data-open] {

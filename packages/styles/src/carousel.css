@@ -36,6 +36,10 @@
   cursor: pointer;
 }
 
+.hashti-carousel-arrow:dir(rtl) [data-mirror] {
+  scale: -1 1;
+}
+
 @media (hover: hover) {
   .hashti-carousel-arrow:hover:not([data-disabled]) {
     background: var(--hashti-background-hover);

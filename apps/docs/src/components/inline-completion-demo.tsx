@@ -52,12 +52,13 @@ export function CompletionDemo({
     event: KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) {
     if (!rest) return;
-    const target = event.target;
+    const target = event.currentTarget;
+    const forwardArrow =
+      getComputedStyle(target).direction === "rtl" ? "ArrowLeft" : "ArrowRight";
     const atEnd =
-      (target instanceof HTMLInputElement ||
-        target instanceof HTMLTextAreaElement) &&
-      target.selectionStart === value.length;
-    if (event.key === "Tab" || (event.key === "ArrowRight" && atEnd)) {
+      target.selectionStart === value.length &&
+      target.selectionEnd === value.length;
+    if (event.key === "Tab" || (event.key === forwardArrow && atEnd)) {
       event.preventDefault();
       accept();
     }

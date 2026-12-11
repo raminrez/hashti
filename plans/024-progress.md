@@ -44,7 +44,7 @@ reuses its track/indicator recipe next cycle.
 - `ProgressValue` displays the formatted value; hidden from screen readers
   (the root already describes it).
 
-### Design rules that bite (from `design/DESIGN.md`, old implementation)
+### Design rules
 
 - **Root**: `display: flex; flex-direction: column; gap: 0.5rem;
 inline-size: 100%;`

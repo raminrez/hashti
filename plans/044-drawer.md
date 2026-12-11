@@ -48,7 +48,7 @@ corners ONLY).
   `data-dragging`. The drawer manages translate + backdrop opacity —
   **leave both alone** (the docs say so explicitly).
 
-### Design rules that bite (from `design/DESIGN.md`, dialog.css)
+### Design rules
 
 - **Content (the sheet)**: size it; the demo sets
   `inline-size: 20rem; block-size: 100dvh` for a `side="end"` right

@@ -36,9 +36,7 @@ this cycle adds the group context, NOT presence).
 - `apps/docs/content/docs/meta.json` — `pages`:
   `["index", "accordion", "avatar", "badge", "button", "checkbox", "collapsible", "dialog", "field", "hover-card", "input", "kbd", "label", "link", "listbox", "menu", "meter", "popover", "progress", "radio", "scroll-area", "select", "separator", "slider", "switch", "tabs", "textarea", "toast", "toggle", "tooltip"]`.
 
-### Reference implementation (old system: `/Users/raminrezaei/Documents/Projects/Personal/hashti/packages/react/src/components/avatar/avatar.tsx` + frame.css `.hashti-avatar-group` block ~line 2689)
-
-Read both before writing. Facts:
+### Earlier implementation
 
 - `getInitials(name, locale?)`: takes the name, splits on whitespace,
   uppercases the first letter of the first and last words (locale-aware
@@ -52,7 +50,7 @@ Read both before writing. Facts:
   total − visible; renders `<div role="group" class="hashti-avatar-group">`
   with the context provider, then a
   `<div class="hashti-avatar-group-count">` chip when overflow > 0.
-- CSS (frame.css): group is `inline-flex; align-items: center;`; each
+- CSS: group is `inline-flex; align-items: center;`; each
   avatar after the first pulls in
   `margin-inline-start: calc(var(--avatar-size, 2.5rem) * -0.25)`; every
   avatar gets `box-shadow: 0 0 0 2px var(--hashti-background)` (the ring

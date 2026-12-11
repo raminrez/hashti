@@ -5,7 +5,10 @@
 
 .hashti-pagination-list {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
+  min-inline-size: 0;
   gap: 0.25rem;
   margin: 0;
   padding: 0;
@@ -33,6 +36,10 @@
   font-variant-numeric: tabular-nums;
   text-decoration: none;
   cursor: pointer;
+}
+
+.hashti-pagination-step:dir(rtl) [data-mirror] {
+  scale: -1 1;
 }
 
 @media (hover: hover) {

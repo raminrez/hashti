@@ -5,7 +5,9 @@ description: Enters short text, connected to your form or state.
 
 import { Input } from "@hashti/react";
 
-## Usage
+## When to use
+
+Use Input for a single line of text. Pair it with [Field](/docs/field#validation-and-recovery) for a visible label, guidance, and actionable validation feedback. Use an email or URL input for those values, and set the direction of technical identifiers where needed inside Persian forms.
 
 <div style={{ display: "grid", gap: 16, maxWidth: 320 }}>
   <Input aria-label="Username" placeholder="Username" />
@@ -21,4 +23,8 @@ Input passes every native input prop through — `type`, `placeholder`,
 `autoComplete`, `required` — plus ui-sdk's controlled state and change
 reasons.
 
-Styling lives in `@hashti/styles` under `.hashti-input`: control border, 44px minimum height, 16px entered text, field focus ring at a 2px offset. A passed `aria-invalid` is mirrored to `data-invalid`, which turns the border to the error color.
+## Density and state
+
+Input follows compact, balanced, and comfortable density at 32, 40, and 48 px. A coarse pointer raises the minimum to 44 px. The focus ring has a 2 px offset. `aria-invalid` turns the border to the error color and leaves the focus ring visible.
+
+Use read-only when a value should remain reachable and copyable. Use disabled when the control is unavailable and should be skipped by Tab.

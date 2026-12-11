@@ -16,6 +16,11 @@
   white-space: nowrap;
 }
 
+.hashti-kbd:has(.hashti-kbd-key) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
 .hashti-kbd + .hashti-kbd {
   margin-inline-start: 0.25rem;
 }

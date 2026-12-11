@@ -57,7 +57,7 @@ geometry.
   `data-disabled`/`data-readonly`/`data-required`/`data-invalid`;
   SwitchThumb carries the same minus `data-invalid`.
 
-### Design rules that bite (from `design/DESIGN.md` §Selection, `design/css-conventions.md`)
+### Design rules (from `design/css-conventions.md`)
 
 - **Track**: 44×24px (`2.75rem` × `1.5rem`), full-round; `sm` 34×18 with a
   14px thumb (compact is opt-in via `data-size="sm"`; Hashti adds

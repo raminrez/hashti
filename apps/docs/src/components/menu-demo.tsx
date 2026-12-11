@@ -20,7 +20,7 @@ import {
 
 function ChevronGlyph() {
   return (
-    <svg viewBox="0 0 12 12" aria-hidden="true" fill="none">
+    <svg viewBox="0 0 12 12" aria-hidden="true" data-mirror fill="none">
       <path d="m4.5 3 3 3-3 3" stroke="currentColor" strokeWidth="1.5" />
     </svg>
   );

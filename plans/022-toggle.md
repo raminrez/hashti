@@ -45,7 +45,7 @@ toolbar toggle buttons reuse.
 - ToggleGroup states: `data-orientation`, `data-disabled`.
 - `ToggleIcon` has `data-mirror` (RTL flip — deferred styling).
 
-### Design rules that bite (from `design/DESIGN.md`, button.css recipes)
+### Design rules
 
 - **Toggle (single)**: an action control — `display: inline-flex;
 align-items: center; justify-content: center; gap: 0.375rem;

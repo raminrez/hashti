@@ -66,7 +66,7 @@ export function CarouselDemo() {
 
 function ChevLeft() {
   return (
-    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" data-mirror>
       <path
         d="m10 3-5 5 5 5"
         fill="none"
@@ -81,7 +81,7 @@ function ChevLeft() {
 
 function ChevRight() {
   return (
-    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" data-mirror>
       <path
         d="m6 3 5 5-5 5"
         fill="none"

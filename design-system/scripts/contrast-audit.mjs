@@ -1,4 +1,4 @@
-// Contrast audit over design/tokens.css — APCA (apca-w3) + WCAG 2.x.
+// Contrast audit over the catalog color tokens and Sill aliases. Uses APCA and WCAG 2.x.
 // Pairs are the foreground/background combinations the stylesheets actually
 // compose (verified by grep over packages/styles/src). Thresholds:
 //   body text    WCAG >= 4.5, APCA Lc >= 75
@@ -28,10 +28,28 @@ function block(startMarker) {
   return map;
 }
 
-const themes = {
-  light: block('[data-theme="light"]'),
-  dark: block('[data-theme="dark"]'),
-};
+const { themes: sill } = JSON.parse(
+  readFileSync(
+    new URL("../../design/sill/tokens.json", import.meta.url),
+    "utf8",
+  ),
+);
+const baseStyles = readFileSync(
+  new URL("../../packages/styles/src/base.css", import.meta.url),
+  "utf8",
+);
+const aliases = [
+  ...baseStyles.matchAll(/(--hashti-[\w-]+): var\(--sill-([\w-]+)\);/g),
+];
+const themes = Object.fromEntries(
+  Object.entries(sill).map(([name, palette]) => {
+    const colors = block(`[data-theme="${name}"]`);
+    for (const [, token, role] of aliases) {
+      if (role in palette) colors[token] = palette[role];
+    }
+    return [name, colors];
+  }),
+);
 
 // role: body | content | non-text | info
 const pairs = [
@@ -48,6 +66,7 @@ const pairs = [
   ["focus", "layer-01", "non-text"],
   ["focus", "layer-02", "non-text"],
   ["button-primary", "layer-01", "non-text"],
+  ["border-strong-01", "field-01", "non-text"],
   ["border-subtle-00", "layer-01", "info"],
   ["border-subtle-03", "layer-01", "info"],
 ];

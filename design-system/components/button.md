@@ -46,26 +46,40 @@ lives entirely in `@hashti/styles`.
   `"danger"` | `"danger-tertiary"` | `"danger-ghost"`. Hashti-added, emitted as
   `data-variant`. Choose primary for the page's main action, secondary/
   tertiary/ghost for descending emphasis, `danger*` for destructive actions.
-- `size`: `"sm"` | `"md"` (default) | `"lg"`. Hashti-added, emitted as
-  `data-size`. Free choice within the three sizes; `sm` for dense rows, `lg`
-  for hero/empty-state actions.
+- `size` accepts `"sm"`, `"md"` (default), or `"lg"` and is emitted as
+  `data-size`. The default size follows inherited density. At balanced density,
+  the minimum heights are 32, 40, and 48 px respectively. Explicitly mark an
+  icon-only Button with `data-icon-only`; its dimensions are square at each
+  size, and at least 44 × 44 px on coarse pointers (48 × 48 px when large).
+  An accessible name alone has no effect on layout.
 - All other props forward to ui-sdk `Button`: `disabled`,
   `focusableWhenDisabled`, `type` (`"button"` default), `pendingAnnouncement`,
   `render`, native button attributes. See
-  `packages/react/node_modules/@ui-sdk/react/dist/button.d.ts`.
-- Children are the button's label; the consumer supplies it.
+  `node_modules/@ui-sdk/react/docs/components/button.md`.
+- Children provide the visible label. Give an icon-only Button its accessible
+  name through `aria-label` and explicitly set `data-icon-only`.
 
 ## Behaviour and states
 
-ui-sdk emits `data-slot="button"` plus (per its docs):
+ui-sdk emits `data-slot="button"`, `data-disabled` when disabled, and
+`data-pending` while the Promise returned by `onClick` is running.
 
-- `data-pending`: while the Promise the press handler returned is running.
-- `data-disabled`: when disabled.
+Hashti styles the variants with Sill action roles, an 8 px radius, and a
+visible blue keyboard focus outline. Hover changes the fill, and the button
+scales briefly when pressed. Reduced motion removes the press scale and the
+default spinner animation.
 
-`packages/styles/src/button.css` keys `data-size="sm|lg"` for heights,
-`data-variant` for palettes, and `:focus-visible` for the focus ring. Pending
-content swapping uses ui-sdk's `data-show="idle"`/`data-show="pending"` child
-markers; the current stylesheet does not style them yet (as of this read).
+Pending Button shows a centered 14 px spinner while preserving its size,
+accessible name, and focus. To show explicit progress text, mark the idle and
+pending descendants with `data-show="idle"` and `data-show="pending"`.
+Use a decorative `data-slot="spinner"` beside a label such as “Saving”.
+Custom pending content replaces the centered spinner. Reserve enough space
+for both labels to keep adjacent controls in place, and set a stable
+accessible name and a localized pending announcement.
+
+Set `lang="fa"` on the Button or its scope to use the Persian font stack and
+normal tracking. Direction follows `dir`. Mark directional icons with
+`data-mirror` so Hashti mirrors them in RTL.
 
 ## Observable promises
 
@@ -80,8 +94,7 @@ markers; the current stylesheet does not style them yet (as of this read).
 
 ## Accessibility
 
-The native `button`/link role and name come from ui-sdk and the consumer's
-label. Consumer obligations: supply a meaningful label; set
-`pendingAnnouncement` in the page's language for slow actions; prefer
-`focusableWhenDisabled` plus an explanation over a button that vanishes from
-the tab order.
+The native `button` or link role comes from ui-sdk. Use a meaningful label and
+set `pendingAnnouncement` in the label's language for slow actions. Use
+`focusableWhenDisabled` when keyboard users need to reach a disabled Button
+and find an explanation.

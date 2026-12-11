@@ -1,15 +1,21 @@
 # Hashti-new: standing program rules
 
-Component build-out program. One component per cycle, simplest first. Each
-cycle: plan → executor in an isolated worktree → review → merge on dev.
+## Executor workflow
+
+- For Hashti code changes, delegate implementation to the lowest-cost
+  available coding model; the coordinating agent reviews and verifies.
+
+For design work, start with [DESIGN.md](DESIGN.md), the
+[Sill foundations](design/sill/README.md), and the
+[active rollout plan](plans/sill-rollout.md).
+Use the isolated feature worktree and review one rollout stage at a time.
 
 ## Branching and identity
 
 - All work happens on `dev`: feature/cycle branches cut FROM `dev`, merged
   back TO `dev`. `dev` merges to `main` only when every gate is green and the
-  user approves. Never commit directly to `main` (lefthook's protect-main
-  gate enforces this on push; `ALLOW_PUSH_TO_MAIN=1` only for approved
-  dev→main merges).
+  user approves. Never commit directly to `main`. Push and deployment require
+  the maintainer's authorization.
 - This repo's commits use the personal identity:
   `Ramin Rezaei <ramin12207@gmail.com>` (set in local git config; push auth
   goes through the `github-raminrez` SSH alias, never the akonil key).
@@ -42,10 +48,27 @@ component, its parts, files, exports, and docs pages.
   line in `packages/react/src/index.tsx`, `packages/styles/src/<name>.css` +
   import, docs page `apps/docs/content/docs/<name>.mdx` + `meta.json` entry.
 
+## Sill rollout
+
+- Preserve public React exports, props, Hashti part classes, and UI SDK state
+  attributes. UI SDK owns interactions and accessibility behavior. Read the
+  installed binding’s `docs/llms.txt` and relevant component docs under
+  `node_modules/@ui-sdk/` before changing its integration.
+- Apply Sill through `@hashti/styles` and keep component styles on
+  `--hashti-*` tokens. Put palette and density changes in
+  [tokens.json](design/sill/tokens.json), then regenerate the package CSS with
+  `bun design/sill/generate.mjs`.
+- Check light and dark, English LTR and Persian RTL, narrow widths, computed
+  styles, and keyboard operation. Carry theme, density, `lang`, and `dir`
+  through overlay containers.
+- Run `bun design/sill/generate.mjs --check` and the rollout stage's rendered
+  checks. Record coverage and outstanding manual checks in the
+  [rollout plan](plans/sill-rollout.md).
+
 ## Verification gates
 
-- `bun run typecheck` from the repo root must pass (every workspace has a
-  `types:check` script).
+- `bun run typecheck` from the repo root must pass for workspaces with a
+  `types:check` script.
 - `bun install` before typecheck in a fresh worktree (no `node_modules`).
 - Rendered check per component on its docs page: class names present
   (`document.querySelectorAll("[class*='hashti-']")`) AND a computed style
@@ -111,7 +134,7 @@ Commands:
   workspace's `package.json`. The hoisted linker (see `bunfig.toml`) resolves
   root-only and sibling-workspace deps, so install-time resolution no longer
   proves the dependency is real; this check does.
-- `bun run duplicates`: jscpd, logic (strict) + markup (loose). Report-only
-  until its gate lands.
+- `bun run duplicates`: report existing logic and markup clones.
+  The pre-push `bun run duplicates:new` check compares against local `dev`.
 - `bun run react-doctor`: React-specific scan (effects, state, hydration).
   Report-only; fix findings in code already being touched.

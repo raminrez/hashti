@@ -1,36 +1,66 @@
 # PRODUCT.md — Hashti
 
-## What this is
+<!-- impeccable:product-schema 1 -->
 
-Hashti is a personal React component library that wraps
-[ui-sdk](https://github.com/) parts with the Hashti "Frame" visual language.
-Wrappers compose ui-sdk parts and add the `hashti-*` class contract; all
-appearance lives in `@hashti/styles`. No behavioral re-implementation: ui-sdk
-owns interaction, focus, and accessibility; Hashti owns appearance.
+## Platform
 
-## People
+web
 
-- **Ramin** — sole maintainer. Builds and reviews one component per cycle with
-  coding agents (opencode + herdr sub-agents). No external users yet.
+## Users
 
-## Goals
+Ramin is Hashti’s current consumer and maintainer. He uses it to build and
+validate interfaces in his own projects. The Astro and Fumadocs site is
+the component laboratory.
 
-- Complete, consistent appearance for the full ui-sdk catalog in light and
-  dark themes, verified by rendered checks, not by assumption.
-- Keep wrappers thin: compose, add the class, nothing else.
-- Keep `@hashti/styles` framework-agnostic so Vue/Svelte packages can use it
-  verbatim later.
+## Product Purpose
 
-## Constraints
+Hashti provides reusable React components for applying Sill across Ramin’s
+projects. Validate the library in those projects before preparing a public
+release.
 
-- Bun monorepo, bun packages; no remote yet — all work lands on `dev`.
-- Tokens only in styles: `var(--hashti-*)` and ui-sdk CSS vars; no raw hex.
-- Class contract: `hashti-<block>__<element>`, modifiers via attributes only.
-- Gates per commit: typecheck (raw), lint, lint:css, format:check, deadcode,
-  tests, duplicates.
+## Positioning
 
-## Selected direction
+Hashti is a personal component library built on [UI SDK](https://ui-sdk.dev).
+`@hashti/react` composes UI SDK primitives while preserving the Hashti API
+and `hashti-*` class contract. `@hashti/styles` supplies Sill in shared plain
+CSS. UI SDK supplies primitive interaction, focus, state, and accessibility
+behavior.
 
-**Frame** — "A clear frame for the task" — is the selected visual direction,
-specified in [DESIGN.md](DESIGN.md). Cool neutral surfaces, neutral primary
-action, blue focus/selection, explicit status meaning, 44px default controls.
+## Operating Context
+
+Hashti is a Bun monorepo. Feature work follows the
+[repository instructions](AGENTS.md). The [Sill design index](DESIGN.md)
+points to the approved Architecture 01 reference and the implementation
+guidance. Figma holds the visual specification. The [rollout plan](plans/sill-rollout.md)
+records scope, verification, and remaining release work. Push and deployment
+require maintainer authorization.
+
+## Capabilities and Constraints
+
+- The React catalog uses shared styles across light and dark modes and three
+  control densities.
+- React is the only supported integration for the first public release,
+  planned at `0.0.1-alpha`. Shared CSS and isolated framework specimens
+  inform future integrations.
+- Preserve public React exports and props, Hashti part classes, and UI SDK
+  state attributes.
+
+## Evidence on Hand
+
+- [Public scope and Architecture 01 decision](docs/adr/0002-public-sill-direction.md)
+- [Component verification and release coverage](plans/sill-rollout.md)
+- [Docs workspace](apps/docs/README.md)
+- [Dalan settings consumer example](examples/dalan-settings/README.md)
+
+## Product Principles
+
+- Validate components in Ramin’s projects before public release.
+- Approve the Figma visual specification before expanding the component
+  rollout.
+- Keep the React integration grounded in verified UI SDK behavior and
+  shared Sill styles.
+
+## Accessibility & Inclusion
+
+Verify Persian RTL and English LTR, responsive layout, keyboard operation,
+and assistive-technology behavior in the rendered experience.

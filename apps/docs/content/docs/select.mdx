@@ -4,8 +4,13 @@ description: Chooses one option from a popup list.
 ---
 
 import { SelectDemo } from "../../src/components/select-demo";
+import { SillSelectDemo } from "../../src/components/sill-select-demo";
+import SillSelectVue from "../../src/components/sill-select-vue.astro";
+import SillSelectWeb from "../../src/components/sill-select-web.astro";
 
-## Usage
+## When to use
+
+Use Select for a single value from a known set. Use [Menu](/docs/menu) for commands and [Listbox](/docs/listbox) when choices should stay visible.
 
 <SelectDemo client:load />
 
@@ -20,6 +25,22 @@ import { SelectDemo } from "../../src/components/select-demo";
 
 Pair the select with `Field` for a label, description and error: a `Field` marked `invalid` paints the trigger's border in the error color and shows the `FieldError`.
 
-Styling lives in `@hashti/styles` under `.hashti-select-*` — a field-style trigger, an 18px popover surface with the design shadow, items highlighted in background-hover as the keyboard moves and the selected item's check in focus blue.
+## Keyboard and state
 
-Keyboard: Enter or ArrowDown opens the popup, the arrows move the highlight, Enter commits, Escape closes.
+Enter or ArrowDown opens the popup. Arrow keys and typeahead move the highlight past disabled options. Enter commits the highlighted option and Escape closes without committing. Include `SelectItemIndicator` so the committed value keeps its check while another option is highlighted.
+
+## Density, theme, and direction
+
+Try compact, balanced, and comfortable densities, switch to dark mode, or view the Persian labels in a right-to-left layout.
+
+<SillSelectDemo client:load />
+
+### Vue
+
+The Vue and Web Components specimens are experiments. React is the supported integration.
+
+<SillSelectVue />
+
+### Web Components
+
+<SillSelectWeb />

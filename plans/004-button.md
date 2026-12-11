@@ -86,14 +86,14 @@ light } [data-theme="dark"] { dark } @media (prefers-color-scheme: dark) {
 - ui-sdk emits only `data-pending` / `data-disabled` — variants and sizes are
   Hashti's.
 
-### Design rules that bite (from `design/DESIGN.md`, `design/extraction/components.md`, `design/css-conventions.md`)
+### Design rules (from `design/css-conventions.md`)
 
 - **Variants** (`data-variant`): `primary`, `secondary`, `tertiary`,
   `ghost`, `danger`, `danger-tertiary`, `danger-ghost`. Default `primary`.
 - **Sizes** (`data-size`): `sm` 2rem/32px, `md` 2.75rem/44px (default),
   `lg` 3rem/48px — as `min-block-size` so content can grow the control
   (DESIGN.md: 44px minimum for ordinary controls).
-- **Geometry** (extraction, frame base): `justify-content: center;
+- **Geometry**: `justify-content: center;
 gap: 0.5rem; min-inline-size: 0; max-inline-size: 100%;
 overflow-wrap: anywhere; padding: 0.25rem 1rem;
 border-radius: var(--hashti-control-radius) (0.625rem/10px);
@@ -510,7 +510,6 @@ Stop and report back (do not improvise) if:
   `design/tokens.css` and component CSS never adds tokens.
 - Icon-only buttons and the pending spinner-swap are deferred; when they
   land they extend `button.css`, not the wrapper.
-- Reviewer should scrutinize: the variant matrix against
-  `design/extraction/components.md` (rest/hover/press/disabled per variant),
+- Reviewer should check rest, hover, pressed, and disabled states for each variant,
   the 3px focus offset, and that hover styles stay inside the
   `(hover: hover)` guard.

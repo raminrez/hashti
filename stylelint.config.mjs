@@ -2,9 +2,10 @@
 export default {
   extends: ["stylelint-config-standard"],
   // Scope: Hashti-owned component CSS. The token source (design/tokens.css)
-  // legitimately carries raw colors and is not part of the linted glob.
+  // and its generated package output legitimately contain raw colors.
   ignoreFiles: [
     "**/design/**",
+    "**/packages/styles/src/tokens.generated.css",
     "**/.astro/**",
     "**/node_modules/**",
     "**/dist/**",

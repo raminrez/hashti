@@ -53,7 +53,7 @@ Checkbox/Radio/Switch family.
 - Works inside a Field for label/description/errors — the Field anatomy is a
   separate future cycle; this cycle styles the control itself.
 
-### Design rules that bite (from `design/DESIGN.md`, `design/css-conventions.md`, `design/extraction/`)
+### Design rules (from `design/css-conventions.md`)
 
 - **Control border**: 1px solid `--hashti-border-strong-01`
   (#7f8795 / #7d8493) — "an input border in the control-border color, not

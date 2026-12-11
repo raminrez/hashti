@@ -5,9 +5,15 @@ description: Opens a list of actions beside its trigger.
 
 import { MenuDemo } from "../../src/components/menu-demo";
 
-## Usage
+## When to use
+
+Use Menu for commands such as Rename or Copy link. Use [Select](/docs/select) to set a value and [Listbox](/docs/listbox) to show choices inline.
 
 <MenuDemo client:load />
+
+## Keyboard and state
+
+Open with Enter or ArrowDown and move with the arrow keys or typeahead. Group names and dividers stay outside the item sequence. Press the arrow toward the submenu to open it, Right in LTR or Left in RTL. Mark a custom directional chevron with `data-mirror`. Escape closes the active level and returns focus to its trigger. Checked indicators stay visible when the highlight moves.
 
 ## Parts
 

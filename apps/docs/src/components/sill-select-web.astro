@@ -1,0 +1,51 @@
+---
+const cities = [
+  { value: "tehran", label: "تهران" },
+  { value: "shiraz", label: "شیراز" },
+  { value: "isfahan", label: "اصفهان", disabled: true },
+  { value: "tabriz", label: "تبریز" },
+];
+
+const scopeId = `sill-select-web-${crypto.randomUUID()}`;
+---
+
+<div
+  id={scopeId}
+  class="hashti-theme my-4 rounded-lg p-4"
+  data-sill-framework="web"
+  data-theme="dark"
+  data-density="comfortable"
+  lang="fa"
+  dir="rtl"
+>
+  <form class="grid max-w-xs gap-2">
+    <ui-select name="city" default-value="tehran" container={`#${scopeId}`}>
+      <ui-select-label class="hashti-select__label">شهر</ui-select-label>
+      <ui-select-trigger>
+        <button type="button" class="hashti-select-trigger">
+          <ui-select-value class="hashti-select__value"></ui-select-value>
+          <span aria-hidden="true">⌄</span>
+        </button>
+      </ui-select-trigger>
+      <ui-select-content class="hashti-select-content">
+        {
+          cities.map((city) => (
+            <ui-select-item
+              value={city.value}
+              label={city.label}
+              disabled={city.disabled}
+              class="hashti-select-item"
+            >
+              {city.label}
+            </ui-select-item>
+          ))
+        }
+      </ui-select-content>
+    </ui-select>
+    <button type="reset" class="justify-self-start underline">بازنشانی</button>
+  </form>
+</div>
+
+<script>
+  import "@ui-sdk/web/select";
+</script>

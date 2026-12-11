@@ -1,4 +1,5 @@
 .hashti-listbox {
+  overflow-wrap: anywhere;
   max-block-size: 20rem;
   overflow-y: auto;
   padding: 0;
@@ -27,6 +28,12 @@
   background: var(--hashti-background-hover);
 }
 
+@media (hover: hover) {
+  .hashti-listbox-item:hover:not([data-disabled]) {
+    background: var(--hashti-background-hover);
+  }
+}
+
 .hashti-listbox-item[data-disabled] {
   color: var(--hashti-text-disabled);
 }
@@ -37,6 +44,7 @@
 
 .hashti-listbox-item__indicator {
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
   margin-inline-start: auto;

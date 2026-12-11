@@ -101,11 +101,9 @@ Use the **ready-made component**: `import { Separator } from "@ui-sdk/react/sepa
   depend on `@ui-sdk/core`, and adding it is out of scope (decided by the
   reviewer after executor STOP report, cycle 1).
 
-### Design rules that bite (from `design/DESIGN.md`, `design/css-conventions.md`, `design/extraction/tokens.md`)
+### Design rules
 
-- Divider color role: **`#dde1e8` light / `#3e424d` dark**. In the design
-  token table (`design/extraction/tokens.md` line 604) the Divider row maps
-  to `border-subtle-00/01/02` — use `--hashti-border-subtle-00`.
+- Divider color role: **`#dde1e8` light / `#3e424d` dark**. Use `--hashti-border-subtle-00`.
 - Style the component's **own class** (`.hashti-divider`), not bare
   `[data-slot]`; `data-slot` stays on the DOM as an additive anatomy hook.
 - Colours/spacings only via `var(--hashti-*)`; **a hex value in a component
@@ -220,9 +218,7 @@ and to the `@media (prefers-color-scheme: dark)` block:
 --hashti-border-subtle-00: #3e424d;
 ```
 
-(Values from `design/DESIGN.md` divider role; token name from
-`design/extraction/tokens.md`'s Divider row. Do not add sibling
-`border-subtle-01/02` tokens — one token, one use.)
+(This cycle used only `--hashti-border-subtle-00`.)
 
 **Verify**: `grep -c "border-subtle-00" packages/styles/src/tokens.css` → `2`.
 

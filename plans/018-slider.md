@@ -46,7 +46,7 @@ area is deliberately larger than its painted mark (design-system rule).
   part.
 - A single thumb is named by a FieldLabel or `aria-label` on the thumb.
 
-### Design rules that bite (from `design/DESIGN.md`, old implementation, `design-system.md`)
+### Design rules
 
 - **Control (hit area)**: `block-size: 2rem; display: flex; align-items:
 center; position: relative; inline-size: 100%;` — the hit area is

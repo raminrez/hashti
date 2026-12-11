@@ -20,6 +20,17 @@
   user-select: none;
 }
 
+.hashti-badge:not(.hashti-badge-wrapper > *, [data-dot]) {
+  block-size: auto;
+  min-block-size: 1.125rem;
+  max-inline-size: 100%;
+  padding-block: 0.0625rem;
+  line-height: 1.2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
 .hashti-badge-wrapper > .hashti-badge[data-placement="top-end"],
 .hashti-badge-wrapper > .hashti-badge[data-placement="top-start"],
 .hashti-badge-wrapper > .hashti-badge[data-placement="bottom-end"],

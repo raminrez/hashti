@@ -3,11 +3,21 @@ title: Dialog
 description: Opens a modal surface over the page.
 ---
 
-import { DialogDemo } from "../../src/components/dialog-demo";
+import { DialogDemo, DialogScrollDemo } from "../../src/components/dialog-demo";
 
-## Usage
+## When to use
+
+Use a Dialog when a task needs the reader's full attention and temporary focus containment. Use [Alert Dialog](/docs/alert-dialog) for a decision that needs an explicit answer.
 
 <DialogDemo client:load />
+
+## Focus and long content
+
+The short example moves focus to Close. Tab and Shift+Tab stay inside the modal, and Escape returns focus to the trigger. Give every modal a title and an explicit dismissal control.
+
+Both Persian examples open with focus on the dialog. Try them in a short window and use Tab, Shift+Tab and Escape. The first scrolls the whole panel. The second scrolls only the body, keeping the title and Close visible. For a long form or review, put actions outside the scrolling body and start focus where reading or editing should begin.
+
+<DialogScrollDemo client:load />
 
 ## Parts
 
@@ -20,4 +30,4 @@ import { DialogDemo } from "../../src/components/dialog-demo";
 | `DialogTitle` / `DialogDescription` | Name and context.                              |
 | `DialogClose`                       | Dismisses; several allowed.                    |
 
-Styling lives in `@hashti/styles` under `.hashti-dialog-*` — an 18px surface with the modal shadow over a dimmed, blurred scrim. Escape and a press outside dismiss; the close button's focus ring is inset.
+The shared styles cap the panel at the available viewport height with room around it. Close has a 44 px minimum target on coarse pointers and an inset focus ring. Escape and a press outside dismiss the standard example.

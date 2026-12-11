@@ -1,0 +1,17 @@
+.label {
+  display: inline-grid;
+}
+
+.label [data-show] {
+  display: inline-flex;
+  grid-area: 1 / 1;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  visibility: hidden;
+}
+
+:global(button:not([data-pending])) .label [data-show="idle"],
+:global(button[data-pending]) .label [data-show="pending"] {
+  visibility: visible;
+}

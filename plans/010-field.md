@@ -62,7 +62,7 @@ and Switch. After this cycle every form control integrates with validation.
 - The control submits under its own `name` or the field's; reset hides
   validation errors; the first invalid control takes focus on submit.
 
-### Design rules that bite (from `design/DESIGN.md`, `design/css-conventions.md`, `design/design-system.md`)
+### Design rules (from `design/css-conventions.md`, `design/design-system.md`)
 
 - **Reading sequence**: label, guidance, control, recovery — a flex column.
 - **Label**: the label role — 14px/600/20px (same values as `.hashti-label`).

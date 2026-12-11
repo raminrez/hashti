@@ -1,6 +1,6 @@
 @layer hashti.tokens, hashti.components;
 
-@import "../../design/tokens.css" layer(hashti.tokens);
+@import "./src/tokens.generated.css" layer(hashti.tokens);
 @import "./src/base.css" layer(hashti.tokens);
 @import "./src/theme.css" layer(hashti.components);
 @import "./src/button.css" layer(hashti.components);

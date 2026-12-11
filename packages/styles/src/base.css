@@ -20,3 +20,57 @@ select,
 textarea {
   font: inherit;
 }
+
+@font-face {
+  font-family: SillDana;
+  src: local("DanaVF Regular"), local("DanaVF-Regular"), local("DanaVF");
+  font-weight: 10 990;
+}
+
+:root,
+[data-theme="light"],
+[data-theme="dark"],
+[data-theme="system"] {
+  --hashti-layer-01: var(--sill-surface);
+  --hashti-field-01: var(--sill-surface);
+  --hashti-field-02: var(--sill-surface);
+  --hashti-field-03: var(--sill-surface);
+  --hashti-background: var(--sill-canvas);
+  --hashti-border-strong-01: var(--sill-control);
+  --hashti-border-subtle-00: var(--sill-border);
+  --hashti-text-primary: var(--sill-text);
+  --hashti-text-secondary: var(--sill-muted);
+  --hashti-text-helper: var(--sill-muted);
+  --hashti-text-placeholder: var(--sill-muted);
+  --hashti-focus: var(--sill-focus);
+  --hashti-support-error: var(--sill-error);
+  --hashti-support-success: var(--sill-success);
+  --hashti-support-warning: var(--sill-warning);
+  --hashti-button-primary: var(--sill-action);
+  --hashti-text-on-color: var(--sill-on-action);
+  --hashti-font-sans: var(--sill-font-latin);
+  --hashti-control-radius: var(--sill-radius);
+  --hashti-focus-width: var(--sill-focus-width);
+  --hashti-focus-offset: var(--sill-focus-offset);
+  --hashti-select-background-hover: color-mix(
+    in srgb,
+    var(--sill-text) 10%,
+    var(--sill-surface)
+  );
+}
+
+body:lang(fa),
+:where([lang]:lang(fa)) {
+  font-family: var(--sill-font-fa);
+  letter-spacing: normal;
+}
+
+:root {
+  --hashti-touch-min-size: 0px;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --hashti-touch-min-size: 44px;
+  }
+}

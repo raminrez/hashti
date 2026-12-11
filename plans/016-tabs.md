@@ -48,7 +48,7 @@ selected tab and follows it. The segmented-control family reuses it.
 - `data-activation-direction` (`left`/`right`) tells which way the selection
   moved — panels can slide from that side (deferred; we fade).
 
-### Design rules that bite (from `design/DESIGN.md`, `design/extraction/` — line variant)
+### Design rules for the line variant
 
 - **List**: `display: flex; gap: 0.25rem; position: relative;
 border-block-end: 1px solid var(--hashti-border-subtle-00);`

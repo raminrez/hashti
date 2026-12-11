@@ -24,7 +24,10 @@
 }
 
 .hashti-tabs-tab[data-orientation="vertical"] {
-  border-radius: var(--hashti-control-radius) 0 0 var(--hashti-control-radius);
+  border-start-start-radius: var(--hashti-control-radius);
+  border-start-end-radius: 0;
+  border-end-start-radius: var(--hashti-control-radius);
+  border-end-end-radius: 0;
   text-align: start;
 }
 
@@ -82,6 +85,10 @@
     top var(--hashti-duration-moderate-01) var(--hashti-ease-entrance),
     left var(--hashti-duration-moderate-01) var(--hashti-ease-entrance),
     block-size var(--hashti-duration-moderate-01) var(--hashti-ease-entrance);
+}
+
+.hashti-tabs-indicator[data-orientation="vertical"]:dir(rtl) {
+  left: var(--active-tab-left);
 }
 
 .hashti-tabs-panel {

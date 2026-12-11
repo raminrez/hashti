@@ -45,7 +45,7 @@ pointer pause instead of a press. Completes the anchored-overlay family.
   never see it — content must be reachable from the link target (a
   content rule, not styling).
 
-### Design rules that bite (from `design/DESIGN.md`, popover.css)
+### Design rules
 
 - **Surface**: copy popover.css's content recipe — background
   `var(--hashti-layer-01)`, border `1px solid

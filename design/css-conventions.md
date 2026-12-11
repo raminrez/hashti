@@ -1,34 +1,20 @@
 # CSS conventions
 
-The rules this stylesheet follows, and the shape new component CSS must take. They come from the
-React Aria styling docs and what this codebase already does. The visual specification itself lives
-in [DESIGN.md](../DESIGN.md) at the repo root; this file is about how CSS is organised.
+Hashti styles the shared class contract and UI SDK state attributes.
+See [DESIGN.md](../DESIGN.md) for Sill’s visual specification.
 
 ## Two layers
 
-`packages/styles/index.css` is the entry stylesheet. It declares the layer order on line 1 and
-assigns every stylesheet to a layer at import time:
+`packages/styles/index.css` orders the `hashti.tokens` and
+`hashti.components` layers. The tokens layer supplies color mode, density,
+and shared component values. Add any additional layer to the ordered layer
+statement before assigning styles to it.
 
-```css
-@layer hashti.tokens, hashti.components;
-
-@import "../../design/tokens.css" layer(hashti.tokens);
-@import "./src/button.css" layer(hashti.components);
-```
-
-| Layer               | Owner                            | Contains                                                |
-| ------------------- | -------------------------------- | ------------------------------------------------------- |
-| `hashti.tokens`     | `design/tokens.css` (generated)  | `--hashti-*` custom properties, per `data-theme` value. |
-| `hashti.components` | `packages/styles/src/<name>.css` | Everything a component looks like.                      |
-
-Two layers are all the shipped cascade needs: tokens lose to components by construction, and
-theme switching happens inside `hashti.tokens` on `[data-theme="light|dark|system"]`, so there is
-no separate themes layer to order.
-
-Planned future layers (reset, motion, coarse pointers, dark elevation, accessibility) exist as an
-idea for when `frame.css`-era concerns return; add them to the line-1 order statement first if one
-ever ships. Never add a layer without adding it to that ordered list first. `!important` is not a
-layer.
+Sill foundations are authored in [`sill/tokens.json`](sill/tokens.json) and
+packaged with the catalog extensions in `packages/styles/src/tokens.generated.css`.
+The extensions are authored in `design/tokens.css`. The styles package applies the Sill role mappings
+globally. Component selectors consume the `--hashti-*` roles. See the
+[Sill foundations](sill/README.md) for settings and regeneration commands.
 
 ## One file per component
 
@@ -52,11 +38,11 @@ data-variant="primary|secondary|tertiary|ghost|danger"   data-size="sm|md|lg"   
 
 State comes in two kinds, and the stylesheet keys on both where both exist:
 
-- **ui-sdk data attributes** — React Aria supplies `data-hovered`, `data-pressed`,
-  `data-focus-visible`, `data-selected`, `data-disabled`, `data-open`, `data-invalid`,
-  `data-pending`, `data-entering`/`data-exiting`. Do not re-implement them with CSS pseudo-classes.
-- **Plain pseudo-classes** — shipped _alongside_ the attributes so the class contract also works
-  without a runtime (a future Vue/Svelte wrapper or plain HTML).
+- **UI SDK data attributes** include `data-pressed`, `data-selected`,
+  `data-disabled`, `data-open`, `data-invalid`, and `data-pending`.
+  Use the attributes the relevant primitive emits.
+- **CSS pseudo-classes** cover browser states such as `:hover` and
+  `:focus-visible`.
 
 The shipped pattern for hover on interactive controls guards the pseudo-class so touch devices
 never get sticky hover paint, with the attribute additive:
@@ -102,8 +88,4 @@ CSS should key invalid state on `[data-invalid]` only. Wrappers own the mapping 
 a11y tree and the stylesheet agree. Deferred: the React wrappers don't do this mapping yet, and
 adding it is React work, not CSS work. Until then component CSS keys on whatever ui-sdk emits.
 
-## Status
-
-Every shipped component has its stylesheet in `packages/styles/src/` and is imported from
-`packages/styles/index.css`. `design/tokens.css` is generated — edit
-`packages/tokens/src/frame.ts` and rebuild, never the output.
+Every component stylesheet must be imported from the package entry.
