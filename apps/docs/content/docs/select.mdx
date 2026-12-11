@@ -8,7 +8,9 @@ import { SillSelectDemo } from "../../src/components/sill-select-demo";
 import SillSelectVue from "../../src/components/sill-select-vue.astro";
 import SillSelectWeb from "../../src/components/sill-select-web.astro";
 
-## Usage
+## When to use
+
+Use Select for a single value from a known set. Use [Menu](/docs/menu) for commands and [Listbox](/docs/listbox) when choices should stay visible.
 
 <SelectDemo client:load />
 
@@ -23,9 +25,9 @@ import SillSelectWeb from "../../src/components/sill-select-web.astro";
 
 Pair the select with `Field` for a label, description and error: a `Field` marked `invalid` paints the trigger's border in the error color and shows the `FieldError`.
 
-Select uses the shared Sill palette from `@hashti/styles`. The current option is highlighted as you move through the list, and a check marks the selected option when you include `SelectItemIndicator`.
+## Keyboard and state
 
-Keyboard: Enter or ArrowDown opens the popup, the arrows move the highlight, Enter commits, Escape closes.
+Enter or ArrowDown opens the popup. Arrow keys and typeahead move the highlight past disabled options. Enter commits the highlighted option and Escape closes without committing. Include `SelectItemIndicator` so the committed value keeps its check while another option is highlighted.
 
 ## Density, theme, and direction
 
@@ -34,6 +36,8 @@ Try compact, balanced, and comfortable densities, switch to dark mode, or view t
 <SillSelectDemo client:load />
 
 ### Vue
+
+The Vue and Web Components specimens are experiments. React is the supported integration.
 
 <SillSelectVue />
 

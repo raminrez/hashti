@@ -6,7 +6,15 @@ description: Runs an action and shows when an asynchronous action is pending.
 import { Button } from "@hashti/react";
 import { ButtonStatesDemo } from "../../src/components/button-states-demo";
 
+## When to use
+
+Use Button to run an action. Use [Link](/docs/link) when the reader is going somewhere else.
+
 ## Variants
+
+- Use primary for the main action and secondary for a supporting action.
+- Use tertiary when a quiet action needs a visible boundary, or ghost when its label is sufficient.
+- Use a danger treatment for destructive actions. Match its emphasis to the importance of the action.
 
 <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
   <Button>Primary</Button>
@@ -36,15 +44,15 @@ Button is at least 44 × 44 px; the large size remains 48 × 48 px.
 
 <ButtonStatesDemo client:load />
 
-Press **Save** or **Export**. The labels change to **Saving** and
-**Exporting**, with a spinner beside the text. Reserve space for both states
-so nearby controls stay put. Return a Promise from `onClick` and UI SDK keeps
-focus and ignores repeat presses until the action settles.
+Press **Save** to see a stable-width pending label followed by confirmation.
+The first **Export** fails with a recovery message. Press it again to retry.
+The Persian action uses the default spinner. Return a Promise from
+`onClick` and UI SDK keeps focus and ignores repeat presses until it settles.
 
 The default Button shows a centered spinner during an async action. For
 custom feedback, use `data-show="idle"` and `data-show="pending"`. A
 `data-slot="spinner"` element draws the ring and keeps it static under
-reduced motion. Give each action a stable accessible name and set
+reduced motion. Reserve space for both labels. Give each action a stable accessible name and set
 `pendingAnnouncement` to a clear status in the same language.
 
 Set `lang="fa"` for Persian text and `dir="rtl"` for right-to-left layout on

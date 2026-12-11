@@ -5,6 +5,7 @@ import {
   Select,
   SelectContent,
   SelectItem,
+  SelectItemIndicator,
   SelectLabel,
   SelectTrigger,
   SelectValue,
@@ -101,6 +102,23 @@ export function SillSelectDemo() {
                   disabled={city.id === "isfahan"}
                 >
                   {city[lang]}
+                  <SelectItemIndicator>
+                    <svg
+                      viewBox="0 0 16 16"
+                      width="16"
+                      height="16"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="m3.5 8.5 3 3 6-7"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </SelectItemIndicator>
                 </SelectItem>
               ))}
             </SelectContent>

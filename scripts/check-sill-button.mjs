@@ -55,9 +55,10 @@ try {
         const busy = button.and(page.locator("[data-pending]"));
         const idleVisual = button.locator('[data-show="idle"]');
         const pendingVisual = button.locator('[data-show="pending"]');
-        const size = await button.boundingBox();
         await idleVisual.waitFor();
         await pendingVisual.waitFor({ state: "hidden" });
+        await button.scrollIntoViewIfNeeded();
+        const size = await button.boundingBox();
         await button.press("Enter");
         await busy.waitFor();
         await pendingVisual.waitFor();
@@ -116,7 +117,7 @@ try {
         "0px",
       ]);
 
-      const persian = page.getByRole("button", { name: "ادامه", exact: true });
+      const persian = page.getByRole("button", { name: "ذخیره", exact: true });
       assert.match(
         await persian.evaluate((node) => getComputedStyle(node).fontFamily),
         /^SillDana/,
@@ -127,6 +128,19 @@ try {
           .evaluate((node) => getComputedStyle(node).scale),
         "-1 1",
       );
+      await persian.press("Enter");
+      const persianPending = persian.and(page.locator("[data-pending]"));
+      await persianPending.waitFor();
+      assert.equal(
+        await persianPending.evaluate(
+          (node) => getComputedStyle(node, "::after").inlineSize,
+        ),
+        "14px",
+      );
+      await page
+        .getByRole("status")
+        .filter({ hasText: "تغییرات ذخیره شد." })
+        .waitFor();
       console.log(
         `Sill Button pending, keyboard, and Persian checks passed in ${mode}`,
       );

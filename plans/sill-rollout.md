@@ -95,6 +95,24 @@ hover feedback, and directional controls and range edges follow RTL. The
 review checked representative states. Full keyboard traversal and screen
 reader testing are still pending.
 
+### December 11 component review
+
+The December 11 review added a short-viewport Dialog comparison, a mirrored
+RTL Menu submenu cue, a persistent check in the Persian React Select, and
+component guidance in the docs. The Dialog comparison holds the content and
+initial focus constant. Prefer a scrolling body with the title and dismissal
+visible for longer review and form flows. The shared viewport cap also makes
+the whole-panel composition scrollable.
+
+Chromium verified both Dialog compositions at 320 × 400 and 320 × 568 in
+light and dark, with 44 px dismissal targets, visible keyboard stops, and
+Escape focus return. It also verified the Menu submenu key and cue, a
+selected Select option beside a different keyboard highlight, retained field
+input on invalid submission, and Button pending, failure, and retry.
+Figma comparisons are linked from the standalone Sill release guide.
+Screen reader announcements and end-to-end keyboard traversal remain
+release checks.
+
 ## 1. Update UI SDK and keep the catalog working
 
 Installed versions are Core, React, and Vue `0.1.0-beta.24` and Web

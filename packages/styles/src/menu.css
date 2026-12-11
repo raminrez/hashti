@@ -129,6 +129,10 @@
   color: var(--hashti-text-secondary);
 }
 
+.hashti-menu-sub-trigger:dir(rtl) > svg[data-mirror] {
+  scale: -1 1;
+}
+
 .hashti-menu-sub-trigger[data-open] {
   background: var(--hashti-background-selected);
 }

@@ -36,6 +36,14 @@ async function checkSelect(page, { framework, density, rtl }) {
   assert.ok(await trigger.evaluate((node) => node === document.activeElement));
   await page.keyboard.press("ArrowDown");
   await popup.waitFor();
+  if (framework === "react") {
+    assert.equal(
+      await popup
+        .locator('[aria-selected="true"] [data-slot="select-item-indicator"]')
+        .count(),
+      1,
+    );
+  }
   assert.ok(await popup.getByRole("option", { name: isfahan }).isDisabled());
   const highlighted = popup.locator("[data-highlighted]");
   await highlighted.waitFor();

@@ -5,9 +5,13 @@ description: Labels, describes and validates a control.
 
 import { FieldDemo } from "../../src/components/field-demo";
 
-## Usage
+## When to use
 
-Press Subscribe with an empty or malformed email to see the recovery band:
+Pair Field with [Input](/docs/input), [Select](/docs/select), or another control when the user needs a visible label, guidance, or validation.
+
+## Validation and recovery
+
+Press Subscribe with an empty or malformed email. The recovery message appears under the control, guidance stays visible, and the draft remains available for correction. Tab back to the invalid control to see the focus ring and error border together.
 
 <FieldDemo client:load />
 

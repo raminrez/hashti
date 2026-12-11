@@ -49,8 +49,11 @@
   inset: 0;
   margin: auto;
   block-size: fit-content;
+  max-block-size: calc(100dvb - 2rem);
   max-inline-size: 32rem;
   inline-size: calc(100% - 2rem);
+  overflow: auto;
+  overscroll-behavior: contain;
   padding: 1.5rem;
   display: flex;
   flex-direction: column;
@@ -89,6 +92,7 @@
   font-size: 1.125rem;
   font-weight: 600;
   line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 
 .hashti-dialog__description {
@@ -97,6 +101,7 @@
   font-size: 0.875rem;
   font-weight: 400;
   line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .hashti-dialog-close {
@@ -106,7 +111,9 @@
   gap: 0.5rem;
   align-self: flex-end;
   padding: 0 0.75rem;
-  min-block-size: 2.25rem;
+  min-block-size: max(2.25rem, var(--hashti-touch-min-size));
+  min-inline-size: var(--hashti-touch-min-size);
+  flex-shrink: 0;
   border: none;
   border-radius: var(--hashti-control-radius);
   background: transparent;
