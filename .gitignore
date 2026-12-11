@@ -9,7 +9,8 @@ pnpm-workspace.yaml
 
 *storybook.log
 storybook-static
-.impeccable/
+.impeccable/*
+!.impeccable/design-full.md
 
 # SwiftPM cache (qmd and other Swift tools)
 .build/
